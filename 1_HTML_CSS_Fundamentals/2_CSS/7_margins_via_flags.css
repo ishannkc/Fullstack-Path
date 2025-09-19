@@ -5,16 +5,16 @@ body {
 .red {
     background: #c71226;
     height: 100px;
-    margin-bottom: 100px;
 }
 
-/* .blue {
+.blue {
     background: #0d1b88;
     height: 100px;
+    margin: 10px 0px;
 }
 
 .green {
     background: #397327;
     height: 100px;
-} */
+}
 
