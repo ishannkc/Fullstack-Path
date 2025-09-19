@@ -3,6 +3,7 @@ input{
     width: 400px;
 }
 img{
+    margin-top: 20px;
     display: block;
     width: 300px;
 }
