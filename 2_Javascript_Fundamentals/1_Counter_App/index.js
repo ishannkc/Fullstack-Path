@@ -1,1 +1,1 @@
-document.getElementById("count-el")
+document.getElementById("count-el").innerText = 7
