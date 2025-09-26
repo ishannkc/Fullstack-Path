@@ -33,4 +33,8 @@ function save(){
     saveEl.textContent += countDash // += so the previous entries do not get overwritten
     //used textcontent as it includes all the spaces whereas innerText doesn't count the post spaces after the strings
     
+
+    //re-setting the count
+    count = 0
+    countEl.innerText = 0
 }
