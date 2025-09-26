@@ -14,3 +14,12 @@ function increment(){
     count++
     countEl.innerText = count //for displaying, as count will be incremented
 }
+
+// DOM - Document Object Model
+// how you use js to modify a website
+
+// Document - represents the whole html document, document is of datatype object
+// object - learning
+// Model - modular representation of the html elements
+// eg: <h2 id="count-el">0</h2>  = real thing  
+//     let countEl = document.getElementById("count-el") = model
