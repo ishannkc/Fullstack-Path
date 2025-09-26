@@ -23,3 +23,9 @@ function increment(){
 // Model - modular representation of the html elements
 // eg: <h2 id="count-el">0</h2>  = real thing  
 //     let countEl = document.getElementById("count-el") = model
+
+// 1. Create a function, save(), which logs out the count when it's called
+
+function save(){
+    console.log(count)
+}
