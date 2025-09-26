@@ -11,4 +11,5 @@ let welcomeEl = document.getElementById("welcome-el")
 let name = "Ishan Kc"
 let greeting = "Welcome back "
 
+//innerText is used to render information/texts in the website
 welcomeEl.innerText = greeting + name
