@@ -1,31 +1,9 @@
-// document.getElementById("count-el").innerText = 5
+let username = "per"
 
-// change the count-el in the HTML to reflect the new count
+// Create a variable, message, that stores the string: "You have tree new notifications"
 
-//camelCase
-let countEl = document.getElementById("count-el")
-//document.getElementById gets the elements from the html file by its particular id, the argument passed in this function is the patricular id which is count-el in this case
+console.log(username)
 
-console.log(countEl)
-//we will get the whole document of the element through the countEl variable, "<h2 id="count-el">0</h2>"
+let message = "You have three new notifications"
+console.log(message)
 
-let count = 0
-function increment(){
-    count++
-    countEl.innerText = count //for displaying, as count will be incremented
-}
-
-// DOM - Document Object Model
-// how you use js to modify a website
-
-// Document - represents the whole html document, document is of datatype object
-// object - learning
-// Model - modular representation of the html elements
-// eg: <h2 id="count-el">0</h2>  = real thing  
-//     let countEl = document.getElementById("count-el") = model
-
-// 1. Create a function, save(), which logs out the count when it's called
-
-function save(){
-    console.log(count)
-}
