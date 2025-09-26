@@ -31,5 +31,6 @@ let saveEl = document.getElementById("save-el")
 function save(){
     let countDash = count + " - "
     saveEl.textContent += countDash // += so the previous entries do not get overwritten
+    //used textcontent as it includes all the spaces whereas innerText doesn't count the post spaces after the strings
     
 }
