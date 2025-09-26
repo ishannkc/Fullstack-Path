@@ -1,22 +1,16 @@
-let username = "Ishan"
-let message = "You have three new notifications"
+let name = 42
+let greeting = "Hi, my name is "
+ let myGreeting = greeting + name
+ console.log(myGreeting)
 
-//when working with strings, + concatenates the strings
-console.log(message + ", " + username + "!")
+ let points = 4
+ let bonusPoints = "10"
 
-// Create a variable, messageToUser, that contains the message we have logged
-let messageToUser = "Hey " + username + ", " + message + "!"
-console.log(messageToUser)
+let totalPoints = points + bonusPoints
 
-// Create two variables, name and greeting. The name variable should store your name,
-// and the greeting should store e.g. "Hi, my name is "
+console.log(4 + 5) // 9
+console.log("2" + "4") // "24"
+console.log("5" + 1) // "51"
+console.log(100 + "100") // "100100"
 
-// Create a third variable, myGreeting, that contatenates the two strings
-// Log myGreeting to the console
-
-
-let name = "Ishan"
-let greeting  = 'Hi, my name is '
-
-let myGreeting = greeting + name + "!"
-console.log(myGreeting)
+//when trying to concatenate strings and numbers, strings always wins so even the numbers are turned into strings
