@@ -30,6 +30,6 @@ function increment(){
 let saveEl = document.getElementById("save-el")
 function save(){
     let countDash = count + " - "
-    saveEl.innerText += countDash // += so the previous entries do not get overwritten
+    saveEl.textContent += countDash // += so the previous entries do not get overwritten
     
 }
