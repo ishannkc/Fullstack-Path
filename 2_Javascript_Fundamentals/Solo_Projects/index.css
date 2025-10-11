@@ -1,0 +1,51 @@
+body {
+    margin: auto;
+    font-family: myFont;
+    text-align: center;
+    background-color: #1B244A;
+    font-size: 2rem;
+    width: 100%;
+}
+
+.container {
+    margin-top: 200px;
+    display: flex;
+    justify-content: center;
+    gap: 200px;
+}
+@font-face {
+    font-family: myFont;
+    src: url(CursedTimerUlil-Aznm.ttf);
+}
+button{
+    font-family: inherit;
+    font-size: 1.1rem;
+    color: #9AABD8;
+    background-color: #1B244A;
+    border: 3px solid #9AABD8;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    
+}
+h3{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 20px;
+}
+h2{
+    color: #F94F6D;
+    background-color: black;
+    font-size: 90px;
+    font-weight: lighter;
+    border-radius: 5px;
+    width: 165px;
+    height: 110px;
+    padding-top: 30px;
+    margin: auto;
+    margin-bottom: 20px;
+}
+.btn{
+   margin: 0px -10px;
+}
