@@ -49,3 +49,9 @@ h2{
 .btn{
    margin: 0px -10px;
 }
+.reset-btn{
+    margin-top: 50px;
+    background-color: #881337;
+    color: white;
+    border: 3px solid white;
+}

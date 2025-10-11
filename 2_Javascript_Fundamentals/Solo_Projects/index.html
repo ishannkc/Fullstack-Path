@@ -1,24 +1,31 @@
-<html>
-    <head>
-        <link rel="stylesheet" href="index.css">
-    </head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>BasketBall Counter</title>
+</head> 
     <body>
         <div class="container">
             <div class="home">
                 <h3>HOME</h3>
                 <h2 id="home-el">0</h2>
-                <button id="increment1" >+1</button>
-                <button id="increment2" class="btn">+2</button>
-                <button id="increment3" >+3</button>
+                <button  onclick="incrementHome(1)">+1</button>
+                <button  onclick="incrementHome(2)">+2</button>
+                <button  onclick="incrementHome(3)" >+3</button>
             </div>
             <div class="guest">
                 <h3>GUEST</h3>
                 <h2 id="guest-el">0</h2>                
-                <button id="increment1">+1</button>
-                <button id="increment2" class="btn">+2</button>
-                <button id="increment3">+3</button>
+                <button onclick="incrementGuest(1)">+1</button>
+                <button  onclick="incrementGuest(2)"class="btn">+2</button>
+                <button  onclick="incrementGuest(3)">+3</button>
             </div>
         </div>
+        <button class="reset-btn" onclick="resetScore()">Reset</button>
         <script src="index.js"></script>
     </body>
+
+</body>
 </html>
