@@ -78,3 +78,4 @@ for (let i = 0; i < messages.length; i += 1) {
 }
 
 
+//.length doesn't start count with 0, it goes with 1,2,3...., and arrays start with 0,1,2,3...(0-based indexing)
