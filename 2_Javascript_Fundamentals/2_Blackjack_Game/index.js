@@ -56,3 +56,19 @@ function newCard() {
     renderGame()
     }
 }
+
+
+// Create an object that represents an airbnb castle listing.
+// It should contain at least one boolean, one string, one number, and one array
+// Log out at least two of the keys using the dot notation
+
+
+//object notation, let <name> = { ,  , } and assignments done with : rather than =
+let castle = {
+    booked: true,
+    name: "AirBNB Castle",
+    price: 190,
+    tags: [castle, king]
+}
+console.log(castle.name) //accessing the object
+console.log(castle.tags)
