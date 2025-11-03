@@ -1,8 +1,17 @@
 // 2. Create the player object. Give it two keys, name and chips, and set their values
 let player = {
     name: 'Ishan',
-    chips: 700
+    chips: 700,
+    //functions inside objects are called methods
+    sayHello: function() {
+        console.log("Namaste!")
+    }
 }
+
+player.sayHello() //this is the same like, console.log(), math.random(), document.getELementbyID()
+                 // which are all methods, which shows how these predefined methods are built with the help of objects
+
+
 let cards = []
 let sum = 0
 let hasBlackJack = false
