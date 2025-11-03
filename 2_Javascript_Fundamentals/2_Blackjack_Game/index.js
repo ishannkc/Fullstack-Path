@@ -1,3 +1,8 @@
+// 2. Create the player object. Give it two keys, name and chips, and set their values
+let player = {
+    name: 'Ishan',
+    chips: 700
+}
 let cards = []
 let sum = 0
 let hasBlackJack = false
@@ -6,15 +11,19 @@ let message = ""
 let messageEl = document.getElementById("message-el")
 let sumEl = document.getElementById("sum-el")
 let cardsEl = document.getElementById("cards-el")
+// 3. Grab ahold of the player-el paragraph and store it in a variable called playerEl
+let playerEl = document.getElementById('player-el')
 
+// 4. Render the player's name and chips in playerEl
+playerEl.textContent = player.name + ": $" + player.chips
 function getRandomCard() {
-    let randomNumer = Math.floor( Math.random()*13 ) + 1
-    if (randomNumer > 10) {
+    let randomNumber = Math.floor( Math.random()*13 ) + 1
+    if (randomNumber > 10) {
         return 10
-    } else if (randomNumer === 1) {
+    } else if (randomNumber === 1) {
         return 11
     } else {
-        return randomNumer
+        return randomNumber
     }
 }
 
@@ -48,27 +57,10 @@ function renderGame() {
 
 
 function newCard() {
-    // Only allow the player to get a new card if she IS alive and does NOT have Blackjack
-    if(isAlive === true && hasBlackJack === false){
-    let card = getRandomCard()
-    sum += card
-    cards.push(card)
-    renderGame()
+    if (isAlive === true && hasBlackJack === false) {
+        let card = getRandomCard()
+        sum += card
+        cards.push(card)
+        renderGame()        
     }
 }
-
-
-// Create an object that represents an airbnb castle listing.
-// It should contain at least one boolean, one string, one number, and one array
-// Log out at least two of the keys using the dot notation
-
-
-//object notation, let <name> = { ,  , } and assignments done with : rather than =
-let castle = {
-    booked: true,
-    name: "AirBNB Castle",
-    price: 190,
-    tags: [castle, king]
-}
-console.log(castle.name) //accessing the object
-console.log(castle.tags)
