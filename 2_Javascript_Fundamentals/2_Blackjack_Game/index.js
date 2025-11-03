@@ -9,9 +9,18 @@ let messageEl = document.getElementById("message-el")
 let sumEl = document.getElementById("sum-el")
 let cardsEl = document.getElementById("cards-el")
 
-// Make this function return a random number between 1 and 13
+
 function getRandomCard() {
-    return Math.floor((Math.random() * 13)+1)
+    let randomCard = Math.floor( Math.random()*13 ) + 1
+    // if 1     -> return 11
+    // if 11-13 -> return 10
+    if(randomCard === 1){
+        return 11
+    } else if(randomCard >= 11) {
+        return 10
+    }   else{
+        return randomCard
+    }
 }
 
 function startGame() {
