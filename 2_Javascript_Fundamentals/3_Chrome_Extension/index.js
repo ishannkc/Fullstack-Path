@@ -12,9 +12,19 @@ inputBtn.addEventListener("click", function() {
 function renderLeads() {
     let listItems = ""
     for (let i = 0; i < myLeads.length; i++) {
-        // Wrap the lead in an anchor tag (<a>) inside the <li>
-        // Can you make the link open in a new tab?
-        listItems += "<li><a target='_blank' href='" + myLeads[i] + "'>" + myLeads[i] + "</a></li>"
+        // Refactor the code below to use a template string
+        //listItems += "<li><a target='_blank' href='" + myLeads[i] + "'>" + myLeads[i] + "</a></li>"
+
+        //template strings/literals helps to modify the code in a more simple way by
+        //          -removing the "" used to specify html elements
+                   // - using ${ } to just to connect with the js variables
+                    //- just by the use of ` `
+                    // a single line of code can also be formatted/written in different lines so that humans can parse/understand it better
+        listItems += `
+                        <li> <a target = '_blank' href = '${myLeads[i]}' > 
+                        ${myLeads[i]} 
+                        </a> </li>
+                        `
     }
     ulEl.innerHTML = listItems  
 }
