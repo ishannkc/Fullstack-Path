@@ -28,3 +28,8 @@ function renderLeads() {
     }
     ulEl.innerHTML = listItems  
 }
+
+//about json
+//json = javascript object notation
+//way for developers to store and send data from the server to the clients(browser)
+//the client will primarily read the manifest.json file and then perform the action part
