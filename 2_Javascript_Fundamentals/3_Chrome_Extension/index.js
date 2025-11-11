@@ -3,6 +3,26 @@ const inputEl = document.getElementById("input-el")
 const inputBtn = document.getElementById("input-btn")
 const ulEl = document.getElementById("ul-el")
 
+// 1. Save a key-value pair in localStorage
+// 2. Refresh the page. Get the value and log it to the console
+// 3. Clear localStorage
+
+// HINTS:
+// localStorage.setItem(key, value)
+// localStorage.getItem(key)
+// localStorage.clear()
+// PS: both key and value need to be strings
+
+// localStorage.setItem('myLeads', "ishan.com")
+//above we setItem the item and comment it out so that js has no access to this line, but when we do getItem we can still access that value due to localStorage
+console.log(localStorage.getItem('myLeads')) //both key and value needs to be in string format for localStorage
+localStorage.clear()
+//localStorage helps to store strings in a local Storage where you can access that value even it is no longer written in the codebase, but needs to be set first
+// eg, used when data needs to be there after a page is refreshed
+
+
+
+
 inputBtn.addEventListener("click", function() {
     myLeads.push(inputEl.value)
     inputEl.value = ""
@@ -12,22 +32,17 @@ inputBtn.addEventListener("click", function() {
 function renderLeads() {
     let listItems = ""
     for (let i = 0; i < myLeads.length; i++) {
-        // Refactor the code below to use a template string
-        //listItems += "<li><a target='_blank' href='" + myLeads[i] + "'>" + myLeads[i] + "</a></li>"
-
-        //template strings/literals helps to modify the code in a more simple way by
-        //          -removing the "" used to specify html elements
-                   // - using ${ } to just to connect with the js variables
-                    //- just by the use of ` `
-                    // a single line of code can also be formatted/written in different lines so that humans can parse/understand it better
         listItems += `
-                        <li> <a target = '_blank' href = '${myLeads[i]}' > 
-                        ${myLeads[i]} 
-                        </a> </li>
-                        `
+            <li>
+                <a target='_blank' href='${myLeads[i]}'>
+                    ${myLeads[i]}
+                </a>
+            </li>
+        `
     }
     ulEl.innerHTML = listItems  
 }
+
 
 //about json
 //json = javascript object notation
