@@ -1,27 +1,21 @@
-let myLeads = []
+let myLeads = `["www.awesomelead.com"]`
+
+// 1. Turn the myLeads string into an array
+// 2. Push a new value to the array
+// 3. Turn the array into a string again
+// 4. Console.log the string using typeof to verify that it's a string
+
+
+//since localStoage only saves strings, using JSON.parse(variable), converts strings to array and JSON.stringfy(variable) turns array to strings
+myLeads = JSON.parse(myLeads)//when using JSON.parse or JSON.stringfy, it needs to be assigned to a variable
+myLeads.push("hello.com")
+myLeads = JSON.stringify(myLeads)
+console.log(typeof myLeads) //typeof shows which datatype the variable is of
+
+
 const inputEl = document.getElementById("input-el")
 const inputBtn = document.getElementById("input-btn")
 const ulEl = document.getElementById("ul-el")
-
-// 1. Save a key-value pair in localStorage
-// 2. Refresh the page. Get the value and log it to the console
-// 3. Clear localStorage
-
-// HINTS:
-// localStorage.setItem(key, value)
-// localStorage.getItem(key)
-// localStorage.clear()
-// PS: both key and value need to be strings
-
-// localStorage.setItem('myLeads', "ishan.com")
-//above we setItem the item and comment it out so that js has no access to this line, but when we do getItem we can still access that value due to localStorage
-console.log(localStorage.getItem('myLeads')) //both key and value needs to be in string format for localStorage
-localStorage.clear()
-//localStorage helps to store strings in a local Storage where you can access that value even it is no longer written in the codebase, but needs to be set first
-// eg, used when data needs to be there after a page is refreshed
-
-
-
 
 inputBtn.addEventListener("click", function() {
     myLeads.push(inputEl.value)
@@ -42,6 +36,7 @@ function renderLeads() {
     }
     ulEl.innerHTML = listItems  
 }
+
 
 
 //about json
