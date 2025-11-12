@@ -2,23 +2,24 @@ let myLeads = []
 const inputEl = document.getElementById("input-el")
 const inputBtn = document.getElementById("input-btn")
 const ulEl = document.getElementById("ul-el")
+// 1. Store the delete button in a deleteBtn variable
+const leadsFromLocalStorage = JSON.parse( localStorage.getItem("myLeads") )
+const deleteBtn = document.getElementById('delete-btn')
 
-// ["lead1", "lead2"] or null
-let leadsFromLocalStorage = JSON.parse( localStorage.getItem("myLeads") )
-
-// 1. Check if leadsFromLocalStorage is truthy
-// 2. If so, set myLeads to its value and call renderLeads()
-//soince leadsFromLocalStorage is converted to an array using JSON.parse, it is a truthy value
-if(leadsFromLocalStorage){
+if (leadsFromLocalStorage) {
     myLeads = leadsFromLocalStorage
     renderLeads()
 }
-//falsy values
-//0
-//""
-//null - how developers signify emptiness
-//undefined - how Javascript signifies emptiness
-//NaN (not a Number)
+
+// 2. Listen for double clicks on the delete button (google it!)
+// 3. When clicked, clear localStorage, myLeads, and the DOM
+
+deleteBtn.addEventListener("dblclick", function(){
+    localStorage.clear()
+    myLeads = []
+    renderLeads() //no data will be shown in the screen as it is cleared now, so DOM is cleared
+
+})
 
 inputBtn.addEventListener("click", function() {
     myLeads.push(inputEl.value)
