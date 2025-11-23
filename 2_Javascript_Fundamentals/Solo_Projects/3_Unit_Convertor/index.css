@@ -29,15 +29,17 @@ body {
     font-weight: bold;
 }
 
-.input-box {
+input {
     margin-top: 20px;
     display: inline-block;
     background: #6943FF;
     padding: 15px 25px;
-    border-radius: 12px;
+    border-radius: 7px;
     font-size: 32px;
     font-weight: bold;
     border: 2px solid rgba(255, 255, 255, 0.4);
+    width: 35px;
+    color: white
 }
 
 .convert-btn {
