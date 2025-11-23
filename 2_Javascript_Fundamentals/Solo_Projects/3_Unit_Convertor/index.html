@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unit Converter UI</title>
+    <title>Unit Converter</title>
      <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -15,31 +15,31 @@
 
     <div class="header">
         <h2>Metric/Imperial Unit Conversion</h2>
-        <input type="text">
+        <input id = "input-el" type="text">
         <br>
-        <button class="convert-btn">Convert</button>
+        <button id = "btn-el" class="convert-btn">Convert</button>
     </div>
 
     <div class="content">
 
         <div class="card">
             <h3>Length (Meter/Feet)</h3>
-            <p></p>
+            <p id="length-el"></p>
         </div>
 
         <div class="card">
             <h3>Volume (Liters/Gallons)</h3>
-            <p></p>
+            <p id="volume-el"></p>
         </div>
 
         <div class="card">
             <h3>Mass (Kilograms/Pounds)</h3>
-            <p></p>
+            <p id="mass-el"></p>
         </div>
 
     </div>
 
 </div>
-        <script>index.js</script>
+        <script src="index.js"></script>
 </body>
 </html>
