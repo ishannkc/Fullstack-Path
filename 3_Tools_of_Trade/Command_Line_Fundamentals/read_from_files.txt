@@ -1,0 +1,12 @@
+Terminal Commands
+
+   - cat(concatenate) <file_name>
+    fetches the file and prints the contents in the output/terminal
+
+    to redirect the contents to another file
+   - cat <file_name> > <file_copy>
+    this will copy the contents of the first file to the second one but nothing will be printed as only contents are being copied
+    also will create the file if it doesnot exists.
+
+> overwrites
+>> appends
