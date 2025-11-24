@@ -1,0 +1,12 @@
+Terminal Commands
+
+Write: echo '<string>'
+prints the inputed string to the terminal/output
+
+and to redirect the output and paste it in a file
+echo '<string>' >(redirection operator) <file.name>
+if the file doesnot exist in the directory echo will also create the file itself
+
+the redirection operator(>) overwrites the entire content in the file
+to fix:
+use append redirection operator(>>), which appends to the existing data
