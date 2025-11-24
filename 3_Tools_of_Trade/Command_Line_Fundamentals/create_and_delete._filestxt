@@ -1,0 +1,4 @@
+Terminal Commands
+
+To Create: touch <filename>
+To Delete: rm(remove) <filename>
