@@ -1,0 +1,6 @@
+
+Terminal Commands:
+pwd(print working directory): get complete detail of the file path
+ls(list): lists the content in the current directory
+cd <foldername> (change directory): change directory/ nagivate inside a directory
+clear: clears the contents in the terminal visually
