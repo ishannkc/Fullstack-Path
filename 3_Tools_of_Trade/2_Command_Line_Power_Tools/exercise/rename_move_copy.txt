@@ -1,0 +1,19 @@
+Rename:
+(same syntax for files and directores)
+mv = move
+Syntax: mv [old_name] [new_name]
+eg: mv ishan.txt newIshan.txt
+
+Move:
+Syntax: mv [name] [new_location]
+eg: mv ishan.txt info_part/name
+        file       directory
+
+Warning: IF the new location does not yet exist, 'mv' will rename the item instead of moving it
+
+Copy:
+
+Syntax: cp [orginial_name] [copy_name]
+eg: 
+    Copying file: cp team.txt team_backup.txt
+    Copying directory: cp -r cities cities_backup , add a -r(recursive option)
