@@ -1,0 +1,29 @@
+Commands:
+
+TO find a file or directory without using pwd, ls, copied
+
+Syntax: find [path] [option] [expression]
+eg: find . -name 'forest*'
+
+. = path, indicates that file is in the current working directory
+-name = option, that asks to find by its name
+forest* = expression, that asks to find the files with the name forest, 
+            the * indicates that there might be one or more expressions which expands the search
+
+Options of Find:
+- search by name: -name 'forest*'
+- case insensitive search by name: -iname 'forest*'
+- search by type : -type f/ -type d 
+                    f = file, d = directory
+- combine options: -type d -iname 'forest*
+
+Paths(defines where the search starts)
+- relative file paths: ../forests 
+- absolute file paths: /Users/and so on(start from the primary path of the system)
+- current directory: .
+- parent directory: ..
+- home directory: ~(top level directory of the user account that can be the absolute file path)
+- root directory: /
+
+PS: Use home and root directory with caution!
+
