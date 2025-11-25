@@ -1,0 +1,7 @@
+
+Syntax: grep [pattern]                       [files(s)]
+                thing we are searching for   can also use *(wildcard character) or multiple files separated with spaces
+grep = Globalsearch for a Regular Expression Print matching lines
+
+eg: grep 'CEO' team.txt 
+
