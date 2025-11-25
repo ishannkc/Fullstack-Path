@@ -1,0 +1,8 @@
+where there is a typo or any kind of error while writing the command, but we already have started the process
+and want to kill the process:
+
+Use: CTRL+C
+
+when to use;
+If you're stuck in an unfinished action
+
