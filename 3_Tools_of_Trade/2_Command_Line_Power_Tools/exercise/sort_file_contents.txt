@@ -1,0 +1,12 @@
+Syntax: sort [filename]
+sorts alphabetically line by line 
+
+Sort Options
+ Reverse Sort(Z-A): sort -r 
+ Numeric: sort -n
+
+Remove Duplicates
+Syntax: uniq [filename]
+any adjacent duplicates are removed
+
+to remove any duplicates, first need to sort
