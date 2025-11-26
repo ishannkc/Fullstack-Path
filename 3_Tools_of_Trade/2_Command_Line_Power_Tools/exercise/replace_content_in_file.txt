@@ -1,0 +1,3 @@
+Syntax: sed 's/pattern/replacement/' [filename ]
+
+sed = stream editor
