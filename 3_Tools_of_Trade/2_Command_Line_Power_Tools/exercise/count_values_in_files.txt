@@ -1,0 +1,15 @@
+Syntax: wc [filename]
+
+wc = word count  
+
+example output: 5 17 112 team.txt
+
+5 = no. of lines
+17 = no. of words 
+112= no. of bytes
+
+Count Options:
+ Lines : wc -l
+ words : wc -w 
+ bytes : wc -c
+ characters : wc -m
