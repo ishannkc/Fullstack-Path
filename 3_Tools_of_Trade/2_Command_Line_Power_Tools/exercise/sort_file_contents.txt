@@ -10,3 +10,12 @@ Syntax: uniq [filename]
 any adjacent duplicates are removed
 
 to remove any duplicates, first need to sort
+
+TO combines Sort and Duplicates
+
+Use the pipe character | 
+
+Syntax: [cmd1] | [cmd2]
+
+example: sort capitals.txt | uniq
+first will sort and then remove the duplicate
