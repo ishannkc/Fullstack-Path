@@ -1,1 +1,2 @@
 -Learned about Pull Requests, Merging Conflicts
+- Pulling, SSH and GPG KEYS
