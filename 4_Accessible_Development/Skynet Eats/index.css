@@ -36,13 +36,11 @@ a {
 }
 .logo-text {
     margin-left: 5px;
-    color: #000000; /* AAA contrast */
 }
 .nav-link {
     margin: 5px;
     padding: 10px;
     font-size: 16px;
-    color: #000000; /* AAA contrast */
 }
 .nav-links {
     display: flex;
@@ -59,40 +57,59 @@ a {
     font-weight: 700;
     margin: 0;
 }
-
-/* Updated color + optional background for better contrast */
 .hero-heading span {
-    color: #002300;          /* Even darker green for stronger contrast */
-    background-color: #e8f5e8; /* Light green background to “pop” the text */
-    padding: 0 8px;
-    border-radius: 6px;
+    color: #007000;
     font-weight: 700;
     line-height: 1;
 }
-
 .hero-text {
     font-size: 20px;
     max-width: 300px;
     margin-bottom: 30px;
-    color: #000000; /* AAA contrast */
 }
-
-/* Hero image reduced + repositioned */
 .hero-image {
-    max-width: 260px;  /* reduced from 350px */
+    max-width: 350px;
     position: absolute;
-    right: -10px;
-    top: -20px;        /* less overlap with heading */
+    right: -20px;
+    top: -50px;
     z-index: -1;
-    opacity: 0.9;      /* slight fade to reduce interference with text */
 }
-
 .hero-link {
-    border: 2px solid #000000; /* AAA contrast */
-    color: #000000;
+    border: 2px solid #333333;
     padding: 8px 20px;
     border-radius: 40px;
     width: 100px;
+}
+
+/* About Section */
+.about-section {
+    background-image: url(images/clouds.jpg);
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 700px;
+    margin: 0 auto;
+    padding: 40px;
+    border: 2px solid #333333;
+    background-blend-mode:lighten;
+    background-color: white;
+}
+.about-heading {
+    margin: 0;
+    font-size: 48px;
+}
+.about span {
+    color: #007000;
+}
+.about-link {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+.about a {
+    border: 2px solid #333333;
+    padding: 8px 20px;
+    border-radius: 40px;
 }
 
 /* Footer */
@@ -107,16 +124,14 @@ a {
     margin: 0 auto;
     padding: 20px 40px;
     width: 800px;
-    color: #ffffff; /* AAA */
+    color: #ffffff;
 }
 .social-links p {
     display: inline;
     font-size: 16px;
-    color: #ffffff; /* AAA ensured */
 }
 .social-links ion-icon {
     padding-right: 10px;
-    color: #ffffff; /* AAA for icons */
 }
 .social-link {
     display: flex;
@@ -125,6 +140,7 @@ a {
 
 /* 
 Challenge:
-1. Improve text contrast.
-2. Adjust hero image to reduce overlap.
+1. Identify any elements on the page where the text contrast is poor.
+2. Change those elements according to the AAA requirements.
+3. Google 'background-blend-mode' and see if you can figure out how to make the background image brighter.
 */
