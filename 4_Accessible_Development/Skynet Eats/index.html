@@ -11,7 +11,7 @@
     </head>
     <body>
         <!-- Navigation bar -->
-        <div class="navbar">
+        <nav class="navbar">
             <div class="logo">
                 <span class="iconify icon" data-icon="healthicons:drone-outline"></span>
                 <p class="logo-text">Skynet Eats</p>
@@ -22,22 +22,22 @@
                 <a class="nav-link" href="#">Contact</a>
                 <a class="nav-link" href="#">Sign up</a>
             </div>
-        </div>
+        </nav>
         
         <!-- Main content -->
-        <div>
+        <main>
             <!-- Hero section -->
-            <div class="hero-section">
+            <section class="hero-section">
                 <img class="hero-image" src="images/hero-image.jpg" alt="Food delivery drone saying 'I come with peas'." />
                 <div>
                     <h1 class="hero-heading">Skynet <span>Eats</span></h1>
                     <p class="hero-text">Grocery delivery straight to your... window!</p>
                     <a class="hero-link" href="#">Order Now</a>
                 </div>
-            </div>
+            </section>
     
             <!-- Info section -->
-            <div class="info-section">
+            <section class="info-section">
                 <div class="info">
                     <h1 class="info-heading">Food Delivery Service</h1>
                     <p>Is it a bird? Is it a plane? None of the above. It’s a drone on its way to you with your tasty groceries! If you don’t want fast food, but you want your food fast, <a href="#">check out our partnered shops here</a>.</p>
@@ -57,10 +57,10 @@
                         <p class="stat-number">~70</p>
                     </div>
                 </div>
-            </div>
+            </section>
         
             <!-- About section -->
-            <div class="about-section">
+            <section class="about-section">
                 <div class="about">
                     <h2 class="about-heading">About <span>Us</span></h2>
                     <p class="about-text">Skynet was founded by Ariana Grande, a true pioneer in the field of AI and robotics.🦾 Our purpose is to serve humans and we realized that we’re driving humans around, we’re walking their bio-pets, why not feed them too?</p>
@@ -69,25 +69,25 @@
                         <a href="#">About Skynet</a>
                     </div>
                 </div>
-            </div>
+            </section>
         
             <!-- Form section -->
-            <div class="form-section">
+            <section class="form-section">
                 <form>
                     <h2 class="form-heading">What's Next?</h2>
                     <p class="form-intro">Want pizza through your window?🍕 Recieve a notification when the service is available.</p>
-                    <label for="name">Full Name</label>
-                    <input class="input" type="text" placeholder="Ishan Kc" id="name"/>
-                    <label for = "email">Email</label>
-                    <input class="input" type="email" placeholder="abc@gmail.com" id="email"/>
-                    <div class="submit-button" type="button" onclick="submitForm()">Send notification</div>
+                    <label for="name">Full name</label>
+                    <input class="input" id="name" type="text" placeholder="Ariana Regular" />
+                    <label for="email">Email</label>
+                    <input class="input" id="email" type="email" placeholder="ariana.regular@gmail.com" />
+                    <button class="submit-button" onclick="submitForm()">Notify Me</button>
                 </form>
-            </div>
+            </section>
             
-        </div>
+        </main>
         
         <!-- Footer -->
-        <div class="footer">
+        <footer class="footer">
             <div class="social-links">
                 <a class="social-link" href="#">
                     <ion-icon class="icon" name="logo-facebook"></ion-icon>
@@ -106,7 +106,7 @@
                     <p>Twitter</p>
                 </a>
             </div>
-        </div>
+        </footer>
         
         <script src="index.pack.js"></script>
         <!-- The two scripts below import the icons we use in our footer -->
