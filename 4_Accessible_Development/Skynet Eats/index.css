@@ -9,6 +9,7 @@ html, body {
 body {
     min-width: 900px;
     line-height: 1.5;
+    color: #333333;
 }
 main {
     width: 900px;
@@ -79,10 +80,65 @@ a {
     padding: 8px 20px;
     border-radius: 40px;
     width: 100px;
+    background-color: #028e02;
+    color: white;
+}
+.hero-link:hover{
+    background-color: #014d01;
+   
+}
+
+/* Info Section */
+.info-section {
+    margin: 250px auto;
+    width: 800px;
+}
+.info {
+    margin-left: 200px;
+}
+.info-heading {
+    font-size: 48px;
+    margin: 0;
+}
+.info a {
+    color: #007000;
+}
+.statistics {
+    width: 620px;
+    width: 100%;
+    position: relative;
+    background-color: #333333;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 30px;
+}
+.info-image {
+    position: absolute;
+    left: -30px;
+    top: -170px;
+    max-width: 200px;
+}
+.stat-heading {
+    color: #aaaaaa;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 0;
+}
+.stat-number {
+    font-size: 40px;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+.stat p {
+    color: #ffffff;
 }
 
 /* About Section */
 .about-section {
+    background-color: rgba(255, 255, 255, 0.85);
+    background-blend-mode: lighten;
     background-image: url(images/clouds.jpg);
     background-size: cover;
     display: flex;
@@ -92,8 +148,6 @@ a {
     margin: 0 auto;
     padding: 40px;
     border: 2px solid #333333;
-    background-blend-mode:lighten;
-    background-color: white;
 }
 .about-heading {
     margin: 0;
@@ -139,8 +193,10 @@ a {
 }
 
 /* 
-Challenge:
-1. Identify any elements on the page where the text contrast is poor.
-2. Change those elements according to the AAA requirements.
-3. Google 'background-blend-mode' and see if you can figure out how to make the background image brighter.
+Challenges:
+1. Update our images so that they have appropriate alternative texts.
+2. Update any links that are either not recognizable as links or have ambiguous text.
 */
+a{
+    border-bottom: 3px solid olive;
+}
