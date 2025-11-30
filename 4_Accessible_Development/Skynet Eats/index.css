@@ -80,12 +80,6 @@ a {
     padding: 8px 20px;
     border-radius: 40px;
     width: 100px;
-    background-color: #028e02;
-    color: white;
-}
-.hero-link:hover{
-    background-color: #014d01;
-   
 }
 
 /* Info Section */
@@ -102,6 +96,7 @@ a {
 }
 .info a {
     color: #007000;
+    text-decoration: underline;
 }
 .statistics {
     width: 620px;
@@ -120,7 +115,7 @@ a {
     max-width: 200px;
 }
 .stat-heading {
-    color: #aaaaaa;
+    color: #cccccc;
     font-size: 20px;
     font-weight: 500;
     margin-bottom: 0;
@@ -166,6 +161,45 @@ a {
     border-radius: 40px;
 }
 
+/* Sign Up Form */
+.form-heading {
+    font-size: 48px;
+    margin: 0;
+}
+.form-intro {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+.form-section {
+    margin: 120px auto;
+    width: 450px;
+    text-align: center;
+}
+.input {
+    display: block;
+    width: 300px;
+    margin: 5px auto 10px;
+    border-radius: 20px;
+    padding: 8px 20px;
+    border: 2px solid #333333;
+	font-family: 'Poppins', sans-serif;
+}
+.input::-webkit-input-placeholder {
+    color: #aaaaa;
+}
+.submit-button {
+    border: 2px solid #333333;
+    padding: 8px 20px;
+    border-radius: 40px;
+    margin: 10px auto 0;
+    width: 130px;
+	font-family: 'Poppins', sans-serif;
+}
+.submit-button:hover {
+    background-color: #dddddd;
+    cursor: pointer;
+}
+
 /* Footer */
 .footer {
     background-color: #333333;
@@ -193,10 +227,8 @@ a {
 }
 
 /* 
-Challenges:
-1. Update our images so that they have appropriate alternative texts.
-2. Update any links that are either not recognizable as links or have ambiguous text.
+Challenge:
+1. Add labels for each input field in the form.
+2. Change the placeholder names to be as accessible and helpful as possible (hint: also make sure the text color contrast is good enough).
+3. Update the button text to be less ambiguous.
 */
-a{
-    border-bottom: 3px solid olive;
-}
