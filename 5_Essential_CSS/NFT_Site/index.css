@@ -25,16 +25,9 @@ h3{
     font-size: 20px;
 }
 
-/* 
-Challenge:
-1. Increase the line-height of the 
-   paragraph text to 23px;
-*/
-
-section p{
+p{
     line-height: 23px;
 }
-
 
 /* links */
 
@@ -47,8 +40,43 @@ a:hover, a:active{
     color: #d4b44c;
 }
 
-/* layout */
+/* 
+Challenge:
+1. Style the 4 button-style links as per 
+   the specifications on the slide.
+2. Remember to group the selectors
+   where possible to keep the CSS DRY.
+⚠️ Think: what would make good class
+   names for these links? 
+*/
 
+/* layout */
+.buy-btn, .info-link, .about-btn, .contact-btn{
+   padding: 10px 19px;
+   border-radius: 4.6px;
+   font-weight: 500;
+   text-decoration: none;
+}
+
+.buy-btn{
+   background-color: #5f29a3;
+   color: whitesmoke;
+}
+.info-link, .about-btn, .contact-btn{
+   color: #5f29a3;
+}
+.info-link, .contact-btn{
+   background-color: #f0e0ff;
+}
+.about-btn{
+   background-color: whitesmoke;
+}
+.buy-btn:hover, .buy-btn:active, .info-link:hover, .info-link:active,
+.about-btn:hover, .about-btn:active, .contact-btn:hover, .contact-btn:active
+{
+   color: #2b283a;
+   background-color: #f3e885;
+}
 header, section, footer{
     padding: 45px 0;
 }
@@ -69,7 +97,6 @@ header, .section-two{
 .main-image{
     width:100%;
 }
-
 
 .section-two-image-container{
     display: flex;
