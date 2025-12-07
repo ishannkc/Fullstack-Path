@@ -68,8 +68,19 @@ header,
 section {
     padding: 100px 0;
 }
-
 .inverse {
     color: #fff;
     background: #252525;
+}
+.buttons{
+    background-color: #99d930;
+    color: #252525;
+    text-decoration: none;
+    padding: 15px 20px;
+    margin-top: 10px;
+    display: inline-block;
+}
+.buttons:hover, .buttons:focus{
+    color: #fff;
+    background-color: #252525;
 }
