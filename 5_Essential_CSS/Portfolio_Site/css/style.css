@@ -41,15 +41,13 @@ a{
 a:hover{
     color: #131313;
 }
-.section-one{
-    background-color: #d7d7d7;
+header, .articles{
+    background-color: #252525;
+    color: #fff;
 }
-.section-two{
+.about-me{
     background-color: #ffeaea;
 }
-.section-three{
-    background-color: #eaf9ff;
-}
-section{
+header,section{
     padding: 100px;
 }
