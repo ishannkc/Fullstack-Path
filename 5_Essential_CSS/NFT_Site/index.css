@@ -51,7 +51,7 @@ Challenge:
 */
 
 /* layout */
-.buy-btn, .info-link, .about-btn, .contact-btn{
+.sneakers, .picture{
    padding: 10px 19px;
    border-radius: 4.6px;
    font-weight: 500;
@@ -63,7 +63,7 @@ Challenge:
    background-color: #5f29a3;
    color: whitesmoke;
 }
-.info-link, .about-btn, .contact-btn{
+.info-link, .picture{
    color: #5f29a3;
 }
 .info-link, .contact-btn{
@@ -72,8 +72,7 @@ Challenge:
 .about-btn{
    background-color: whitesmoke;
 }
-.buy-btn:hover, .buy-btn:active, .info-link:hover, .info-link:active,
-.about-btn:hover, .about-btn:active, .contact-btn:hover, .contact-btn:active
+.sneakers:hover, .sneakers:active, .picture:hover, .picture:active
 {
    color: #2b283a;
    background-color: #f3e885;
