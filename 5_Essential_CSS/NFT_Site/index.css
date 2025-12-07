@@ -5,39 +5,35 @@ body{
     margin: 0;
 }
 
+header{
+    background-color: #5f29a3;
+    padding: 45px 0;
+}
+
+h1{
+    color: whitesmoke;
+    font-size: 36px;
+    margin: 0;
+}
+
+h3{
+    color: #d0aaff;
+    font-size: 20px;
+    margin:0;
+}
+
 /* 
 Challenge:
-1. Create a "header" selector.
-2. Give it its background color.
-3. What CSS property do you need to use to remove
-   the annoying white space at the top? Give this 
-   property a value of 45px top and bottom.
-3. Create selectors for the h1 and h3 elements.
-4. Assign the correct margins, size & colors to h1
-   and h3.
-At the end of the challenge, the h1 and h3 will 
-still be up right up against the left-hand edge of 
-the browser. That is fine for now.   
+1. Create a "section" selector and give it the 
+   same padding as the header.
+2. In index.html, find the image of the purple 
+   sneakers and attach a class to it. 
+3. Make it so this image takes up 100% 
+   of the section width.
 */
- header{
-    background-color: #5f29a3;
-    padding: 0px 45px;
-    
- }
- h1{
-    font-size: 36px;
-    color: whitesmoke;
-    margin: 0;
-
- }
- h3{
-    font-size: 20px;
-    color: #d0aaff;
-    margin: 0;
- }
- 
-
- 
- 
-
-
+section{
+   padding: 45px 0px;
+}
+.sneakers{
+   width: 100%;
+}
