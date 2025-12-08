@@ -1,14 +1,5 @@
     const posts = [
         {
-            name: "Vincent van Gogh",
-            username: "vincey1853",
-            location: "Zundert, Netherlands",
-            avatar: "images/avatar-vangogh.jpg",
-            post: "images/post-vangogh.jpg",
-            comment: "just took a few mushrooms lol",
-            likes: 21
-        },
-        {
             name: "Gustave Courbet",
             username: "gus1819",
             location: "Ornans, France",
@@ -29,6 +20,19 @@
     ]
 
     const AppEL = document.getElementById('app-el')
+    let LikeEl = document.querySelectorAll('.likes')//extracting the content in the <span> element
+    const LikeIcon = document.querySelectorAll('.like')
+
+    //extracting value from the text element
+    let Like = parseInt(LikeEl.textContent)
+    console.log(Like)
+
+
+LikeIcon.addEventListener("click", function(){
+    Like++;  
+    LikeEl.innerHTML = `<strong>${Like} likes</strong>`;
+})
+
 //render posts
     for(let i = 0; i<posts.length; i++){
         AppEL.innerHTML += `
@@ -49,12 +53,12 @@
                 <footer class="post-footer">
 
                     <section class="post-actions">
-                        <img class="like" src="images/icon-heart.png" alt="Like">
+                        <img class="like" src="images/icon-heart.png" alt="Like" id = "like-icon">
                         <img class="comment" src="images/icon-comment.png" alt="Comment">
                         <img class="share" src="images/icon-dm.png" alt="Share">
                     </section>
 
-                    <p class="likes"><strong>${posts[i].likes} likes</strong></p>
+                    <span id = "like-el" class="likes"><strong>${posts[i].likes} likes</strong></span>
 
                     <p class="caption">
                         <strong>${posts[i].username}</strong> ${posts[i].comment}
