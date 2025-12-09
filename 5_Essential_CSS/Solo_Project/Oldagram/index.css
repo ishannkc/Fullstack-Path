@@ -103,12 +103,12 @@ body {
     line-height: 1.4;
 }
 .username:hover, .username:focus,
-.location:hover, .location:focus, strong:hover, strong:focus, 
+.location:hover, .location:focus, .likes:hover, .likes:focus, 
 .like:hover, .like:focus, .comment:focus, .comment:hover, .share:focus, .share:hover
 {
     opacity: 75%;
 }
 .top-bar img, .avatar, .user-info .username, .user-info .location, 
-.top-bar img, .post-image img, .post-actions img, strong {
+.top-bar img, .post-image img, .post-actions img, .likes {
     cursor: pointer;
 }
