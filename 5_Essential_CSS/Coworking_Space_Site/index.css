@@ -1,6 +1,33 @@
 body {
     margin: 0;
     padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    color: #282828;
+    width: 100%;
+}
+.logo{  
+    font-weight: 700;  
+}
+.icon{
+    width: 25px;
+    
+}
+ul{
+    padding: 25px;
+    list-style: none;
+    background-color: #282828;
+    color: whitesmoke;
+    font-size: 18px;
+    display: flex;
+    
+}
+h1{
+    font-size: 40px;
+    font-weight: 400;
+    margin:  30px 25px;
+}
+.caption{
+    margin: 0px 25px;
 }
 
 /*
