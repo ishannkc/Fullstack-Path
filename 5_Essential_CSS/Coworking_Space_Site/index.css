@@ -47,6 +47,13 @@ h1 {
 }
 
 .item-img {
+/*
+Challenge:
+1. Find the cause of the white space between 
+   the top of the button and the bottom of 
+   the image and eliminate it!
+*/
+   display: block;
     width: 100%;
 }
 
@@ -58,11 +65,11 @@ Challenge:
    there is always at least 20px of space 
    between the button and the text, even when 
    you make the browser narrower.
-*/  display: flex;
+*/
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
     margin: 0 25px;
-   gap: 20px;
-   justify-content: space-between;
-   
 }
 
 .img-banner { 
@@ -82,5 +89,4 @@ button {
     font-weight: 700;
     cursor: pointer;
 }
-
 
