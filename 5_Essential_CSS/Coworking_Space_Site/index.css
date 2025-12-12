@@ -33,15 +33,8 @@ li {
 }
 
 .align-right {
-/* 
-Challenge:
-1. Add a line of CSS to position the menu 
-   icon at the right-hand end of the ul 
-   element. The logo and location pin should 
-   remain where they are.
-*/
-margin: auto 0 auto auto;
-}
+    margin-left: auto;
+} 
 
 h1 {
     font-size: 40px;
@@ -56,3 +49,22 @@ h1 {
 .caption {
     margin: 0 25px;
 }
+.item{
+    position: relative;
+}
+.img-banner {
+/*
+Challenge:
+1. Position the image banner at the top left 
+   of the first image as per the slide. What
+   CSS do you need to add to the parent 
+   element to make this work?
+*/ 
+
+    position: absolute;
+    top: 0;
+    background-color: #cd6858;
+    color: whitesmoke;
+    padding: 10px;
+}
+
