@@ -74,7 +74,13 @@ Challenge:
 3. When it's positioned correctly, set its display 
    property to 'none'.
 */
- 
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    margin: auto;
+    display: none;
     
     height: 420px;
     width: 350px;
