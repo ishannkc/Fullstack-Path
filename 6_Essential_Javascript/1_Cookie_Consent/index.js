@@ -20,8 +20,9 @@ Challenge:
 */  
 
 const consentForm = document.getElementById('consent-form')
-
+                            //accept type is submit, will only refresh for submit not decline
 consentForm.addEventListener('submit', function(e){ //e = event, here we're using event as a parameter as a function for type submit
  e.preventDefault() //preventDefault() prevents the default behaviour of the selected event type i.e. submit here
                     // initially, the form was being refreshed and the input fields were automatically cleared out, it has prevented that from happening
+        console.log("Form submitted")
 })  
