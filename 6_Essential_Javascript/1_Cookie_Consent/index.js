@@ -20,13 +20,8 @@ consentForm.addEventListener('submit', function(e){
     </div>` 
 
     setTimeout(function(){
-        modalText.innerHTML = `
-            <div class="modal-inner-loading">
-        <img src="images/loading.svg" class="loading">
-        <p id="upload-text">Making the sale...</p>
-    </div>
-        `
-    })
+       document.getElementById('upload-text').innerHTML = `Making the sale...`
+    },1500)
   
 /*   
 Challenge: 
