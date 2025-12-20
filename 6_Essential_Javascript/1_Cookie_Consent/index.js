@@ -20,7 +20,7 @@ consentForm.addEventListener('submit', function(e){
     </div>` 
 
     setTimeout(function(){
-       document.getElementById('upload-text').innerHTML = `Making the sale...`
+       document.getElementById('upload-text').textContent = `Making the sale...`
     },1500)
   
 /*   
