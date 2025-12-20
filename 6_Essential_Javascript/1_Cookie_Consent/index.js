@@ -2,6 +2,8 @@ const modal = document.getElementById('modal')
 const modalCloseBtn = document.getElementById('modal-close-btn')
 const consentForm = document.getElementById('consent-form')
 const modalText = document.getElementById('modal-text')
+const declineBtn = document.getElementById('decline-btn')
+const modalBtns = document.getElementById('modal-choice-btns')
 
 setTimeout(function(){
     modal.style.display = 'inline'
@@ -9,22 +11,24 @@ setTimeout(function(){
 
 modalCloseBtn.addEventListener('click', function(){
     modal.style.display = 'none'
-}) 
+})
+
+declineBtn.addEventListener('mouseenter', function(){
+    console.log('hovered')
+    modalBtns.classList.toggle('reverse') //element.classList.toggle('classname'), it will add another class from the css to the HTML elements class
+                                            //making a single class have properties of two css classes, initially it was modal-btns and after classlist.toggle, it became modal-btn reverse, (both css classes)
+})
 
 /*   
 Challenge: 
-1. Take control of the decline btn. (What do you
-   need to do to make that possible?)
-2. Set up an eventListener that is triggered 
-   when a user's cursor hovers over the decline 
-   button. (Google the event to listen out for!)
-3. For now, just log out "hovered" when that 
-   happens. 
+1. Take control of the div holding the buttons.
+2. In index.css, set up a selector for a new class
+   that uses flex-direction to reverse the order 
+   of its child elements.
+3. Toggle that class on the div holding the buttons 
+   when a user's cursor hovers over the decline button.
 */ 
 
-document.getElementById('decline-btn').addEventListener('mouseover', function(){ //mouseover event, listens for hover
-    console.log("hovered")
-})
 
 
 consentForm.addEventListener('submit', function(e){

@@ -139,7 +139,9 @@ input{
 }
 
 /* modal after submit */
-
+.reverse{
+    flex-direction: row-reverse;
+}
 .loading{
     width: 100%; 
     margin-top: 10px;
@@ -153,4 +155,14 @@ input{
     height: 140px;
     line-height: 23px;
     margin-bottom: 0;
+}
+
+.idiot-gif{
+    width: 95%;
+    margin: 0 auto;
+}
+
+.idiot-gif img{
+    box-shadow: 1px 1px 3px #999;
+    border-radius: 5px;
 }
