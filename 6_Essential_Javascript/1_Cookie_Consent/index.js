@@ -13,6 +13,22 @@ modalCloseBtn.addEventListener('click', function(){
 
 consentForm.addEventListener('submit', function(e){
     e.preventDefault()
+
+/*   
+Challenge: 
+1. Inside the body of this event listener, 
+   create a const and set it equals to a new 
+   instance of FormData which takes in our HTML 
+   form element as a parameter.
+2. Log out the const (you should just get 
+   a FormData object).
+*/ 
+    const consentFormData = new FormData(consentForm) // used be prefixed with a new keyword, as FormData is a special type of function called constructor
+                                                  //it will return us the data of the form, in the form of an object
+    console.log(consentFormData)
+
+   } )
+    
     modalText.innerHTML = `
     <div class="modal-inner-loading">
         <img src="images/loading.svg" class="loading">
@@ -20,32 +36,19 @@ consentForm.addEventListener('submit', function(e){
     </div>` 
     
     setTimeout(function(){
-        document.getElementById('upload-text').innerText = "Making the sale..."
+        document.getElementById('upload-text').innerText = `
+        Making the sale...`
     }, 1500)
-
+    
+    
     setTimeout(function(){
-        document.getElementById('modal-iner').innerHTML = `
-                <h2>Thanks you sucker! </h2>
-                 <p>We just sold the rights to your eternal soul.</p>
-                <div class="idiot-gif">
-                     <img src="images/pirate.gif">
-                </div>
-        `
-    },3000)
+        document.getElementById('modal-inner').innerHTML = `
+        <h2>Thanks you sucker! </h2>
+        <p>We just sold the rights to your eternal soul.</p>
+        <div class="idiot-gif">
+            <img src="images/pirate.gif">
+        </div>
+    `
+    }, 3000)
   
-/*   
-Challenge: 
-1. Make it so that 1.5 seconds after seeing the 
-   "Making the sale..." message, the modal is 
-   cleared of its content and the following 
-   string of HTML is displayed instead.
-   
-   `<h2>Thanks you sucker! </h2>
-    <p>We just sold the rights to your eternal soul.</p>
-    <div class="idiot-gif">
-        <img src="images/pirate.gif">
-    </div>
-    ` 
-*/  
 
-}) 
