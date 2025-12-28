@@ -18,7 +18,7 @@ declineBtn.addEventListener('mouseenter', function(){
     modalBtns.classList.toggle('reverse') //element.classList.toggle('classname'), it will add another class from the css to the HTML elements class
                                             //making a single class have properties of two css classes, initially it was modal-btns and after classlist.toggle, it became modal-btn reverse, (both css classes)
 })
-
+//test commit
 /*   
 Challenge: 
 1. Take control of the div holding the buttons.
