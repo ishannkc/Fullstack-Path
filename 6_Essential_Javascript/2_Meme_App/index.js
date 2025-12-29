@@ -2,22 +2,19 @@ import { catsData } from '/data.js'
 
 const emotionRadios = document.getElementById('emotion-radios')
 
+emotionRadios.addEventListener('change', highlightCheckedOption)
+
+function highlightCheckedOption(e){
 /*
 Challenge:
-1. Add an eventListener to emotionRadios that will listen 
-   out for any *change* in our radio buttons. When it detects
-   a change, it should log out the id of the element that 
-   was selected.
-⚠️️ ️T️h️is won't work if the eventListener is listening out for a 
-   'click'. Google what event to listen for - I've already 
-   given you a clue!
-*/
-        //in eventListeners, the function takes parameter 'event(e)' by default, so to get the id of a certain element if there are multiple elements in the same container, 
-            // using e.target.id is preferred than adding multiple eventlisteners
-emotionRadios.addEventListener('change', function(e){
+1. highlightCheckedOption should take control 
+   of the selected radio input and add the CSS
+   class of "highlight" to its classlist.
+*/  
+    document.getElementById(e.target.id).classList.add('highlight')
     console.log(e.target.id)
-})
-
+}
+ 
 
 function getEmotionsArray(cats){
     const emotionsArray = []    
