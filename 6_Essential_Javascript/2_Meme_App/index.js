@@ -37,18 +37,21 @@ function getMatchingCatsArray(){
 function getSingleCatObject(){
     
     const catsArray = getMatchingCatsArray()
-  
+    
+    if (catsArray.length === 1){
+        console.log(catsArray[0])
+    }
+    else {
 /*
 Challenge:
-1. Set up an if to check if there is only one
-   cat object in the array. If there is, log
-   out that cat object (but not the whole array!)
-   {}
-   Test: "happy", animated GIFS only checked.
-*/  
-    if(catsArray.length === 1){
-        console.log(catsArray[0]) //since there will be only 1 array, we log the only element in it, which will be in position 0
+1. If catsArray has more than one object, 
+   select an object at random and log it out.
+*/ 
+
+            let getRandom = Math.floor(Math.random() * catsArray.length)
+            console.log(catsArray[getRandom])
     }
+    
 }
 
 function renderCat(){
