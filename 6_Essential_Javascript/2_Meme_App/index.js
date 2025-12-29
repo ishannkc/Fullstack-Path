@@ -1,36 +1,30 @@
 import { catsData } from '/data.js'
 
 const emotionRadios = document.getElementById('emotion-radios')
-
-/*
-Challenge:
-1. Set up an eventlistener which calls a new
-   function called "getMatchingCatsArray" when
-   the "Get Image" button is clicked.
-2. getMatchingCatsArray should save the value
-   of the checked radio input to a const and 
-   log out that const.
-*/
-
 const getImageBtn = document.getElementById('get-image-btn')
 
-getImageBtn.addEventListener('click', getMatchingCatsArray)
-
-//.querySelector is a powerful DOM method to control the inner type element of an html element
-function getMatchingCatsArray(e){
-    const checkedRadioInput = document.querySelector('input[type="radio"]:checked')
-    console.log(checkedRadioInput.value)
-}
-
 emotionRadios.addEventListener('change', highlightCheckedOption)
+
+getImageBtn.addEventListener('click', getMatchingCatsArray)
 
 function highlightCheckedOption(e){
     const radios = document.getElementsByClassName('radio')
     for (let radio of radios){
         radio.classList.remove('highlight')
     }
-    // remove all instances of the highlight class
     document.getElementById(e.target.id).parentElement.classList.add('highlight')
+} 
+
+function getMatchingCatsArray(){
+/*
+Challenge:
+1. Add code to getMatchingCatsArray so 
+   that the two existing lines of code 
+   only run if an emotion has been selected.
+*/  
+    if(document.querySelector('input[type="radio"]:checked')){
+    const selectedEmotion = document.querySelector('input[type="radio"]:checked').value
+    console.log(selectedEmotion)}
 }
 
 function getEmotionsArray(cats){
