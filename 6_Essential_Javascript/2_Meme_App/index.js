@@ -4,17 +4,21 @@ const emotionRadios = document.getElementById('emotion-radios')
 
 emotionRadios.addEventListener('change', highlightCheckedOption)
 
-//.parentElement gets the parent element of multiple elements inside it, and classList.add concatenates the new class, to it
 function highlightCheckedOption(e){
-    document.getElementById(e.target.id).parentElement.classList.add('highlight')
 /*
 Challenge:
-1. Change the code in line 8 so we add the 
-   'highlight' class to the parent of the 
-   selected input radio.
-*/
+1. Create an array of all items that have 
+   the "radio" class.
+2. Iterate over the array and remove the 
+   "highlight" class from each one.
+*/ 
+    document.getElementById(e.target.id).parentElement.classList.add('highlight')
+
+   const radioArray = document.getElementsByClassName('radio')
+    for(radio of radioArray){
+        radio.classList.remove('highlight')
+    }
 }
- 
 
 function getEmotionsArray(cats){
     const emotionsArray = []    
