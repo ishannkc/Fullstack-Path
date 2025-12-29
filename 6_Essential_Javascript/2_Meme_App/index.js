@@ -16,24 +16,25 @@ function highlightCheckedOption(e){
     document.getElementById(e.target.id).parentElement.classList.add('highlight')
 }
 
-
 function getMatchingCatsArray(){     
     if(document.querySelector('input[type="radio"]:checked')){
         const selectedEmotion = document.querySelector('input[type="radio"]:checked').value
         const isGif = gifsOnlyOption.checked
+        
+        const matchingCatsArray = catsData.filter(function(cat){
 /*
 Challenge:
-1. Use the .filter() and .includes() methods to get 
-   an array of cats which have the selected emotion
-   in their emotionTags array. 
-2. Store this array in a const and log it out to check
-   it's working. Think: what would be a good name for the
-   const?
-*/                  //.filter() method that helps to get the element we want from the array
-        const matchingCatsEmotion = catsData.filter(function(emotion){
-            return emotion.emotionTags.includes(selectedEmotion)    //we will get the emotion we choose in the UI from the emotionTags array
-        }) 
-        console.log(matchingCatsEmotion)
+1. Change the .filter() method's function so it returns an 
+   array that only has GIFs if the 'GIFs only' option is 
+   checked. If the 'GIFs only' option is not checked, it
+   should return an array of all matches as it does now.
+*/              if(isGif)   //if isGif is checked
+                    return cat.emotionTags.includes(selectedEmotion) && cat.isGif //gets and adds the selected Emotions and those cats data which have isGif = true
+            else{
+                return cat.emotionTags.includes(selectedEmotion)
+            }
+        })
+        console.log(matchingCatsArray)
     }  
 }
 
