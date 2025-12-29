@@ -47,7 +47,7 @@ Challenge:
 1. If catsArray has more than one object, 
    select an object at random and log it out.
 */ 
-
+            
             let getRandom = Math.floor(Math.random() * catsArray.length)
             console.log(catsArray[getRandom])
     }
