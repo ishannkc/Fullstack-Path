@@ -6,7 +6,7 @@ const gifsOnlyOption = document.getElementById('gifs-only-option')
 
 emotionRadios.addEventListener('change', highlightCheckedOption)
 
-getImageBtn.addEventListener('click', getMatchingCatsArray)
+getImageBtn.addEventListener('click', renderCat)
 
 function highlightCheckedOption(e){
     const radios = document.getElementsByClassName('radio')
@@ -22,22 +22,39 @@ function getMatchingCatsArray(){
         const isGif = gifsOnlyOption.checked
         
         const matchingCatsArray = catsData.filter(function(cat){
-/*
-Challenge:
-1. Change the .filter() method's function so it returns an 
-   array that only has GIFs if the 'GIFs only' option is 
-   checked. If the 'GIFs only' option is not checked, it
-   should return an array of all matches as it does now.
-*/              if(isGif)   //if isGif is checked
-                    return cat.emotionTags.includes(selectedEmotion) && cat.isGif //gets and adds the selected Emotions and those cats data which have isGif = true
+            
+            if(isGif){
+                return cat.emotionTags.includes(selectedEmotion) && cat.isGif
+            }
             else{
                 return cat.emotionTags.includes(selectedEmotion)
-            }
+            }            
         })
-        console.log(matchingCatsArray)
-    }  
+        return matchingCatsArray 
+    }   
 }
 
+function getSingleCatObject(){
+    
+    const catsArray = getMatchingCatsArray()
+  
+/*
+Challenge:
+1. Set up an if to check if there is only one
+   cat object in the array. If there is, log
+   out that cat object (but not the whole array!)
+   {}
+   Test: "happy", animated GIFS only checked.
+*/  
+    if(catsArray.length === 1){
+        console.log(catsArray[0]) //since there will be only 1 array, we log the only element in it, which will be in position 0
+    }
+}
+
+function renderCat(){
+    getSingleCatObject() // temporary 
+}
+ 
 function getEmotionsArray(cats){
     const emotionsArray = []    
     for (let cat of cats){
