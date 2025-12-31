@@ -8,3 +8,10 @@
 - data attributes
 - conditionally render styles
 - NOT operator(!)
+
+
+.forEach() = method for iterating over arrays
+
+array.forEach(function(parameter){ // inside the parameter is the Index i to be passed in terms of a loop
+
+})

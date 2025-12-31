@@ -7,70 +7,38 @@ tweetBtn.addEventListener('click', function(){
 })
 
 function getFeedHtml(){
+    
 /*
 Challenge:
-1. Use a "for of" to iterate over the data and 
-   create HTML string for each tweet using the 
-   boilerplate below. Replace UPPERCASE text
-   with data from the tweets. 
-2. Store this HTML in a let called "feedHtml".
-3. Log out feedHtml.
-4. Call getFeedHtml to check it's working.
-*/  
-
-
-let feedHtml = ``
-   for(let boilerplate of tweetsData){
-      feedHtml += `  <div class="tweet">
-    <div class="tweet-inner">
-            <img src="${boilerplate.profilePic}" class="profile-pic">
-            <div>
-                  <p class="handle">${boilerplate.handle}</p>
-                  <p class="tweet-text">${boilerplate.tweetText}</p>
-                  <div class="tweet-details">
-                     <span class="tweet-detail">
-                      ${boilerplate.replies.length}
-                     </span>
-                      <span class="tweet-detail">
-                        ${boilerplate.likes}
-                     </span>
-                     <span class="tweet-detail">
-                        ${boilerplate.retweets}
-                     </span>
-                  </div>   
-            </div>            
-         </div>
-      </div>
-      `  
-   }
-   return feedHtml
-  
-}
-
-getFeedHtml()
-
-
-/*
+1. Replace the for of with a forEach.
+*/
+      
+    let feedHtml = ``
+    tweetsData.forEach(function(tweet){
+        feedHtml += `
 <div class="tweet">
     <div class="tweet-inner">
-        <img src="URL OF PROFILE PIC" class="profile-pic">
+        <img src="${tweet.profilePic}" class="profile-pic">
         <div>
-            <p class="handle">TWEET HANDLE</p>
-            <p class="tweet-text">TWEET TEXT</p>
+            <p class="handle">${tweet.handle}</p>
+            <p class="tweet-text">${tweet.tweetText}</p>
             <div class="tweet-details">
                 <span class="tweet-detail">
-                    NUMBER OF REPLIES
+                    ${tweet.replies.length}
                 </span>
                 <span class="tweet-detail">
-                    NUMBER OF LIKES
+                    ${tweet.likes}
                 </span>
                 <span class="tweet-detail">
-                    NUMBER OF RETWEETS
+                    ${tweet.retweets}
                 </span>
             </div>   
         </div>            
     </div>
 </div>
+`
+  })
+   return feedHtml 
+}
 
-*/
-
+console.log(getFeedHtml())
