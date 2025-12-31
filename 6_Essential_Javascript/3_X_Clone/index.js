@@ -43,7 +43,7 @@ let feedHtml = ``
       </div>
       `  
    }
-   console.log(feedHtml)
+   return feedHtml
   
 }
 
