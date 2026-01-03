@@ -147,7 +147,7 @@ input[type="radio"]{
 .meme-modal-close-btn{
     position: absolute;
     top: 2%;
-    right: 2%;
+    right: 2%;  
     background-color: transparent;
     border: 2px solid #555;
     color: #555;
