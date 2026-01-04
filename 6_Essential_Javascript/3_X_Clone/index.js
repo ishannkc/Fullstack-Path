@@ -30,7 +30,7 @@ Challenge:
         return tweet.uuid === tweetId //finding the like for the corresponding uuid
     })[0] // mainTweet = targetTweetObj[0], because when filtered, it will be stored in an array, and since the like can only occur for one uuiid at a time,    
             // there will be only array element, 
-            targetTweetObj.likes++;
+            targetTweetObj.likes++
         console.log(targetTweetObj)
   
 }
