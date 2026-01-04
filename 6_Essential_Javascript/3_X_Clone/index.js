@@ -58,18 +58,20 @@ function getFeedHtml(){
         
         let retweetIconClass = ''
         
-        if(tweet.isRetweeted){
+        if (tweet.isRetweeted){
             retweetIconClass = 'retweeted'
         }
+        
 /*
 Challenge:
-1. Use an if statement to set the value of 
-   'retweetIconClass' to the string 
-   'retweeted' if the tweet has been retweeted. 
-2. In the retweet icon tag, add 'retweetIconClass' 
-   to the list of classes.
+1. Use an if statement to check if a tweet has replies.
+2. If it does, log out the uuid for that tweet.
 */
           
+        if(tweet.replies.length > 0){
+            console.log(tweet.uuid)
+        }
+
         feedHtml += `
 <div class="tweet">
     <div class="tweet-inner">
@@ -91,7 +93,7 @@ Challenge:
                     ${tweet.likes}
                 </span>
                 <span class="tweet-detail">
-                    <i class=" ${retweetIconClass} fa-solid fa-retweet"
+                    <i class="fa-solid fa-retweet ${retweetIconClass}"
                     data-retweet="${tweet.uuid}"
                     ></i>
                     ${tweet.retweets}
