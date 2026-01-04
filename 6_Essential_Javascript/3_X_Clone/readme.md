@@ -31,3 +31,7 @@ array.forEach(function(parameter){ // inside the parameter is the Index i to be 
 - NOT OPerator(!)
   -flips the value of any variable/object
   - returns true for false and false for true
+
+- textarea
+  multi-line input field
+
