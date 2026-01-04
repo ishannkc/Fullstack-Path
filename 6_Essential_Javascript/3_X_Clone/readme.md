@@ -18,7 +18,7 @@ array.forEach(function(parameter){ // inside the parameter is the Index i to be 
 
 - CDN = Content Delivery Service
     remote service, provides assest to our web application
-    fonts, icons, and all
+    fonts, icons, and also for generating UUIDS
 
 - data attributes: storing extra information in HTML elements
     data-* = data- is the syntax and * represents the unique-name
