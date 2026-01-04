@@ -26,12 +26,13 @@ Challenge:
    should be decremented.
 */      
     if(targetTweetObj.isLiked === false){
-        targetTweetObj.isLiked = true
+        // targetTweetObj.isLiked = true
     targetTweetObj.likes++
     } else{
-        targetTweetObj.isLiked = false
+        // targetTweetObj.isLiked = false
         targetTweetObj.likes--
-    }
+    }   
+    targetTweetObj.isLiked = !targetTweetObj.isLiked // Logical NOT(!), flips the value, return false for true and true for false
     
     render()
 }
