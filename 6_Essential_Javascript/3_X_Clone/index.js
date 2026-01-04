@@ -12,27 +12,28 @@ document.addEventListener('click', function(e){
     }
 })
 
-function handleLikeClick(tweetId){
+function handleLikeClick(tweetId){ 
+    const targetTweetObj = tweetsData.filter(function(tweet){
+        return tweet.uuid === tweetId
+    })[0]
+    
 /*
 Challenge:
-1. Iterate over tweetsData and use the uuid 
-   saved in tweetId to identify the liked
-   tweet's object. Save that object to a 
-   new const called 'targetTweetObj'.
-⚠️ targetTweetObj should hold an object, NOT
-   an array.
-2. Increment targetTweetObj's 'likes' count 
-   by 1.
-3. Log out targetTweetObj.
-*/  
-
-    const targetTweetObj = tweetsData.filter(function(tweet){
-        return tweet.uuid === tweetId //finding the like for the corresponding uuid
-    })[0] // mainTweet = targetTweetObj[0], because when filtered, it will be stored in an array, and since the like can only occur for one uuiid at a time,    
-            // there will be only array element, 
-            targetTweetObj.likes++
-        console.log(targetTweetObj)
-  
+1. When a tweet is liked, it's 'isLiked' property
+   should be set to true.
+2. When a tweet is unliked, it's 'isLiked' property
+   should be set to false and its 'likes' count
+   should be decremented.
+*/      
+    if(targetTweetObj.isLiked === false){
+        targetTweetObj.isLiked = true
+    targetTweetObj.likes++
+    } else{
+        targetTweetObj.isLiked = false
+        targetTweetObj.likes--
+    }
+    
+    render()
 }
 
 function getFeedHtml(){
