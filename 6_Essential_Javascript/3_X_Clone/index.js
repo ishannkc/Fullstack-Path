@@ -6,20 +6,28 @@ tweetBtn.addEventListener('click', function(){
     console.log(tweetInput.value)
 })
 
-document.addEventListener('click', function(e){ //listens for click in the whole document/entire page
+document.addEventListener('click', function(e){
+
 /*
 Challenge:
-1. When a like icon is clicked, this function 
-   should log out the contents of the 'data-like' 
-   data-attribute.
-
-⚠️ Clicking on the page but not on the like icon
-   will log out 'undefined'. That is absolutely fine.
+1. If a like icon has been clicked, call handleLikeClick
+   passing in the uuid that is stored in the like icon's 
+   data attribute. 
 */  
-
-    console.log(e.target.dataset.like) //in webpages, the contents of data attributes are stored inside the target element as an object,
-                                                //so, we trigger the event, e.target.dataset.unique-name
+    if(e.target.dataset.like){
+        handleLikeClick(e.target.dataset.like)
+    }
 })
+
+function handleLikeClick(tweetId){
+/*
+Challenge:
+2. handleLikeClick should take in a parameter. 
+   You can call this parameter 'tweetId'. For 
+   now just log out tweetId.
+*/  
+    console.log(tweetId)
+}
 
 function getFeedHtml(){
     let feedHtml = ``
