@@ -9,16 +9,10 @@ tweetBtn.addEventListener('click', function(){
 document.addEventListener('click', function(e){
     if(e.target.dataset.like){
        handleLikeClick(e.target.dataset.like) 
-    } else if (e.target.dataset.retweet){
+    }
+    else if(e.target.dataset.retweet){
         handleRetweetClick(e.target.dataset.retweet)
     }
-    
-/*
-Challenge:
-1. Make this eventListener call "handleRetweetClick" 
-   when the retweet icon is clicked, passing in the
-   uuid from that tweet.  
-*/
 })
 
 function handleLikeClick(tweetId){ 
@@ -37,33 +31,45 @@ function handleLikeClick(tweetId){
 }
 
 function handleRetweetClick(tweetId){
-/*
-Challenge:
-2. Find the retweeted tweet's object in tweetsData 
-   and save it to a const.
-3. Increment or decrement the retweet count of the 
-   tweet and flip its isRetweeted boolean.
-4. Call the render function.  
-*/      
-    const targetRetweetObj = tweetsData.filter(function(retweet){
-        return retweet.uuid === tweetId
+    const targetTweetObj = tweetsData.filter(function(tweet){
+        return tweet.uuid === tweetId
     })[0]
-
-    if(targetRetweetObj.isRetweeted){
-        targetRetweetObj.retweets--
-    } else{
-        targetRetweetObj.retweets++
+    
+    if(targetTweetObj.isRetweeted){
+        targetTweetObj.retweets--
     }
-    targetRetweetObj.isRetweeted = !targetRetweetObj.isRetweeted
-
-    render()
-
+    else{
+        targetTweetObj.retweets++
+    }
+    targetTweetObj.isRetweeted = !targetTweetObj.isRetweeted
+    render() 
 }
 
 function getFeedHtml(){
     let feedHtml = ``
     
     tweetsData.forEach(function(tweet){
+        
+        let likeIconClass = ''
+        
+        if (tweet.isLiked){
+            likeIconClass = 'liked'
+        }
+        
+        let retweetIconClass = ''
+        
+        if(tweet.isRetweeted){
+            retweetIconClass = 'retweeted'
+        }
+/*
+Challenge:
+1. Use an if statement to set the value of 
+   'retweetIconClass' to the string 
+   'retweeted' if the tweet has been retweeted. 
+2. In the retweet icon tag, add 'retweetIconClass' 
+   to the list of classes.
+*/
+          
         feedHtml += `
 <div class="tweet">
     <div class="tweet-inner">
@@ -79,13 +85,13 @@ function getFeedHtml(){
                     ${tweet.replies.length}
                 </span>
                 <span class="tweet-detail">
-                    <i class="fa-solid fa-heart"
+                    <i class="fa-solid fa-heart ${likeIconClass}"
                     data-like="${tweet.uuid}"
                     ></i>
                     ${tweet.likes}
                 </span>
                 <span class="tweet-detail">
-                    <i class="fa-solid fa-retweet"
+                    <i class=" ${retweetIconClass} fa-solid fa-retweet"
                     data-retweet="${tweet.uuid}"
                     ></i>
                     ${tweet.retweets}
