@@ -2,10 +2,7 @@ import { tweetsData } from './data.js'
 import {v4 as uuidv4} from "https://jspm.dev/uuid" //import through CDN, to generate random UUIDS
     // v4 is the original function name in the original build
     // v4 is used as uuidv4(custom-name) in our code so that if there is a function named v4 in our code already, there are no conflicts
-/*
-Challenge:
-1. Bring in uuidjs.
-*/
+
 
 const tweetInput = document.getElementById('tweet-input')
 
@@ -61,15 +58,10 @@ function handleReplyClick(replyId){
 function handleTweetBtnClick(){
 /*
 Challenge:
-2. When the Tweet button is clicked, log out an object
-   for a new tweet. Make sure you include the text of 
-   the tweet (how can you get that?) and a unique 
-   identifier using uuidjs.
-   
-   The handle @Scrimba (or whatever you prefer) and 
-   the profile pic scrimbalogo.png can be hard-coded.
+1. Add the new tweet object to 'tweetsData'
+   and make it render at the top of the feed. 
 */ 
-    const newTweetObj = {
+    let newTweetObj = {
             handle: `@Ishan`,
             profilePic: `images/scrimbalogo.png`,
             likes: 0,
@@ -80,10 +72,10 @@ Challenge:
             isRetweeted: false,
             uuid: `${uuidv4()}`,
     }
-    console.log(newTweetObj)
+ 
             
-
-    
+    tweetsData.unshift(newTweetObj) //.unshift() adds an element to the top of the array while .push() adds to the end
+    render()
 }
 
 function getFeedHtml(){
