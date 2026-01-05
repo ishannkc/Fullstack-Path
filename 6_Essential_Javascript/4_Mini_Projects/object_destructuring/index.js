@@ -26,5 +26,12 @@ E.g. "I would love to go to Austin, Texas to visit the Tesla HQ.
 //obj destructuring, better than writing a separate const for each object
 const {destination, activity, accommodation, companion} = dreamHoliday
 
+
+//we can also do it this way, but through obj destructing the code is more DRYier and better
+// const destination = dreamHoliday.destination
+// const activity = dreamHoliday.activity
+// const accommodation = dreamHoliday.accommodation
+// const companion = dreamHoliday.companion
+
 console.log(`I would love to go to the ${destination} for my ${activity}. I'd stay in a 
     ${accommodation} and hang out with ${companion}.  `)
