@@ -1,0 +1,18 @@
+## Learnings:
+
+- object destructuring
+- .map()
+- .join()
+- function expressions
+- arrow functions
+- import/export
+- .reduce()
+- default parameters
+- ternary operator
+- Rest parameters
+- the spread operator
+- short-circuiting
+- constructor function
+- JS classes
+
+- object destructuring = a way to access/exract properties of an object into distinct variables
