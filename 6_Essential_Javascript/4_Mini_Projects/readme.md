@@ -20,3 +20,4 @@
 - .join() = method of creating strings from array of elements
 - function expressions = when a function is assigned to a const + function expressions cannot be hoisted
 - arrow functions = super-concise function expressions, (doesn't need the function keyword as well)
+- import/export = a way of importing and exporting a particular function/object from another file or directory
