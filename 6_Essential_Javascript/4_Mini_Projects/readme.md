@@ -16,3 +16,4 @@
 - JS classes
 
 - object destructuring = a way to access/exract properties of an object into distinct variables
+- .map() = a method of iterating over arrays which also gives us a new array
