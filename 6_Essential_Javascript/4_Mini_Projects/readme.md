@@ -21,3 +21,4 @@
 - function expressions = when a function is assigned to a const + function expressions cannot be hoisted
 - arrow functions = super-concise function expressions, (doesn't need the function keyword as well)
 - import/export = a way of importing and exporting a particular function/object from another file or directory
+- .reduce() = method which takes in two parameters, and works with each element and moves on to the next
