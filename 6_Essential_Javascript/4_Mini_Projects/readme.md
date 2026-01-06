@@ -22,3 +22,4 @@
 - arrow functions = super-concise function expressions, (doesn't need the function keyword as well)
 - import/export = a way of importing and exporting a particular function/object from another file or directory
 - .reduce() = method which takes in two parameters, and works with each element and moves on to the next
+                , the second paramter of the .reduce() method overrides the default/initial value of the first paramter of the function(inside the method)
