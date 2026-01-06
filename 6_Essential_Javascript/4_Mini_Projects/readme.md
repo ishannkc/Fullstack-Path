@@ -19,3 +19,4 @@
 - .map() = a method of iterating over arrays which also gives us a new array
 - .join() = method of creating strings from array of elements
 - function expressions = when a function is assigned to a const + function expressions cannot be hoisted
+- arrow functions = super-concise function expressions, (doesn't need the function keyword as well)
