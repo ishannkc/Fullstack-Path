@@ -18,3 +18,4 @@
 - object destructuring = a way to access/exract properties of an object into distinct variables
 - .map() = a method of iterating over arrays which also gives us a new array
 - .join() = method of creating strings from array of elements
+- function expressions = when a function is assigned to a const + function expressions cannot be hoisted
