@@ -35,3 +35,4 @@
                 where spread operators are anywhere else in the code that are working on arrays
 - short-circuiting = concise way of writing conditional logic
         with OR(||): const a = condition(if condition is true) || condition(if conditon is false)
+        with AND(&&) : if condition is true && then only this will execute,(if not true then nothing will execute)
