@@ -28,3 +28,8 @@
         function (a = [defaultparameter]) so here a will have the default parameter value that we set
 - ternary operator = alternative of if/else(sometimes)
 - rest parameter = catches the arguments that do not explicity match the existing parameter
+            functionname(a, ...rest) //only is in the function definition parameter
+- spread operator = expanding and joining arrays
+            ...Arr, same syntax of rest paramter
+            but can be differentiated as rest parameter are only in funciton definitions
+                where spread operators are anywhere else in the code that are working on arrays
