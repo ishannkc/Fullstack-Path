@@ -26,3 +26,4 @@
 - default paramters = parameters that are set if there is no arugment being sent
         function() //no argument being sent
         function (a = [defaultparameter]) so here a will have the default parameter value that we set
+- ternary operator = alternative of if/else(sometimes)
