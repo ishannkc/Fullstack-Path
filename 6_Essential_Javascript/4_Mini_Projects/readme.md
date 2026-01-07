@@ -33,3 +33,5 @@
             ...Arr, same syntax of rest paramter
             but can be differentiated as rest parameter are only in funciton definitions
                 where spread operators are anywhere else in the code that are working on arrays
+- short-circuiting = concise way of writing conditional logic
+        with OR(||): const a = condition(if condition is true) || condition(if conditon is false)
