@@ -27,3 +27,4 @@
         function() //no argument being sent
         function (a = [defaultparameter]) so here a will have the default parameter value that we set
 - ternary operator = alternative of if/else(sometimes)
+- rest parameter = catches the arguments that do not explicity match the existing parameter
