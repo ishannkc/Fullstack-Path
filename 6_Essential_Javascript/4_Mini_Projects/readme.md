@@ -38,5 +38,6 @@
         with AND(&&) : if condition is true && then only this will execute,(if not true then nothing will execute)
 - constructors: provides a new object everytime it runs
         - inbuilt constructor
-                date() constructor: gives a date as an object
+           - Date() constructor: gives a date as an object
                                 const a = new Date()
+               - Error(), String(), Number(), Array(), Object(), Boolean()
