@@ -36,7 +36,7 @@
 - short-circuiting = concise way of writing conditional logic
         with OR(||): const a = condition(if condition is true) || condition(if conditon is false)
         with AND(&&) : if condition is true && then only this will execute,(if not true then nothing will execute)
-- constructors: provides a new object everytime it runs
+- constructors: provides a new object everytime it runs, setup once and will give new instances everytime it runs
         - inbuilt constructor
            - Date() constructor: gives a date as an object
                                 const a = new Date()
