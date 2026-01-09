@@ -1,9 +1,52 @@
-<html>
-    <head>
-       <link rel="stylesheet" href="index.css">
-    </head>
-    <body>
-	<script src="index.js"></script>
-    </body>
-</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jimmy's Diner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Smythe&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
 
+    <main class="container">
+        <header class="hero">
+            <div class="hero-content">
+                <h1>Jimmy's Diner</h1>
+                <p>The best burgers and pizzas in town.</p>
+            </div>
+        </header>
+
+        <section id="menu-container" class="menu-list">
+            <!-- menu-items here -->
+        </section>
+
+        <section id="order-section" class="order-section">
+            <!-- order section here -->
+        </section>
+
+        <!-- payment details section-->
+        <div id="payment-modal" class="modal">
+            <div class="modal-content">
+                <h2>Enter card details</h2>
+                <form id="payment-form">
+                    <input type="text" placeholder="Enter your name" required>
+                    <input type="number" placeholder="Enter card number" required>
+                    <input type="password" placeholder="Enter CVV" required>
+                    <button type="submit" class="pay-btn">Pay</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- success message section -->
+        <div id="success-msg" class="success-banner hidden">
+            Thanks, James! Your order is on its way!
+        </div>
+    </main>
+
+
+    <script src="index.js" type="module"></script>
+</body>
+</html>
