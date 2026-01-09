@@ -18,13 +18,29 @@
             
 //             <button id="complete-order-btn" class="complete-btn">Complete order</button>
 
-// menu Section 
-// <div class="menu-item">
-//                 <span class="item-emoji">🍕</span>
-//                 <div class="item-info">
-//                     <h3>Pizza</h3>
-//                     <p class="ingredients">pepperoni, mushroom, mozzarella</p>
-//                     <p class="price">$14</p>
-//                 </div>
-//                 <button class="add-btn" data-id="0">+</button>
-//             </div>
+import { menuArray } from "./data.js";
+
+const menuArea = document.getElementById('menu-container') 
+
+function menuList(){
+    const menuItems = menuArray.map(menu => 
+         `
+            <div class="menu-item">
+                <span class="item-emoji">${menu.emoji}</span>
+                <div class="item-info">
+                    <h3>${menu.name}</h3>
+                    <p class="ingredients">${menu.ingredients}</p>
+                    <p class="price">$ ${menu.price}</p>
+                </div>
+                <button class="add-btn" data-id="${menu.id}">+</button>
+            </div>  
+     `
+    ).join(' ')
+    return menuItems
+}
+
+
+function renderMenu(){
+    menuArea.innerHTML = menuList()
+}
+renderMenu()
