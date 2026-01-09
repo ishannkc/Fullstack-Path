@@ -32,7 +32,7 @@ function menuList(){
                     <p class="ingredients">${menu.ingredients}</p>
                     <p class="price">$ ${menu.price}</p>
                 </div>
-                <button class="add-btn" data-id="${menu.id}">+</button>
+                <button class="add-btn" id="${menu.id}">+</button>
             </div>  
      `
     ).join(' ')
