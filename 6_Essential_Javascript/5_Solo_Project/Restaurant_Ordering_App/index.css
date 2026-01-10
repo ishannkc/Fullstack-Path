@@ -205,3 +205,12 @@ input {
 }
 
 .hidden { display: none; }
+.remove-btn:hover{
+    text-decoration: underline;
+}
+.add-btn:hover{
+    background-color: #F0F0F0;
+}
+.complete-btn:hover, .pay-btn:hover{
+    background-color: #0FBF87;
+}
