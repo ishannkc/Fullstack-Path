@@ -6,6 +6,8 @@ const orderArea = document.getElementById('order-section')
 document.addEventListener('click', function(e){
     if(e.target.dataset.id){
         handleOrderList(e.target.dataset.id)
+    } else if(e.target.dataset.remove){
+        removeOrderList(e.target.dataset.remove)
     }
 })
 
@@ -16,6 +18,12 @@ function handleOrderList(menuId){
         return order.id === Number(menuId)
     })
    finalOrderList.push(targetOrderList)
+    renderOrder()
+}
+function removeOrderList(orderId){
+    finalOrderList = finalOrderList.filter(order=>{
+        return order.id !== Number(orderId) //will remove if id matches
+    })
     renderOrder()
 }
 
@@ -55,7 +63,7 @@ function renderOrder(){
                 <div class="order-item">
                     <div class="order-item-left">
                         <span class="order-item-name">${orders.name}</span>
-                        <button class="remove-btn">remove</button>
+                        <button class="remove-btn" data-remove = "${orders.id}">remove</button>
                     </div>
                     <span class="order-item-price">$ ${orders.price}</span>
                  </div>
