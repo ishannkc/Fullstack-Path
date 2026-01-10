@@ -15,6 +15,23 @@ document.addEventListener('click', function(e){
     }
 })
 
+document.addEventListener('submit', function(e){
+    if(e.target.id === 'payment-form'){
+    e.preventDefault()// prevent refreshing
+
+    document.getElementById('payment-modal').classList.add('hidden')
+
+    orderArea.innerHTML = ''
+
+    const successMsg = document.getElementById('success-msg')
+    successMsg.innerHTML = `Thanks, ! Your order is on its way!`
+        successMsg.classList.remove('hidden')
+        
+        //clear for next order
+        finalOrderList = []
+    }
+})
+
 let finalOrderList = []
 
 function handleOrderList(menuId){
@@ -108,11 +125,10 @@ function getPaymentDetails(){
 
                     <input type="password" placeholder="Enter CVV" required maxlength=3
                     oninput = "this.value = this.value.replace(/[^0-9]/g, '')">
-                    <button type="submit" class="pay-btn">Pay</button>
+                    <button id = "pay-btn" type="submit" class="pay-btn">Pay</button>
                 </form>
             </div>
     `
-
  }
 
 
