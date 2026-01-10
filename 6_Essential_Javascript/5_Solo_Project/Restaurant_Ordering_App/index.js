@@ -23,8 +23,11 @@ document.addEventListener('submit', function(e){
 
     orderArea.innerHTML = ''
 
+
+    const paymentData = new FormData(e.target) //inbuilt-constructor
+    const name = paymentData.get('fullName')
     const successMsg = document.getElementById('success-msg')
-    successMsg.innerHTML = `Thanks, ! Your order is on its way!`
+    successMsg.innerHTML = `Thanks, ${name} ! Your order is on its way!`
         successMsg.classList.remove('hidden')
         
         //clear for next order
@@ -115,7 +118,7 @@ function getPaymentDetails(){
         <div class="modal-content">
                 <h2>Enter card details</h2>
                 <form id="payment-form">
-                    <input type="text" placeholder="Enter your name" required>
+                    <input type="text" name ="fullName" placeholder="Enter your name" required>
 
                     <input 
                     type="text" placeholder="Enter card number" maxlength = "16"  
