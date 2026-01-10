@@ -145,8 +145,8 @@ body {
 }
 
 /* Modal Styling */
-.modal {
-    display: none; /* Toggle with JS */
+.modal { 
+    display: flex;
     position: fixed;
     top: 0;
     left: 0;

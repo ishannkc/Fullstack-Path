@@ -3,11 +3,15 @@ import { menuArray } from "./data.js";
 const menuArea = document.getElementById('menu-container') 
 const orderArea = document.getElementById('order-section')
 
+
 document.addEventListener('click', function(e){
     if(e.target.dataset.id){
         handleOrderList(e.target.dataset.id)
     } else if(e.target.dataset.remove){
         removeOrderList(e.target.dataset.remove)
+    } else if(e.target.id === 'complete-order-btn'){
+        document.getElementById('payment-modal').innerHTML = getPaymentDetails()
+        document.getElementById('payment-modal').classList.remove('hidden')
     }
 })
 
@@ -88,5 +92,30 @@ function renderOrder(){
     `
     orderArea.innerHTML =finalOrderHtml 
 }
+
+function getPaymentDetails(){
+        return `
+        <div class="modal-content">
+                <h2>Enter card details</h2>
+                <form id="payment-form">
+                    <input type="text" placeholder="Enter your name" required>
+
+                    <input 
+                    type="text" placeholder="Enter card number" maxlength = "16"  
+                    oninput = "this.value = this.value.replace(/[^0-9]/g, '')"
+                    
+                    required  >
+
+                    <input type="password" placeholder="Enter CVV" required maxlength=3
+                    oninput = "this.value = this.value.replace(/[^0-9]/g, '')">
+                    <button type="submit" class="pay-btn">Pay</button>
+                </form>
+            </div>
+    `
+
+ }
+
+
+
 
 
