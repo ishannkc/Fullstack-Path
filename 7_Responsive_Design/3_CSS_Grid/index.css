@@ -12,59 +12,67 @@ body {
     Layout
    ================= */
    
+/*
+Challenge 1:
+    1. Assign each card a grid-area name.
+*/
+   
+.technology {
+    grid-area: tech;
+}
+
+.environment {
+    grid-area: envi;
+}
+    
+.nasa {
+    grid-area: nasa;
+}
+
+.physics {
+    grid-area: phys; 
+}
+
+.health {
+    grid-area: heal;
+} 
+
+/*
+Challenge 2:
+    1. Use grid-template-areas to define 
+       the layout at each size.
+       (Keep the existing column templates.) 
+*/
+
 main {
     display: grid;
-    grid-template-columns: 1fr;
     gap: 1em;
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+        "tech"
+        "envi"
+        "nasa"
+        "phys"
+        "heal";
 }
 
 @media (min-width: 500px) {
     main {
         grid-template-columns: 1fr 1fr;
+        grid-template-areas: 
+            "tech tech"
+            "envi nasa"
+            "phys nasa"
+            "heal heal";
     } 
-    .technology {
-        grid-column: span 2;
-    }
-    .nasa {
-        grid-row: span 2;
-    }
-    .health {
-        grid-column: span 2;
-    }  
 }
 
 @media (min-width: 870px) {
-/*
-Challenge:
-    1. Create a 12 column layout. 
-       (Don’t write 1fr 12 times 😡)
-    2. Place the items using grid lines.
-       (📝 Try to write as little CSS as possible.)  
-*/
     main {
-        grid-template-columns: repeat(12, 1fr)
-    }
-    
-    .technology {
-        grid-column: 1 / 7;
-    }
-    
-    .environment {
-        grid-column: 1 / 4;
-        grid-row: 2 / 3;
-    }
-     
-    .nasa {
-        grid-column: 10 / -1;
-    }
-    
-    .physics { 
-        grid-row: 1 /2;
-        grid-column: 7 / 10;
-    }
-    
-    .health {
-        grid-column: 4 / 10;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-areas: 
+            "tech tech tech tech tech tech envi envi envi nasa nasa nasa"
+            "phys phys phys heal heal heal heal heal heal nasa nasa nasa";
     }
 }
 
