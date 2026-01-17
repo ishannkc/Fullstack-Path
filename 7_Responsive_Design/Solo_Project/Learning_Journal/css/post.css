@@ -1,0 +1,52 @@
+/* --- Post/Article Page Specific Styles --- */
+
+.article-page {
+    padding-top: 40px;
+}
+
+.article-date {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.article-title {
+    font-family: 'Roboto', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.article-intro {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #444;
+    max-width: 700px;
+    margin-bottom: 40px;
+}
+
+.article-hero-img {
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+.article-hero-img img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .article-title {
+        font-size: 1.8rem;
+    }
+
+    .article-hero-img img {
+        max-height: 300px;
+    }
+}
