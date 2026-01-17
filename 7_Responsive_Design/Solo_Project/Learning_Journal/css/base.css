@@ -181,8 +181,117 @@ footer p {
 }
 
 /* --- Responsive Base --- */
-@media (max-width: 768px) {
+
+/* Tablet breakpoint */
+@media (max-width: 900px) {
+    .recent-posts {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 600px) {
+    /* Container adjustments */
+    .container {
+        padding: 0 16px;
+    }
+
+    /* Header mobile styles */
+    header {
+        padding: 16px 0;
+    }
+
+    .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    .logo-icon {
+        font-size: 1.2rem;
+        margin-right: 8px;
+    }
+
+    nav ul {
+        gap: 16px;
+    }
+
+    nav a {
+        font-size: 0.75rem;
+        letter-spacing: 0.3px;
+    }
+
+    /* Blog Grid - Single column on mobile */
     .recent-posts {
         grid-template-columns: 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .post-card h2 {
+        font-size: 1.25rem;
+    }
+
+    .post-card h3 {
+        font-size: 1.1rem;
+    }
+
+    .post-summary {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .post-date {
+        font-size: 0.75rem;
+        margin-bottom: 8px;
+    }
+
+    .post-img {
+        margin-bottom: 12px;
+    }
+
+    /* Section title mobile */
+    .section-title {
+        font-size: 1.25rem;
+        margin-bottom: 20px;
+    }
+
+    /* Recent posts section mobile */
+    .recent-posts-section {
+        margin-bottom: 40px;
+    }
+
+    /* Article content mobile */
+    .article-content {
+        margin-bottom: 40px;
+    }
+
+    .article-content h2 {
+        font-size: 1.25rem;
+        margin-top: 25px;
+        margin-bottom: 12px;
+    }
+
+    .article-content p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+
+    /* Footer mobile */
+    footer {
+        padding: 30px 0;
+    }
+
+    footer h3 {
+        font-size: 1rem;
+    }
+
+    footer p {
+        font-size: 0.75rem;
     }
 }

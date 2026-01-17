@@ -69,8 +69,58 @@
 }
 
 /* --- Responsive --- */
+
+/* Tablet breakpoint */
 @media (max-width: 768px) {
+    .hero {
+        padding: 60px 0;
+    }
+
     .hero h1 {
         font-size: 2rem;
+    }
+
+    .hero-content {
+        min-height: 250px;
+    }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 600px) {
+    .hero {
+        padding: 40px 0;
+        margin-bottom: 30px;
+    }
+
+    .hero-content {
+        min-height: auto;
+        padding: 20px 0;
+    }
+
+    .hero-date {
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .hero h1 {
+        font-size: 1.75rem;
+        line-height: 1.25;
+        margin-bottom: 12px;
+    }
+
+    .hero-desc {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        max-width: 100%;
+    }
+
+    /* View More Link mobile */
+    .view-more-container {
+        padding-bottom: 40px;
+    }
+
+    .view-more-link {
+        font-size: 0.85rem;
     }
 }

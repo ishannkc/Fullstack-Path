@@ -35,6 +35,8 @@
 }
 
 /* --- Responsive --- */
+
+/* Tablet breakpoint */
 @media (max-width: 768px) {
     .about-hero-content {
         flex-direction: column;
@@ -43,5 +45,35 @@
 
     .about-intro h1 {
         font-size: 1.5rem;
+    }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 600px) {
+    .about-hero {
+        padding: 40px 0;
+        margin-bottom: 30px;
+    }
+
+    .about-hero-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .profile-img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .about-intro h1 {
+        font-size: 1.4rem;
+        line-height: 1.35;
+        margin-bottom: 12px;
+    }
+
+    .about-intro p {
+        font-size: 0.95rem;
+        line-height: 1.5;
     }
 }

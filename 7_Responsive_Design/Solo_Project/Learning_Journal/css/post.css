@@ -41,6 +41,8 @@
 }
 
 /* --- Responsive --- */
+
+/* Tablet breakpoint */
 @media (max-width: 768px) {
     .article-title {
         font-size: 1.8rem;
@@ -48,5 +50,37 @@
 
     .article-hero-img img {
         max-height: 300px;
+    }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 600px) {
+    .article-page {
+        padding-top: 24px;
+    }
+
+    .article-date {
+        font-size: 0.75rem;
+        margin-bottom: 10px;
+    }
+
+    .article-title {
+        font-size: 1.5rem;
+        line-height: 1.25;
+        margin-bottom: 16px;
+    }
+
+    .article-intro {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 24px;
+    }
+
+    .article-hero-img {
+        margin-bottom: 30px;
+    }
+
+    .article-hero-img img {
+        max-height: 200px;
     }
 }
