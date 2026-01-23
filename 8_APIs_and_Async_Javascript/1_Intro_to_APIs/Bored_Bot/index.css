@@ -19,3 +19,7 @@ button {
     border: 1px solid darkred;
     cursor: pointer;
 }
+
+.gradient{
+    background-image: linear-gradient(to right, #642B73, #C6426E);
+}

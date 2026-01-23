@@ -4,5 +4,6 @@ document.getElementById('get-btn').addEventListener('click', function(){
         .then(data => {
             console.log(data)
             document.getElementById('get-idea').textContent = data.activity
+            document.body.classList.add('gradient')
         })
 })
