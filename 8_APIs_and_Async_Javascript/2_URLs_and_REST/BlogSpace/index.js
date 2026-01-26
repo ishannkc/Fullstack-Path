@@ -23,6 +23,6 @@ fetch("https://apis.scrimba.com/jsonplaceholder/posts")
                     <p>${item.body}</p>
             `
         })
-        document.getElementById('data').innerHTML = html
+        document.getElementById('blog-list').innerHTML = html
     })
 
