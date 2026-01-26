@@ -21,15 +21,6 @@ document.getElementById("new-post").addEventListener("submit", function(e) {
         title: postTitle,
         body: postBody
     }
-    /**
-     * Challenge: Send this off to the server!
-     * 
-     * 1. BaseURL: https://apis.scrimba.com/jsonplaceholder/
-     * 2. Endpoint: /posts
-     * 3. method: ???
-     * 4. Request body: ??? (Remember to turn it into JSON)
-     * 5. Headers: ??? (Check the JSON Placeholder API docs or past casts for help)
-     */
     fetch("https://apis.scrimba.com/jsonplaceholder/posts", {
         method: 'POST',
         body: JSON.stringify(
@@ -38,4 +29,22 @@ document.getElementById("new-post").addEventListener("submit", function(e) {
             "Content-Type" : "application/json"
         }
     })
+    .then(res => res.json())
+        .then(data => {
+            console.log(data)
+            /**
+             * Challenge: Update the DOM with the new blog entry
+             */
+
+            document.getElementById('blog-list').innerHTML = `
+                   <h3>${data.title}</h3>
+                <p>${data.body}</p>
+                <hr /> 
+                ${document.getElementById('blog-list').innerHTML} 
+            `
+            //puts the newr post to the top
+            //workflow:
+                    //the new post gets added first and then at the bottom the same line is copied that will be the previous posts, 
+                        // so if the bottom line is removed, then only the newest post will be rendered
+        })
 })
