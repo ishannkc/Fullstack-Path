@@ -18,3 +18,5 @@ the server will not keep memory of the request from the client after its respons
     
     6. Remove the bike with an ID of 56 from the list of bikes?
       /bikes/56 (DELETE)
+
+use nouns for api endpoints and 
