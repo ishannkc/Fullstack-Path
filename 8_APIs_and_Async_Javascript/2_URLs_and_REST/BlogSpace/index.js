@@ -47,5 +47,7 @@ document.getElementById("new-post").addEventListener("submit", function(e) {
 
            postsArray.unshift(data) //unshift adds an element to the start of the array
            renderPosts()
+
+           document.getElementById('new-post').reset() //form.reset() resets the input values after form submission
         })
 })
