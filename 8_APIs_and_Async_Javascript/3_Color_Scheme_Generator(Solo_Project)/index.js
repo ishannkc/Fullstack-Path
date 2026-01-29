@@ -25,10 +25,12 @@ function renderColors(){
     colorsArr.forEach(function(color){
         html += `
                 <div class="color-column">
-                <div class="color-swatch" style="background-color: ${color.hex.value};"></div>
+                <div class="color-swatch" style="background-color: ${color.hex.value};" data></div>
                 <p class="hex-code">#${color.hex.clean}</p>
             </div>
         `
     })
     document.getElementById('color-display').innerHTML = html
 }
+
+
