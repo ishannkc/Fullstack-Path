@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Scheme Generator</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <main class="app-container">
+        <form id="color-form" class="controls">
+            <input type="color" id="color-picker" value="#F55A5A">
+            
+            <select id="scheme-mode">
+                <option value="monochrome">Monochrome</option>
+                <option value="monochrome-dark">Monochrome-dark</option>
+                <option value="monochrome-light">Monochrome-light</option>
+                <option value="analogic">Analogic</option>
+                <option value="complement">Complement</option>
+                <option value="analogic-complement">Analogic-complement</option>
+                <option value="triad">Triad</option>
+            </select>
+
+            <button type="submit" id="get-btn">Get color scheme</button>
+        </form>
+
+        <section id="color-display" class="color-display">
+                <!-- hard-coded for intial design -->
+
+            <div class="color-column">
+                <div class="color-swatch" style="background-color: #F55A5A;"></div>
+                <p class="hex-code">#F55A5A</p>
+            </div>
+            <div class="color-column">
+                <div class="color-swatch" style="background-color: #2B283A;"></div>
+                <p class="hex-code">#2B283A</p>
+            </div>
+            <div class="color-column">
+                <div class="color-swatch" style="background-color: #FBF3AB;"></div>
+                <p class="hex-code">#FBF3AB</p>
+            </div>
+            <div class="color-column">
+                <div class="color-swatch" style="background-color: #AAD1B6;"></div>
+                <p class="hex-code">#AAD1B6</p>
+            </div>
+            <div class="color-column">
+                <div class="color-swatch" style="background-color: #A626D3;"></div>
+                <p class="hex-code">#A626D3</p>
+            </div>
+        </section>
+    </main>
+</body>
+
+    <script src="index.js"></script>
+</html>
