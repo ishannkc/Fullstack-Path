@@ -25,14 +25,14 @@ function filterArray(array, callback) {
     const resultingArray = []
     // Write your filtering logic here
         array.forEach(function(item){
-            if(callback(item) === true){
+            if(getpeopleWithPets(item) === true){
                 resultingArray.push(item)
             }
         })
         return resultingArray
 }
 
-function callback(people){
+function getpeopleWithPets(people){
     return people.hasPet === true
 }
 
@@ -42,5 +42,5 @@ function callback(people){
  * Note: Remember that your callback function will be given the individual item in the array for a parameter
  */
 
-const peopleWithPets = filterArray(people, callback) //will make a call to the callback function
+const peopleWithPets = filterArray(people, getpeopleWithPets) //will make a call to the getpeoplewithPets() as a callback function
 console.log(peopleWithPets)
