@@ -14,3 +14,17 @@ fetch('https://apis.scrimba.com/deckofcards/api/deck/new/shuffle/')
     })
 
 })
+
+//callback through function expressions
+let myFun = function(){
+    console.log("Hello")
+}
+let myFun2 = myFun
+    myFun2()
+
+//callback through function declaration
+function myFunction(){
+    console.log("hllo")
+}
+let myFunciton2 = myFunction
+    myFunciton2()
