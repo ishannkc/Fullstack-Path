@@ -36,5 +36,11 @@ function callback(people){
     return people.hasPet === true
 }
 
-// We'll do this later
-// const peopleWithPets = filterArray(people, /*???*/)
+/**
+ * Challenge: Use your filter array method!
+ * Given the above `people` array, return a new array with only people where `hasPet` is true
+ * Note: Remember that your callback function will be given the individual item in the array for a parameter
+ */
+
+const peopleWithPets = filterArray(people, callback) //will make a call to the callback function
+console.log(peopleWithPets)
