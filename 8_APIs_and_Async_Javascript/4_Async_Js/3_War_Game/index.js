@@ -1,10 +1,32 @@
 let deckId
+let computerPoints = 0
+let myPoints = 0
+
 const cardsContainer = document.getElementById("cards")
 const newDeckBtn = document.getElementById("new-deck")
 const drawCardBtn = document.getElementById("draw-cards")
 const drawResult = document.getElementById('draw-result')
 const cardsRemainingList = document.getElementById('cards-remaining')
+const computerScore = document.getElementById('computer-score')
+const myScore = document.getElementById('my-score')
 
+
+
+/**
+ * Challenge:
+ * 
+ * Keep score! Every time the computer wins a hand, add a point to
+ * the computer's score. Do the same for every time you win a hand.
+ * If it's a war, no points are awarded to either player. If it's 
+ * a war (same card values), no one is awarded points.
+ * 
+ * Display the computer's score above the top card, display your
+ * own score BELOW the bottom card.
+ * 
+ * Track the scores in a global variable defined at the top of this file
+ * 
+ * Add to the global scores inside the `determineCardWinner` function below.
+ */
 function handleClick() {
     fetch("https://apis.scrimba.com/deckofcards/api/deck/new/shuffle/")
         .then(res => res.json())
@@ -32,6 +54,10 @@ drawCardBtn.addEventListener("click", () => {
 
             cardsRemaining(data.remaining)
 
+            computerScore.textContent = `Score: ${computerPoints}`
+            myScore.textContent = `Score: ${myPoints}`
+
+
             cardsContainer.children[0].innerHTML = `
                 <img src=${data.cards[0].image} class="card" />
             `
@@ -51,19 +77,13 @@ function checkCards(card1, card2){
 
     if(card1Index > card2Index){
         drawResult.textContent = `Computer wins with ${card1}!`
+        computerPoints++
+        computerScore.textContent = `Score: ${computerPoints}`
     } else if (card1Index < card2Index){
         drawResult.textContent = `You win with ${card2}!`
+        myPoints++
+        myScore.textContent = `Score: ${myPoints}`
     } else{
         drawResult.textContent = `War!`
     }
 }
-/**
- * Challenge:
- * 
- * Disable the Draw button when we have no more cards to draw from
- * in the deck.
- * 
- * Disable both the functionality of the button (i.e. change
- * `disabled` to true on the button) AND the styling (i.e. add
- * a `disabled` CSS class to make it look unclickable)
- */
