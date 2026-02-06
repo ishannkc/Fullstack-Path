@@ -9,6 +9,7 @@ function handleClick() {
     fetch("https://apis.scrimba.com/deckofcards/api/deck/new/shuffle/")
         .then(res => res.json())
         .then(data => {
+            cardsRemaining(data.remaining)
             deckId = data.deck_id
         })
 }
