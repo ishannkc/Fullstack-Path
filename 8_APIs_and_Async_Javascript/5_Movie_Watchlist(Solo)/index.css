@@ -166,10 +166,10 @@ body {
 
 /* ===== MOVIE CARD ===== */
 .movie-card {
-    display: flex;
-    gap: 20px;
+    display: block;
     padding-bottom: 24px;
     border-bottom: 1px solid #2c2c2c;
+    overflow: hidden;
 }
 
 .movie-poster {
@@ -177,16 +177,17 @@ body {
     height: 150px;
     object-fit: cover;
     border-radius: 4px;
+    float: left;
+    margin-right: 20px;
 }
 
 .movie-info {
     flex: 1;
 }
 
+/* Row 1: Title + Rating */
 .movie-title-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: block;
     margin-bottom: 6px;
 }
 
@@ -194,33 +195,31 @@ body {
     font-size: 18px;
     font-weight: 500;
     color: #fff;
+    display: inline;
+    margin-right: 8px;
 }
 
 .movie-rating {
-    display: flex;
-    align-items: center;
-    gap: 4px;
     color: #fff;
     font-size: 12px;
+    display: inline;
 }
 
-.movie-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
+.movie-rating::before {
+    content: "★ ";
+    color: #FEC654;
 }
 
+/* Force line break after rating */
+.movie-rating::after {
+    content: "";
+    display: block;
+}
+
+/* Row 2: Runtime, Genre, Watchlist */
 .movie-runtime,
 .movie-genre {
-    color: #fff;
-    font-size: 12px;
-}
-
-.watchlist-btn,
-.remove-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 4px;
     background: none;
@@ -229,12 +228,35 @@ body {
     font-size: 12px;
     font-family: 'Inter', sans-serif;
     cursor: pointer;
+    text-decoration: none;
+    margin-right: 14px;
+}
+
+.watchlist-btn,
+.remove-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background-color: #fff;
+    border: none;
+    color: #000;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    margin-right: 14px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    vertical-align: middle;
+    float: right;
 }
 
 .movie-plot {
     color: #a5a5a5;
     font-size: 14px;
     line-height: 1.5;
+    display: block;
+    margin-top: 8px;
 }
 
 .read-more-btn {
@@ -245,6 +267,10 @@ body {
     font-family: 'Inter', sans-serif;
     cursor: pointer;
     margin-top: 4px;
+}
+.movies-list img{
+    width: 99px;
+    height: 147.41px;
 }
 
 /* ===== UTILITY ===== */
