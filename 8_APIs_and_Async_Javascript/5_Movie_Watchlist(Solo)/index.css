@@ -56,6 +56,8 @@ body {
     font-style: normal;
     color: #fff;
     letter-spacing: -4.5%;
+    cursor: pointer;
+    text-decoration: none;
 }
 
 .nav-link {
