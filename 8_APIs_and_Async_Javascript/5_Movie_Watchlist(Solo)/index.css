@@ -252,6 +252,21 @@ body {
     vertical-align: middle;
     float: right;
 }
+.watchlist-btn:hover, .remove-btn:hover {
+    background-color:#d5cbcb;
+    color: #fff;
+}
+.watchlist-btn.added {
+    background-color: #2ecc71;
+    color: #fff;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.watchlist-btn.added svg {
+    display: none;
+}
+
 
 .movie-plot {
     color: #a5a5a5;
