@@ -234,8 +234,7 @@ body {
     margin-right: 14px;
 }
 
-.watchlist-btn,
-.remove-btn {
+.watchlist-btn, .remove-btn {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -252,9 +251,15 @@ body {
     vertical-align: middle;
     float: right;
 }
-.watchlist-btn:hover, .remove-btn:hover {
+.remove-btn{
+    background-color: rgb(204, 10, 10);
+}
+.watchlist-btn:hover {
     background-color:#d5cbcb;
     color: #fff;
+}
+.remove-btn:hover{
+    background-color:rgba(255, 0, 0, 0.371);
 }
 .watchlist-btn.added {
     background-color: #2ecc71;
