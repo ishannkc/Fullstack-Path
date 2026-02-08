@@ -9,8 +9,13 @@ async function handleSearch(){
     const res = await fetch(`https://www.omdbapi.com/?t=${inputValue.value}&apikey=${API_KEY}`)
     const data = await res.json()
     console.log(data)
-    moviesContainer.classList.remove('hidden')
     document.getElementById('initial-state').classList.add('hidden')
+    if(data.Response === 'False'){
+        document.getElementById('no-results-state').classList.remove('hidden')
+        moviesContainer.classList.add('hidden')
+    }else{
+         moviesContainer.classList.remove('hidden')
+         document.getElementById('no-results-state').classList.add('hidden')
         moviesContainer.innerHTML = `
         <div class="movie-card">
             <img class = "movie-poster" src="${data.Poster}" alt="${data.Title} Movie Poster">
@@ -43,6 +48,7 @@ async function handleSearch(){
                 watchListBtn.setAttribute('aria-disabled', 'true')
             })
         }
+    }
         
 }
 function isInWatchlist(title){
