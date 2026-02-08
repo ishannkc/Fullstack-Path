@@ -266,6 +266,9 @@ body {
 .watchlist-btn.added svg {
     display: none;
 }
+.nav-link{
+    cursor: pointer;
+}
 
 
 .movie-plot {

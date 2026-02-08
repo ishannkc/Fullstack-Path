@@ -2,13 +2,12 @@ const searchBtn = document.getElementById('search-btn');
 const inputValue = document.getElementById('search-input')
 const moviesContainer = document.getElementById('movies-container')
 
+ const API_KEY = 'c7244e8d'
 
-const API_KEY = 'c7244e8d'
-
-async function handleSearch(){
+ async function handleSearch(){
     const res = await fetch(`https://www.omdbapi.com/?t=${inputValue.value}&apikey=${API_KEY}`)
     const data = await res.json()
-    console.log(data)
+    console.log(`fetched movie`,data)
     document.getElementById('initial-state').classList.add('hidden')
     if(data.Response === 'False'){
         document.getElementById('no-results-state').classList.remove('hidden')
@@ -51,15 +50,17 @@ async function handleSearch(){
     }
         
 }
-function isInWatchlist(title){
-    let watchlist
+
+let watchlist
+
+ function isInWatchlist(title){
     if(localStorage.getItem('watchlist')){
         watchlist = JSON.parse(localStorage.getItem('watchlist'))
     } else{
         watchlist = []
     }
 
-    return watchlist.some(function(movie){ //.some checks if there is any matching values in the array
+    return watchlist.some(function(movie){ //.some returns true if any element matches
         return movie.title === title //if title is same
     })
 }
@@ -67,10 +68,10 @@ function isInWatchlist(title){
 
 
 function addtoLocalStorage(image, title, rating, runtime, genre, plot){
-    let watchlist
+
     if(localStorage.getItem('watchlist')) //we have a watchlist already, so add a new watchlist in that
     {
-        watchlist = JSON.parse(localStorage.getItem('watchlist'))
+        watchlist = JSON.parse(localStorage.getItem('watchlist')) 
     } else{
         watchlist = []
     }
@@ -89,12 +90,46 @@ function addtoLocalStorage(image, title, rating, runtime, genre, plot){
 
     localStorage.setItem('watchlist', JSON.stringify(watchlist)) // add to localStorage
     }
-    console.log(watchlist)
+    console.log(`Added to watchlist`, watchlist)
 }
 
+if(searchBtn){ //since we are putting 2 html pages in a single js file, and the searchBtn element might not exist for another html page(watchlist.html), 
+    //so if(elementId) not added when a single js file runs multiple html pages, then there might be bugs
 searchBtn.addEventListener('click', handleSearch)
-inputValue.addEventListener('keypress', (e) => {
+}
+
+if(inputValue){
+inputValue.addEventListener('keypress', (e) => { // Search button will trigger when pressed Enter key
     if(e.key === 'Enter'){
         handleSearch()
     }
 })
+}
+//watchlist part
+const watchlistLink = document.getElementById('watchlist-link')
+
+
+if(watchlistLink){
+watchlistLink.addEventListener('click', (e)=>{
+    e.preventDefault()
+    window.location.href = 'watchlist.html'
+})
+}
+if(window.location.pathname.includes('watchlist.html')){ //if the pathname includes watchlist.html, then we get the watchlist
+        handleWatchlist()
+    }
+
+function handleWatchlist(){
+       if(localStorage.getItem(`watchlist`)){
+        watchlist = JSON.parse(localStorage.getItem('watchlist'))
+       } else{
+        watchlist = []
+       } 
+
+       if(watchlist.length === 0){
+        console.log('empty')
+       } else{
+        console.log(`watchlist ma `, watchlist)
+       }
+
+    }
