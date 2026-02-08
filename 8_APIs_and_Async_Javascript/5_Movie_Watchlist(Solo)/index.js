@@ -27,17 +27,38 @@ async function handleSearch(){
         </div>
         `
         const watchListBtn = document.getElementById('add-watchlist')
-        watchListBtn.addEventListener('click', (e)=>{
-            e.preventDefault()
-            addtoLocalStorage(
-                data.Poster, data.Title, data.imdbRating, data.Runtime, data.Genre, data.Plot
-            )
-             watchListBtn.classList.add('added')
+
+        if (isInWatchlist(data.Title)) {
+            watchListBtn.classList.add('added')
             watchListBtn.textContent = 'Added'
-            
-        })
+            watchListBtn.setAttribute('aria-disabled', 'true')
+        } else {
+            watchListBtn.addEventListener('click', (e) => {
+                e.preventDefault()
+                addtoLocalStorage(
+                    data.Poster, data.Title, data.imdbRating, data.Runtime, data.Genre, data.Plot
+                )
+                watchListBtn.classList.add('added')
+                watchListBtn.textContent = 'Added'
+                watchListBtn.setAttribute('aria-disabled', 'true')
+            })
+        }
         
 }
+function isInWatchlist(title){
+    let watchlist
+    if(localStorage.getItem('watchlist')){
+        watchlist = JSON.parse(localStorage.getItem('watchlist'))
+    } else{
+        watchlist = []
+    }
+
+    return watchlist.some(function(movie){ //.some checks if there is any matching values in the array
+        return movie.title === title //if title is same
+    })
+}
+
+
 
 function addtoLocalStorage(image, title, rating, runtime, genre, plot){
     let watchlist
@@ -47,6 +68,10 @@ function addtoLocalStorage(image, title, rating, runtime, genre, plot){
     } else{
         watchlist = []
     }
+
+    if(isInWatchlist(title)){
+        console.log(`Is already in added`)
+    } else{
     watchlist.push({
         image,
         title,
@@ -57,7 +82,7 @@ function addtoLocalStorage(image, title, rating, runtime, genre, plot){
     })
 
     localStorage.setItem('watchlist', JSON.stringify(watchlist)) // add to localStorage
-
+    }
     console.log(watchlist)
 }
 
