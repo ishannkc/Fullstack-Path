@@ -87,3 +87,8 @@ function addtoLocalStorage(image, title, rating, runtime, genre, plot){
 }
 
 searchBtn.addEventListener('click', handleSearch)
+inputValue.addEventListener('keypress', (e) => {
+    if(e.key === 'Enter'){
+        handleSearch()
+    }
+})
