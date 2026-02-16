@@ -1,7 +1,6 @@
 fetch("https://apis.scrimba.com/unsplash/photos/random?orientation=landscape&query=nature")
     .then(res => res.json())
     .then(data => {
-        console.log(data)
         document.body.style.backgroundImage = `url(${data.urls.full})`
 		document.getElementById("author").textContent = `By: ${data.user.name}`
     })
@@ -23,26 +22,27 @@ fetch(`https://api.coingecko.com/api/v3/coins/bitcoin`)
 })
 
     .then(data =>{
-        console.log(data)
-        document.getElementById('crypto-detail').innerHTML = `
+        document.getElementById('crypto-top').innerHTML = `
                                                                 <img src="${data.image.thumb}">
                                                                 <span>${data.name}</span>
                                                                 <p>💲${data.market_data.current_price.usd}</p>
                                                                 <p>⬆️${data.market_data.high_24h.usd}</p>
                                                                 <p>⬇️${data.market_data.low_24h.usd}</p>
         `
-         /**
-         * Challenge: Add the following data points underneath the 
-         * name and icon (1 paragraph each):
-         * 
-         * 1. Current price (data.market_data.current_price.usd)
-         * 2. 24-hour high price (data.market_data.high_24h.usd)
-         * 3. 24-hour low price (data.market_data.low_24h.usd)
-         * 
-         * Feel free to check the response data object for your own currency
-         * if you don't want to use USD.
-         */
     })
     .catch(err => {
         console.log(err)
     })
+
+/**
+ * Challenge: log the current time to the console, formatted
+ * like this:
+ * 
+ * 1:30 PM
+ * 
+ * Use Google and Stack Overflow to find the best way.
+ * 
+ * Good luck! 👍
+ */
+const date = new Date()
+console.log(date.toLocaleTimeString("en-us", {timeStyle: "short"}))
