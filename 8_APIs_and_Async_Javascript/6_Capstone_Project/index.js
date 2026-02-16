@@ -56,19 +56,22 @@ navigator.geolocation.getCurrentPosition(position => {
     })
     .then(data =>{
         console.log(data)
+        document.getElementById('weather').innerHTML = `
+        <img src = " http://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png">
+    `
     })
     .catch(err=>alert(err))
-
 })
    
 /**
- * Challenge: Get the user's current weather for their area and 
- * log it to the console
+ * Challenge: Display the weather icon as an <img />
+ * inside the <div id="weather">
  * 
- * BaseURL: https://apis.scrimba.com/openweathermap/data/2.5/weather
- * Queries to include: 
- *     - lat (latitude)
- *     - lon (longitude)
- *     - units (imperial or metric)
+ * This site shows an example URL for the icon:
+ * https://openweathermap.org/weather-conditions
+ * 
+ * Note: the weather icon is found instead data.weather, which is
+ * an array of weather for that area. You can just access the first
+ * item in that array to get the icon ID.
  */
-
+ 
