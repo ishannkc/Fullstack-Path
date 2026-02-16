@@ -55,8 +55,3 @@ navigator.geolocation.getCurrentPosition( async position => {
         alert(err)
     }
 })
-
-/**
- * Challenge: Display the temperature (rounded to the nearest degree)
- * and the city. Don't worry about the layout for now.
- */
