@@ -34,15 +34,17 @@ fetch(`https://api.coingecko.com/api/v3/coins/bitcoin`)
         console.log(err)
     })
 
+
+function getCurrentTime(){
+        const date = new Date()
+       document.getElementById('time').textContent = date.toLocaleTimeString("en-us", {timeStyle: "medium"})
+}
+
 /**
- * Challenge: log the current time to the console, formatted
- * like this:
+ * Challenges:
  * 
- * 1:30 PM
- * 
- * Use Google and Stack Overflow to find the best way.
- * 
- * Good luck! 👍
+ * 1. Display the current time on the dashboard
+ * 2. Update the current time every second
  */
-const date = new Date()
-console.log(date.toLocaleTimeString("en-us", {timeStyle: "short"}))
+
+setInterval(getCurrentTime,1000) //refreshes every 1000 mili seconds
