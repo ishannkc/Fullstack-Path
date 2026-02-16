@@ -58,7 +58,7 @@ navigator.geolocation.getCurrentPosition(position => {
         console.log(data)
         document.getElementById('weather').innerHTML = `
         <img src = " http://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png">
-        <p class = "weather-temp">${Math.round(data.main.temp)} ºC</p>
+        <p class = "weather-temp">${Math.round(data.main.temp)}º</p>
         <p class = "weather-city">${data.name}</p>
     `   
     })
