@@ -43,9 +43,9 @@ function getCurrentTime(){
 setInterval(getCurrentTime,1000) //refreshes every 1000 mili seconds
 
 navigator.geolocation.getCurrentPosition(position => {
-    console.log(position)
-    console.log(position.coords.latitude)
-    console.log(position.coords.longitude)
+    // console.log(position)
+    // console.log(position.coords.latitude)
+    // console.log(position.coords.longitude)
 
     fetch(`https://apis.scrimba.com/openweathermap/data/2.5/weather?lat=${position.coords.latitude}&lon=${position.coords.longitude}&units=metric`)
     .then(res => {
@@ -58,20 +58,13 @@ navigator.geolocation.getCurrentPosition(position => {
         console.log(data)
         document.getElementById('weather').innerHTML = `
         <img src = " http://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png">
-    `
+        <p>${Math.round(data.main.temp)} C</p>
+        <p>${data.name}</p>
+    `   
     })
     .catch(err=>alert(err))
 })
-   
 /**
- * Challenge: Display the weather icon as an <img />
- * inside the <div id="weather">
- * 
- * This site shows an example URL for the icon:
- * https://openweathermap.org/weather-conditions
- * 
- * Note: the weather icon is found instead data.weather, which is
- * an array of weather for that area. You can just access the first
- * item in that array to get the icon ID.
+ * Challenge: Display the temperature (rounded to the nearest degree)
+ * and the city. Don't worry about the layout for now.
  */
- 
