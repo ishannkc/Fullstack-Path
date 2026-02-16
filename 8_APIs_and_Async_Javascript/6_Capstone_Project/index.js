@@ -40,11 +40,21 @@ function getCurrentTime(){
        document.getElementById('time').textContent = date.toLocaleTimeString("en-us", {timeStyle: "medium"})
 }
 
+setInterval(getCurrentTime,1000) //refreshes every 1000 mili seconds
+
+
 /**
- * Challenges:
+ * Challenge: Learn how to access the user's coordinates
+ * by using the Geolocation Web API!
  * 
- * 1. Display the current time on the dashboard
- * 2. Update the current time every second
+ * Log the user's position to the console.
  */
 
-setInterval(getCurrentTime,1000) //refreshes every 1000 mili seconds
+function getPosition(position){
+    console.log("Your current position is:");
+  console.log(`Latitude : ${position.coords.latitude}`);
+  console.log(`Longitude: ${position.coords.longitude}`);
+}
+
+navigator.geolocation.getCurrentPosition(getPosition)
+   
