@@ -8,13 +8,10 @@
  * Don't worry about positioning the author in the lower-left yet.
  */
 
-fetch(`https://apis.scrimba.com/unsplash/photos/random?orientation=landscape&query=nature`)
+fetch("https://apis.scrimba.com/unsplash/photos/random?orientation=landscape&query=nature")
     .then(res => res.json())
     .then(data => {
-        console.log(data)
-        document.body.style.backgroundImage = `url(${data.urls.full})`
-        document.getElementById('author').innerHTML = `
-            <h1>${data.user.name}</h1>
-        `
-		
+        document.body.style.backgroundImage = `url(${data.urls.regular})`
+		document.getElementById("author").textContent = `By: ${data.user.name}`
     })
+
