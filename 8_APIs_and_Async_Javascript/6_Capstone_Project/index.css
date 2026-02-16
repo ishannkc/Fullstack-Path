@@ -30,3 +30,15 @@ div.top {
 h1.time {
     text-align: center;
 }
+div#crypto {
+    font-size: 1.3rem;
+}
+
+div#crypto-detail {
+    display: flex;
+    align-items: center;
+}
+
+div#crypto-detail > span {
+    margin-left: 5px;
+}
