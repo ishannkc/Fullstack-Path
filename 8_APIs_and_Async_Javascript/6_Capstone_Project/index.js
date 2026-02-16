@@ -50,11 +50,8 @@ setInterval(getCurrentTime,1000) //refreshes every 1000 mili seconds
  * Log the user's position to the console.
  */
 
-function getPosition(position){
-    console.log("Your current position is:");
-  console.log(`Latitude : ${position.coords.latitude}`);
-  console.log(`Longitude: ${position.coords.longitude}`);
-}
 
-navigator.geolocation.getCurrentPosition(getPosition)
+navigator.geolocation.getCurrentPosition(position => {
+    console.log(position)
+})
    
