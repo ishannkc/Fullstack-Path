@@ -31,7 +31,7 @@ fetch(`https://api.coingecko.com/api/v3/coins/bitcoin`)
         `
     })
     .catch(err => {
-        console.log(err)
+        alert(err)
     })
 
 
@@ -42,16 +42,33 @@ function getCurrentTime(){
 
 setInterval(getCurrentTime,1000) //refreshes every 1000 mili seconds
 
-
-/**
- * Challenge: Learn how to access the user's coordinates
- * by using the Geolocation Web API!
- * 
- * Log the user's position to the console.
- */
-
-
 navigator.geolocation.getCurrentPosition(position => {
     console.log(position)
+    console.log(position.coords.latitude)
+    console.log(position.coords.longitude)
+
+    fetch(`https://apis.scrimba.com/openweathermap/data/2.5/weather?lat=${position.coords.latitude}&lon=${position.coords.longitude}&units=metric`)
+    .then(res => {
+        if(!res.ok){
+            throw Error("Weather Data Not Available!")
+        }
+        return res.json()
+    })
+    .then(data =>{
+        console.log(data)
+    })
+    .catch(err=>alert(err))
+
 })
    
+/**
+ * Challenge: Get the user's current weather for their area and 
+ * log it to the console
+ * 
+ * BaseURL: https://apis.scrimba.com/openweathermap/data/2.5/weather
+ * Queries to include: 
+ *     - lat (latitude)
+ *     - lon (longitude)
+ *     - units (imperial or metric)
+ */
+
