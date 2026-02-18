@@ -62,17 +62,6 @@ async function fetchStockData() {
 }
 
 async function fetchReport(data) {
-    // console.log(data)
-/** 
- * Challenge:
- * 1. Use the OpenAI API to generate a report advising 
- * on whether to buy or sell the shares based on the data 
- * that comes in as a parameter.
- * 
- * 🎁 See hint.md for help!
- * 
- * 🏆 Bonus points: use a try catch to handle errors.
- * **/
 try{
     const stockMarketAI = new GoogleGenAI({
         
@@ -95,7 +84,10 @@ try{
                 text:userPrompt
             }
         ]
-    })
+    },
+{
+    temperature: 0.2 //less deterministic , default to 1, range from 1 to 2
+})
     if(!response){
         throw Error('Something went wrong')
     }
