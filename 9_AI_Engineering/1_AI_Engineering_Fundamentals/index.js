@@ -1,4 +1,6 @@
-import { dates } from '/utils/dates'
+import { dates } from './utils/dates.js'
+import { GoogleGenAI } from "@google/genai";
+import 'dotenv/config'
 
 const tickersArr = []
 
@@ -60,7 +62,49 @@ async function fetchStockData() {
 }
 
 async function fetchReport(data) {
-    /** AI goes here **/
+    // console.log(data)
+/** 
+ * Challenge:
+ * 1. Use the OpenAI API to generate a report advising 
+ * on whether to buy or sell the shares based on the data 
+ * that comes in as a parameter.
+ * 
+ * 🎁 See hint.md for help!
+ * 
+ * 🏆 Bonus points: use a try catch to handle errors.
+ * **/
+try{
+    const stockMarketAI = new GoogleGenAI({
+        
+    })
+    
+    const systemPrompt = `
+                    POV: You are a professional stock market analayst, Advise on whether to buy or sell the shares based on the data that comes in. Generate a proper report about the shares, with proper data, use very simple words to explain. And keep the length short and concise of 5 lines.
+    `
+    const userPrompt = `
+                This is the data I want to analyze and give a proper report ${data}
+    `
+    
+    const response = await stockMarketAI.models.generateContent({
+        model: "gemini-3-flash-preview",
+        contents: [
+            {
+                text: systemPrompt
+            },
+            {
+                text:userPrompt
+            }
+        ]
+    })
+    if(!response){
+        throw Error('Something went wrong')
+    }
+    } catch (err){
+        console.log(err)
+    }
+    
+    renderReport(response.text)
+ 
 }
 
 function renderReport(output) {
