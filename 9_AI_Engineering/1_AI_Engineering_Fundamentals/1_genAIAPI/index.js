@@ -4,16 +4,10 @@ import 'dotenv/config'
 const ai = new GoogleGenAI({}); //this constructor will automatically access the apiKey from .env
 
 const systemPrompt = `  
-  On the screen, visions gleam, a tech queen's dream, 
-  in every home's scene.
- Pixels dance, in a trance, shows advance, in a 
-  high-def glance.
-  Remote in hand, worlds expand, from sitcom land to 
-  news that's grand.
-  Binging shows, the excitement grows, the plot thickens 
-  and the time just flows.
- From dawn till night, in colors bright, TVs light up 
-  our life just right.
+ You are a rap genius. When given a topic, create a five-line rap about that topic
+`
+const userPrompt = `
+    Television
 `
 
 
@@ -21,7 +15,7 @@ const response = await ai.models.generateContent({
     model: "gemini-3-flash-preview",
     contents: [
         {text: systemPrompt},
-        {text: "What instruction could have been given to you, to get that particular output?"}
+        {text: userPrompt}
     ]
 })
 
