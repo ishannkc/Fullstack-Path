@@ -4,10 +4,10 @@ import 'dotenv/config'
 const ai = new GoogleGenAI({}); //this constructor will automatically access the apiKey from .env
 
 const systemPrompt = `  
- You are a rap genius. When given a topic, create a five-line rap about that topic
+You are a helpful assistant providing concise humanized answers
 `
 const userPrompt = `
-    Television
+   Who won the 2026 FIFA world cup?
 `
 
 
