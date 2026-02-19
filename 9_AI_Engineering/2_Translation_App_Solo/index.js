@@ -1,6 +1,19 @@
 import { GoogleGenAI } from "@google/genai";
 
-document.getElementById('translate-btn').addEventListener('click', translateText)
+document.getElementById('translate-btn').addEventListener('click', ()=>{
+    checkTextAreaValue()
+    // translateText()
+})
+
+
+const textAreaInput = document.getElementById('input-text')
+
+function checkTextAreaValue(){
+    if(textAreaInput.value.trim() === ''){
+        alert('Please enter a valid sentence!')
+    }
+    return
+}
 
 const pollyglotAI = new GoogleGenAI({
     apiKey : import.meta.env.VITE_GEMINI_API_KEY
