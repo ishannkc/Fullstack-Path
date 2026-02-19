@@ -4,18 +4,20 @@ document.getElementById('translate-btn').addEventListener('click', ()=>{
     const languageOptions = document.querySelector('input[name="language"]:checked')
     const textAreaInput = document.getElementById('input-text')
     
-    if(checkTextAreaValue()){
+    if(checkTextAreaValue(textAreaInput.value)){
     translateText(textAreaInput.value, languageOptions.value)
     }
+    
 })
 
 
 const textAreaInput = document.getElementById('input-text')
-function checkTextAreaValue(){
-    if(textAreaInput.value.trim() === ''){
+function checkTextAreaValue(inputValue){
+    if(inputValue.trim() === ''){
         alert('Please enter a valid sentence!')
+        return false
     }
-    return
+    return true
 }
 
 const pollyglotAI = new GoogleGenAI({
@@ -70,3 +72,7 @@ function renderTranslation(inputText, outputText){
         window.location.reload()
     })
 }
+
+document.getElementById('title').addEventListener('click', ()=>{
+    window.location.reload()
+})
