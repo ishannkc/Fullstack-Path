@@ -4,8 +4,9 @@ document.getElementById('translate-btn').addEventListener('click', ()=>{
     const languageOptions = document.querySelector('input[name="language"]:checked')
     const textAreaInput = document.getElementById('input-text')
     
-    checkTextAreaValue()
+    if(checkTextAreaValue()){
     translateText(textAreaInput.value, languageOptions.value)
+    }
 })
 
 
@@ -47,9 +48,25 @@ const userPrompt = `
         if(!response){
             throw Error('Something went wrong!')
         }
-        console.log(response.text)
+        renderTranslation(inputText, response.text)
     } catch(err){
         alert(err)
     }
 }
 
+const bodyControl = document.getElementById('bodyControl')
+
+function renderTranslation(inputText, outputText){
+    bodyControl.innerHTML = `
+                <label class="section-label">Original text 👇</label>
+            <div class="text-box" id="original-text">${inputText}</div>
+
+            <label class="section-label">Your translation 👇</label>
+            <div class="text-box" id="translated-text">${outputText}</div>
+
+            <button class="btn" id="start-over-btn">Start Over</button>
+    `
+    document.getElementById('start-over-btn').addEventListener('click', ()=>{
+        window.location.reload()
+    })
+}

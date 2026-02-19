@@ -152,6 +152,6 @@ textarea {
 }
 
 /* Hide output by default */
-#output-section {
+/* #output-section {
     display: none;
-}
+} */
