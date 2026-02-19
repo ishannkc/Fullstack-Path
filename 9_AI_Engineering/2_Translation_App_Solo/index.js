@@ -9,9 +9,6 @@ document.getElementById('translate-btn').addEventListener('click', ()=>{
     }
     
 })
-
-
-const textAreaInput = document.getElementById('input-text')
 function checkTextAreaValue(inputValue){
     if(inputValue.trim() === ''){
         alert('Please enter a valid sentence!')
