@@ -6,7 +6,7 @@
 }
 
 body {
-    
+     background: linear-gradient(135deg, #258ad7 0%, #3c588c 40%, #051b36 100%);
     display: flex;
     justify-content: center;
     align-items: center;
