@@ -5,21 +5,27 @@ const ai = new GoogleGenAI({
    
 })
 
-const input = `Hello! World`
-const input2 = `Hello! Earth`
+
+const content = [
+    'Hello! World',
+    'My name is: '
+]
                 
 //a single change in the text format, uppercase , lowecase will also change embeddings values
 
-const response = await ai.models.embedContent({
-    model: "gemini-embedding-001", //dimensional embedding of 3072 values
-    contents: [
-        {
-            text: input
-        },
-        {
-            text:input2
+async function main(input){
+    input.map(async(textChunk)=>{
+            const response = await ai.models.embedContent({
+        model: "gemini-embedding-001", //dimensional embedding of 3072 values
+        contents: textChunk 
+        })
+        const data = {
+            content: textChunk,
+            embedding:  response.embeddings[0].values
         }
-    ]
-})
-    console.log(response.embeddings)
-    console.log(response.embeddings[0].values.length)
+        console.log(data)
+    })
+    }
+
+main(content)
+
