@@ -7,3 +7,5 @@
     eg: you give an input, Who is the head of CS depart?
         it will first convert this input into embeddings and store it into its respective dimensional embedding, then check for similarly of the embeddings to find the correct user,
         (so if Ishan kc was the head of the CS depart, his vector embedding and the input's vector embedding will be very much similar(not exact) and that way you get access)
+
+Supabase, pinecone, chroma are the ones that support vector embeddings
