@@ -9,3 +9,14 @@
         (so if Ishan kc was the head of the CS depart, his vector embedding and the input's vector embedding will be very much similar(not exact) and that way you get access)
 
 Supabase, pinecone, chroma are the ones that support vector embeddings
+
+### Supabase(postgres database)
+    postgresSQL is not a dedicated vector database, but supabase supports a
+    postgres extension called PG vector or vector that enables storing embeddings and performing vector similarity searches.
+    
+- Open Supabase, Create Organization and a New Project with API enabled
+- Go to Extensions, enable vector(now you database is a vector database)
+- Copy the supabase URL and secret API key and paste in you .env file
+
+
+guide to create table and store content in vector embeddings(): https://supabase.com/blog/openai-embeddings-postgres-vector
