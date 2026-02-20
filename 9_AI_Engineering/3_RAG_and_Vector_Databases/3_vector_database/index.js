@@ -1,7 +1,10 @@
 import { ai, supabase } from './config.js'
 import podcasts from "./content.js"
 
-async function main(input){
+
+// main(podcasts)
+//doing this again will add the embeddings to the database and can cause duplicates
+export async function main(input){
     input.map(async(textChunk)=>{
         const response = await ai.models.embedContent({
             model: "gemini-embedding-001",
@@ -19,4 +22,3 @@ async function main(input){
     console.log(`uploaded to database`)
 }
 
-main(podcasts)
