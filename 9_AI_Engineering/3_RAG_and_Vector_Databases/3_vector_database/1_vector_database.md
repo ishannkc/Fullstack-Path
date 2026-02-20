@@ -14,6 +14,9 @@ Supabase, pinecone, chroma are the ones that support vector embeddings
     postgresSQL is not a dedicated vector database, but supabase supports a
     postgres extension called PG vector or vector that enables storing embeddings and performing vector similarity searches.
     
+    - do npm install
+    - do npm install @supabase/supabase-js
+
 - Open Supabase, Create Organization and a New Project with API enabled
 - Go to Extensions, enable vector(now you database is a vector database)
 - Copy the supabase URL and secret API key and paste in you .env file
