@@ -3,10 +3,15 @@ import { supabase, ai } from '../3_vector_database/config.js'
 const query = `a movie that can great direction and doesn't feel boring, I need two`
 
 async function main(input){
+    try{
     const embeddedQuery = await createEmbeddingforQuery(input)
-        console.log(`Similarities calculated in the database`)
+    console.log(`Similarities calculated in the database`)
    const matchedData = await searchMatch(embeddedQuery)
-     await createChatCompletion(matchedData, input)
+    await createChatCompletion(matchedData, input)
+    } catch(e){
+        console.error(`ERROR: ${e.message}`)
+        throw e
+    }
 }
 
 main(query)
@@ -20,19 +25,31 @@ async function createEmbeddingforQuery(input){
         console.log(`Created embeddings`)
         return response.embeddings[0].values
     } catch(e){
-        console.error(e)
+       console.error(`ERROR: ${e.message}`)
+        throw e
     }
 } 
 
 async function searchMatch(input){
     console.log(`Searching for Match!`)
-   const {data} =  await supabase.rpc('match_movies_content',{
-        query_embedding: input,
-        match_threshold: 0.50,
-        match_count: 10
-    })
-    console.log('Match found!')
-    return data.map(obj => obj.content).join('\n')
+    try{
+        const {data, error} =  await supabase.rpc('match_movies_content',{
+            query_embedding: input,
+            match_threshold: 0.50,
+            match_count: 10
+        })
+        if(error){
+            throw Error(`Error searching for match in database`)
+        }
+        if(!data){
+            throw Error ('No match found!')
+        }
+        console.log('Match found!')
+        return data.map(obj => obj.content).join('\n')
+    } catch (e){
+        console.error(`ERROR: ${e.message}`)
+        throw e
+    }
 }
 
 const responsePrompt = `
@@ -45,19 +62,27 @@ Respond in a warm, conversational tone, and only use information present in the 
 
 async function createChatCompletion(match, query){
     console.log('Completing the chat')
-    const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash-lite",
-        contents: [
-            {
-                text: responsePrompt
-            },
-            {
-                text: `Context: ${match}`
-            },
-            {
-                text: `Question: ${query}`
-            }
-        ]
-    })
-   console.log(response.text)
+    try{
+        const response = await ai.models.generateContent({
+            model: "gemini-2.5-flash-lite",
+            contents: [
+                {
+                    text: responsePrompt
+                },
+                {
+                    text: `Context: ${match}`
+                },
+                {
+                    text: `Question: ${query}`
+                }
+            ]
+        })
+        if(!response.ok){
+            throw new Error('Error completing chat!')
+        }
+        console.log(response.text)
+    } catch(e){
+        console.error(`ERROR: ${e.message}`)
+        throw e
+    }
 }
