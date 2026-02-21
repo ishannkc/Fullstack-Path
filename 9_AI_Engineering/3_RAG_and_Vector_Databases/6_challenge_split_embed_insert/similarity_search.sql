@@ -11,11 +11,11 @@ returns table (
 language sql stable
 as $$
   select
-    documents.id,
-    documents.content,
-    1 - (documents.embedding <=> query_embedding) as similarity
-  from documents
-  where 1 - (documents.embedding <=> query_embedding) > match_threshold
+    movies_content.id,
+    movies_content.content,
+    1 - (movies_content.embedding <=> query_embedding) as similarity
+  from movies_content
+  where 1 - (movies_content.embedding <=> query_embedding) > match_threshold
   order by similarity desc
   limit match_count;
 $$;
