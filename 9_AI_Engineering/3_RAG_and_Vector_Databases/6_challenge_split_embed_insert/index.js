@@ -6,10 +6,8 @@ import { promises as fs } from "fs";
 
 async function main(){
     const textChunks = await splitDocument()    
-    const embeddings = await createEmbedding(textChunks)
-    console.log(embeddings)
-
-    
+    const embeddingsAndContent = await createEmbedding(textChunks)
+    await addtoSupabase(embeddingsAndContent)   
 }
 main()
 
@@ -39,5 +37,10 @@ async function createEmbedding(textChunks){
         })
     )
     
+}
+
+async function addtoSupabase(data){
+    await supabase.from('movies_content').insert(data)
+    console.log(`added to database`)
 }
 
