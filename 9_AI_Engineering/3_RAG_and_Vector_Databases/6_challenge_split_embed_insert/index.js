@@ -7,7 +7,7 @@ import { promises as fs } from "fs";
 async function main(){
     const textChunks = await splitDocument()    
     const embeddingsAndContent = await createEmbedding(textChunks)
-    await addtoSupabase(embeddingsAndContent)   
+    // await addtoSupabase(embeddingsAndContent)   //commented out so duplicates cannot be formed
 }
 main()
 
