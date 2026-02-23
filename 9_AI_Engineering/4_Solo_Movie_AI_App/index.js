@@ -1,6 +1,7 @@
 import { popchoiceAI, supabase } from "./config.js";
 
 document.getElementById('submit-btn').addEventListener('click', handleSubmit)
+
 function handleSubmit(){
         const firstQuestion = document.getElementById('q1').value.trim()
         const secondQuestion = document.getElementById('q2').value.trim()
@@ -10,16 +11,20 @@ function handleSubmit(){
             alert('Please answer the required questions properly!')
             return
         }
-        const query = [
+    const query = [
             `${firstQuestion}`,
             `${secondQuestion}`,
             `${thirdQuestion}`
         ]
         const finalQuery = query.join(' --- ')
-        console.log(finalQuery)
+        // console.log(finalQuery)
         main(finalQuery)
+        
     }
 
+
+
+//when pressed Enter key
 document.addEventListener('keydown', (e)=>{
     if(e.key === 'Enter'){
         e.preventDefault()
@@ -31,9 +36,36 @@ async function main(inputQuery){
    const queryEmbedding =  await createQueryEmbeddings(inputQuery)
    console.log('query embedding created')
    const match = await searchMatch(queryEmbedding)
-   console.log(`Match found! Completing the chat.... \n\n`)
-   const finalChat = await chatCompletion(inputQuery, match)
-   console.log(finalChat)
+   console.log('Match Found!', match)
+
+
+   if (!match || match.length === 0 || !match[0]) {
+      alert('No matching movie found!');
+      return;
+   }
+   
+   console.log(match[0].title, match[0].release_date, match[0].movie_description)
+    renderChat(match[0].title, match[0].release_date, match[0].movie_description)
+
+}
+
+function renderChat(title, date, description){
+    document.getElementById('questions-view').classList.add('hidden')
+   document.getElementById('output-view').classList.remove('hidden')
+
+   document.getElementById('output-view').innerHTML = `
+
+   <img src="assets/popchoice-icon.png" alt="PopChoice Icon" class="icon"/>
+         <h1 class="logo">PopChoice</h1>
+
+    <div class="output-box">
+      <h2 id="movie-title">${title} (${date})</h2>
+      <p id="movie-desc">${description}</p>
+    </div>
+
+     <button class="btn" id="again-btn">Go Again</button>
+   `
+    document.getElementById('again-btn').addEventListener('click', handleReload)
 }
 
 async function createQueryEmbeddings(input){
@@ -45,7 +77,9 @@ async function createQueryEmbeddings(input){
             if(!response){
                 throw new Error ('Error computing embeddings!')
             }
+
             return response.embeddings[0].values  
+            
         } catch (e){
             console.error(`ERROR!: ${e.message}`)
             throw e
@@ -57,7 +91,7 @@ async function searchMatch(input){
         const {data, error} = await supabase.rpc('match_mymovies_solo', {
                 query_embedding: input,
                 match_threshold: 0.50,
-                match_count: 5
+                match_count: 1
         })
         if(error){
             console.error('Supabase error:', error);
@@ -68,46 +102,10 @@ async function searchMatch(input){
         throw e
     }
 }
-let chatMessages = []
-const responsePrompt = `
-                    You are an enthusiastic movie expert who loves recommending movies to people. You will be given two pieces of information: some context about movies and a set of user preferences or questions.
 
-Your main job is to formulate a short, friendly answer to the user's query using only the provided context. Mention the movies from the context that best match the user's preferences, each with a brief description and why it fits their request.
+document.querySelector('.icon').addEventListener('click', handleReload)
+document.querySelector('.logo').addEventListener('click', handleReload)
 
-If the context is empty or does not contain relevant information, say, "Sorry, I don't know the answer." Please do not make up the answer. 
-Only recommend movies from the Context not an outside content
-Remember: Do not use any information outside the provided context.
-`
-async function chatCompletion(query, match){
-    chatMessages.push(
-        {
-            text: responsePrompt
-        },
-        {
-            text: `
-            Context:
-                ${match}`
-        },
-        {
-            text: `Question:
-                What is your favourite movie and Why?
-                Are you in the mood for something new or a classic?
-                Do you wanna have fun or do you want something serious?
-                (all the questions are answered, separated by ' --- ' keyword)
-            ${query}`
-        }
-    )
-    try{
-        const response = await popchoiceAI.models.generateContent({
-            model: "gemini-2.5-flash-lite",
-            contents: chatMessages
-        })
-        if(!response){
-            throw new Error (`Error with completing the chat`)
-        }
-        return response.text
-    } catch (e){
-        console.error(`ERROR!: ${e.message}`)
-        throw e
-    }
+function handleReload(){
+    window.location.reload()
 }
