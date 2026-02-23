@@ -123,3 +123,6 @@ body {
 .btn:hover {
   background: #3cc96a;
 }
+.hidden{
+  display: none;
+}
