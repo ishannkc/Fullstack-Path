@@ -1,5 +1,15 @@
 import { popchoiceAI, supabase } from "./config.js";
 
+document.getElementById('submit-btn').addEventListener('click', ()=>{
+    const firstQuestion = document.getElementById('q1').value
+const secondQuestion = document.getElementById('q2').value
+const thirdQuestion = document.getElementById('q3').value
+    console.log(firstQuestion)
+console.log(secondQuestion)
+console.log(thirdQuestion)
+})
+
+
 const query = [
     `My favourite movie right now is spiderman`,
     `I want to watch a superhero movie`,
@@ -15,7 +25,7 @@ async function main(inputQuery){
    console.log(`Match found! Completing the chat.... \n\n`)
    await chatCompletion(inputQuery, match)
 }
-main(finalQuery)
+// main(finalQuery)
 async function createQueryEmbeddings(input){
         try{
             const response = await popchoiceAI.models.embedContent({
