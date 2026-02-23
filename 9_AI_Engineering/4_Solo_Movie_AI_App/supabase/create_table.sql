@@ -1,5 +1,7 @@
 create table mymovies_solo (
   id bigserial primary key,
-  movie_content text, 
+  title text,
+  description text, 
+  year int2
   embedding vector(3072)                       
 );
