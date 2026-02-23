@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PopChoice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="index.css"/>
+</head>
+<body>
+
+  <!-- Questions View -->
+  <div class="card" id="questions-view">
+    <img src="assets/popchoice-icon.png" alt="PopChoice Icon" class="icon"/>
+    <h1 class="logo">PopChoice</h1>
+
+    <div class="form">
+      <label>What's your favorite movie and why?</label>
+      <textarea id="q1" placeholder="The Shawshank Redemption. Because it taught me to never give up hope no matter how hard life gets"></textarea>
+
+      <label>Are you in the mood for something new or a classic?</label>
+      <textarea id="q2" placeholder="I want to watch movies that were released after 1990"></textarea>
+
+      <label>Do you wanna have fun or do you want something serious?</label>
+      <textarea id="q3" placeholder="I want to watch something stupid and fun"></textarea>
+    </div>
+
+    <button class="btn" id="submit-btn">Let's Go</button>
+  </div>
+
+  <!-- Output View -->
+  <div class="card" id="output-view" style="display:none;">
+    <img src="assets/popchoice-icon.png" alt="PopChoice Icon" class="icon"/>
+    <h1 class="logo">PopChoice</h1>
+
+    <div class="output-box">
+      <h2 id="movie-title">School of Rock (2009)</h2>
+      <p id="movie-desc">A fun and stupid movie about a wannabe rocker turned fraud substitute teacher forming a rock band with his students to win the Battle of the Bands</p>
+    </div>
+
+    <button class="btn" id="again-btn">Go Again</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

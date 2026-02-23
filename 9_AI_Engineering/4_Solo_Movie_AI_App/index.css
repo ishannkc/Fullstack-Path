@@ -1,0 +1,125 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto Slab', serif;
+  background: radial-gradient(ellipse at center, #2a2f45 0%, #12151f 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.card {
+  background: #1a2340;
+  color: white;
+  width: 500px;
+  border-radius: 20px;
+  padding: 56px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.icon {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.logo {
+  font-family: 'Carter One', cursive;
+  font-size: 40px;
+  color: white;
+  margin-top: -16px;
+}
+
+/* Questions Form */
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form label {
+  font-size: 16px;
+  color: #ccc;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form textarea {
+  width: 100%;
+  background: #2e3c5e;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #aab;
+  font-family: 'Roboto Slab', serif;
+  font-size: 15px;
+  resize: none;
+  height: 80px;
+  outline: none;
+}
+
+/* Output Box */
+.output-box {
+  background: #2e3c5e;
+  border-radius: 10px;
+  padding: 20px;
+  width: 100%;
+  text-align: left;
+}
+
+.output-box h2 {
+  font-family: 'Carter One', cursive;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.output-box p {
+  font-size: 16px;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+/* Custom scrollbar */
+.form textarea::-webkit-scrollbar {
+  width: 4px;
+}
+
+.form textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.form textarea::-webkit-scrollbar-thumb {
+  background: #4a5a7e;
+  border-radius: 10px;
+}
+
+.form textarea::-webkit-scrollbar-thumb:hover {
+  background: #6a7aae;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  background: #4cdb7a;
+  color: #1a2340;
+  border: none;
+  border-radius: 10px;
+  padding: 18px;
+  font-family: 'Carter One', cursive;
+  font-size: 20px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.btn:hover {
+  background: #3cc96a;
+}
