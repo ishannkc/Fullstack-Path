@@ -5,14 +5,18 @@ create or replace function match_mymovies_solo(
 )
 returns table (
   id bigint,
-  movie_content text,
+  title text,
+  release_date int2,
+  movie_description text,
   similarity float
 )
 language sql stable
 as $$
   select
     mymovies_solo.id,
-    mymovies_solo.movie_content,
+    mymovies_solo.title,
+    mymovies_solo.release_date,
+    mymovies_solo.movie_description,
     1 - (mymovies_solo.embedding <=> query_embedding) as similarity
   from mymovies_solo
   where 1 - (mymovies_solo.embedding <=> query_embedding) > match_threshold
