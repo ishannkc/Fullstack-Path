@@ -16,19 +16,24 @@ async function main(){
 main()
 
 async function createEmbedding(input){
-    return Promise.all(
-        input.map(async(textChunk)=>{
-            const response = await popchoiceAI.models.embedContent({
-                model: "gemini-embedding-001",
-                contents: textChunk
+    try{
+        return Promise.all(
+            input.map(async(textChunk)=>{
+                const response = await popchoiceAI.models.embedContent({
+                    model: "gemini-embedding-001",
+                    contents: textChunk
+                })
+                const data = {
+                    movie_content: textChunk,
+                    embedding: response.embeddings[0].values
+                }
+                return data
             })
-            const data = {
-                movie_content: textChunk,
-                embedding: response.embeddings[0].values
-            }
-            return data
-        })
-    )
+        )
+    } catch(e){
+        console.error(`ERROR!: ${e.message}`)
+        throw e
+    }
 
 }
 
