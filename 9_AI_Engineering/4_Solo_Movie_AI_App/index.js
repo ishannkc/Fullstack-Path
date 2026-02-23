@@ -1,36 +1,46 @@
 import { popchoiceAI, supabase } from "./config.js";
 
-document.getElementById('submit-btn').addEventListener('click', ()=>{
-    const firstQuestion = document.getElementById('q1').value
-const secondQuestion = document.getElementById('q2').value
-const thirdQuestion = document.getElementById('q3').value
-    console.log(firstQuestion)
-console.log(secondQuestion)
-console.log(thirdQuestion)
+document.getElementById('submit-btn').addEventListener('click', handleSubmit)
+function handleSubmit(){
+        const firstQuestion = document.getElementById('q1').value.trim()
+        const secondQuestion = document.getElementById('q2').value.trim()
+        const thirdQuestion = document.getElementById('q3').value.trim()
+
+        if(!firstQuestion || !secondQuestion || !thirdQuestion){
+            alert('Please answer the required questions properly!')
+            return
+        }
+        const query = [
+            `${firstQuestion}`,
+            `${secondQuestion}`,
+            `${thirdQuestion}`
+        ]
+        const finalQuery = query.join(' --- ')
+        console.log(finalQuery)
+        main(finalQuery)
+    }
+
+document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter'){
+        e.preventDefault()
+        handleSubmit()
+    }
 })
-
-
-const query = [
-    `My favourite movie right now is spiderman`,
-    `I want to watch a superhero movie`,
-    `I want something fun`
-]
-const finalQuery = query.join(' and ')
-// console.log(finalQuery)
 
 async function main(inputQuery){
    const queryEmbedding =  await createQueryEmbeddings(inputQuery)
    console.log('query embedding created')
    const match = await searchMatch(queryEmbedding)
    console.log(`Match found! Completing the chat.... \n\n`)
-   await chatCompletion(inputQuery, match)
+   const finalChat = await chatCompletion(inputQuery, match)
+   console.log(finalChat)
 }
-// main(finalQuery)
+
 async function createQueryEmbeddings(input){
         try{
             const response = await popchoiceAI.models.embedContent({
                 model: "gemini-embedding-001",
-                contents: query
+                contents: input
             })
             if(!response){
                 throw new Error ('Error computing embeddings!')
@@ -74,10 +84,17 @@ async function chatCompletion(query, match){
             text: responsePrompt
         },
         {
-            text: `Context: ${match}`
+            text: `
+            Context:
+                ${match}`
         },
         {
-            text: `Question: ${query}`
+            text: `Question:
+                What is your favourite movie and Why?
+                Are you in the mood for something new or a classic?
+                Do you wanna have fun or do you want something serious?
+                (all the questions are answered, separated by ' --- ' keyword)
+            ${query}`
         }
     )
     try{
@@ -88,7 +105,7 @@ async function chatCompletion(query, match){
         if(!response){
             throw new Error (`Error with completing the chat`)
         }
-        console.log(response.text)
+        return response.text
     } catch (e){
         console.error(`ERROR!: ${e.message}`)
         throw e
