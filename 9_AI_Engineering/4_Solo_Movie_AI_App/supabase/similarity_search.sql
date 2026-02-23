@@ -1,4 +1,4 @@
-create or replace function mymovies_solo(
+create or replace function match_mymovies_solo(
   query_embedding vector(3072),
   match_threshold float,
   match_count int
