@@ -44,3 +44,33 @@ Answer: <Suggested activities based on sunny weather that are highly specific to
 
 `
 
+/**
+ * Challenge: Set up the function
+ * 1. Create a function called `agent` that takes a `query` as a parameter
+ * 2. Create a messages array that follows the pattern gemini expects for 
+ *    its chat completions endpoint. The first message should be the system
+ *    prompt we wrote above, and the second message should be the query 
+ *    from the user found in the `agent` function parameter.
+ * 3. Move the code below inside the function (and uncomment it)
+ * 4. Call the function with a string query of any kind and see what gets returned.
+ */
+
+
+
+await agent('What can I do today?')
+async function agent(query){
+    const messages = [
+        {
+            text: systemPrompt
+        },
+        {
+            text: query
+        }
+    ]
+
+    const response = await ai.models.generateContent({
+        model: "gemini-2.5-flash-lite",
+        contents: messages
+    })
+    console.log(response.text)
+}
