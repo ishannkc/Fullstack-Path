@@ -77,15 +77,27 @@ async function agent(query){
      * 5. Add an "Obversation" message with the results of the function call
      */
    const responseText = response.text
+   messages.push({
+    text: responseText
+   })
     const responseLines = responseText.split("\n")
     console.log(responseLines)
     
     const actionRegex = /^Action: (\w+): (.*)$/
     const foundActionStr = responseLines.find(str => actionRegex.test(str))
+
+    if(foundActionStr){
     const actions = actionRegex.exec(foundActionStr)
     // const actions = actionRegex["exec"](foundActionStr) same as above
     // console.log(actions)
     const [_, action, actionArg] = actions //destrucutring an array, [0] = _(indicating empty), [1] = action(FunctionName), [2] = [actionArg](Argument passed to the function)
+
+    if(!availableFunctions.hasOwnProperty(action)){
+        throw new Error(`Unknown action: ${action}: ${actionArg}`)
+    }
     const observation = await availableFunctions[action](actionArg)
-    console.log(observation)
+    messages.push({
+        text: `Observation: ${observation}`
+    })
+    }
 }
