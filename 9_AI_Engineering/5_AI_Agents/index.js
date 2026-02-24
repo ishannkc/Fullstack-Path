@@ -49,13 +49,14 @@ Answer: <Suggested activities based on sunny weather that are highly specific to
 
 const availableFunctions = {
     "getLocation": getCurrentLocation,
-    "getWeather": getCurrentWeather
+    "getCurrentWeather": getCurrentWeather
 }
 
 // availableFunctions.getLocation()
 // availableFunctions["getLocation"]() both ways of accessing object property is the same
 
-await agent('What is the weather today')
+await agent("What are some activity ideas that I can do this afternoon based on my location and weather?")
+
 async function agent(query){
     const messages = [
         {
@@ -66,38 +67,44 @@ async function agent(query){
         }
     ]
 
-    const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash-lite",
-        contents: messages
-    })
-   
-    /**
-     * CHALLENGE:
-     * 4. Calling the function
-     * 5. Add an "Obversation" message with the results of the function call
-     */
-   const responseText = response.text
-   messages.push({
-    text: responseText
-   })
-    const responseLines = responseText.split("\n")
-    console.log(responseLines)
-    
+    const MAX_ITERATIONS = 5 //set max no of iterations, so api calls aren't infinite(sometimes)
     const actionRegex = /^Action: (\w+): (.*)$/
-    const foundActionStr = responseLines.find(str => actionRegex.test(str))
 
-    if(foundActionStr){
-    const actions = actionRegex.exec(foundActionStr)
-    // const actions = actionRegex["exec"](foundActionStr) same as above
-    // console.log(actions)
-    const [_, action, actionArg] = actions //destrucutring an array, [0] = _(indicating empty), [1] = action(FunctionName), [2] = [actionArg](Argument passed to the function)
+    for(let i =0; i<MAX_ITERATIONS; i++){
+        console.log(`Iteration: #${i+1}`)
+            const response = await ai.models.generateContent({
+            model: "gemini-2.5-flash-lite",
+            contents: messages
+        })
+    
+    const responseText = response.text
+    console.log(responseText)
+        messages.push({
+            text: responseText
+        })
+        const responseLines = responseText.split("\n")
+        console.log(responseLines)
 
-    if(!availableFunctions.hasOwnProperty(action)){
-        throw new Error(`Unknown action: ${action}: ${actionArg}`)
+        const foundActionStr = responseLines.find(str => actionRegex.test(str))
+
+        if(foundActionStr){
+        const actions = actionRegex.exec(foundActionStr)
+        // const actions = actionRegex["exec"](foundActionStr) same as above
+        // console.log(actions)
+        const [_, action, actionArg] = actions //destrucutring an array, [0] = _(indicating empty), [1] = action(FunctionName), [2] = [actionArg](Argument passed to the function)
+
+        if(!availableFunctions.hasOwnProperty(action)){
+            throw new Error(`Unknown action: ${action}: ${actionArg}`)
+        }
+        console.log(`Calling function ${action} with argument ${actionArg}`)
+        const observation = await availableFunctions[action](actionArg)
+        messages.push({
+            text: `Observation: ${observation}`
+        })
+        } else {
+            console.log("Agent finished with task")
+            return responseText
+        }
     }
-    const observation = await availableFunctions[action](actionArg)
-    messages.push({
-        text: `Observation: ${observation}`
-    })
-    }
+
 }
