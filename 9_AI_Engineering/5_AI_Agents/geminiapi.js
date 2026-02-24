@@ -38,8 +38,32 @@ async function agent(query){
             const response = await ai.models.generateContent({
             model: "gemini-2.5-flash-lite",
             contents: messages,
-            tools: [] //what tools will it require to complete the task(in-built function)
-        })
+            tools:[ // tools mean what actions it has to perform or the functions it has to call, to complete the task
+                {
+                    type: "function",
+                    function: {
+                        name: "getLocation",
+                        description: "Get the user's current location",
+                        parameters:{
+                            type: "object",
+                            properties: {}
+                        }
+                    }
+                },
+                {
+                    type: "function",
+                    function: {
+                        name: "getCurrentWeather",
+                        description: "Get the current weather",
+                        parameters:{
+                            type: "object",
+                            properties: {}
+                        }
+                    }
+                }
+            ]
+           
+            })
     
     const responseText = response.text
     console.log(responseText)
