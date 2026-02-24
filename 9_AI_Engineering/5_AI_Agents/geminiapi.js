@@ -1,47 +1,42 @@
-//same logic as index.js but faster and better approach
-// using gemini api function calling 
-// docs: https://ai.google.dev/gemini-api/docs/function-calling?example=meeting
-
 import { GoogleGenAI } from "@google/genai";
 import 'dotenv/config'
 import { getCurrentLocation, getCurrentWeather, toolsfunc } from "./tools.js";
 
-const ai = new GoogleGenAI({})
-
-
+const ai = new GoogleGenAI({});
 
 const availableFunctions = {
     "getLocation": getCurrentLocation,
     "getCurrentWeather": getCurrentWeather
-}
+};
 
-// availableFunctions.getLocation()
-// availableFunctions["getLocation"]() both ways of accessing object property is the same
-
-await agent("What are some activity ideas that I can do this afternoon based on my location and weather?")
-
-async function agent(query){
-    const messages = [
+async function agent(query) {
+    let messages = [
         {
-            text: `You are a helpful AI agent. Give highly specific answers based on the information you're provided. Prefer to gather information with the tools provided to you rather than giving basic, generic answers.`
+            text: `You are a helpful AI agent. Give highly specific answers based on the information you're provided. Prefer to gather information with the tools provided to you rather than giving basic, generic answers. You must use the provided tools to get location and weather before suggesting activities.`
         },
         {
             text: query
         }
-    ]
+    ];
 
-    const MAX_ITERATIONS = 5 //set max no of iterations, so api calls aren't infinite(sometimes)
-    
+    const MAX_ITERATIONS = 5;
 
-    // for(let i =0; i<MAX_ITERATIONS; i++){
-    //     console.log(`Iteration: #${i+1}`)
-            const response = await ai.models.generateContent({
-            model: "gemini-2.5-flash-lite",
+    // for (let i = 0; i < MAX_ITERATIONS; i++) {
+    //     console.log(`Iteration: #${i + 1}`);
+        const response = await ai.models.generateContent({
+            model: "gemini-3-flash-preview",
             contents: messages,
-            tools: toolsfunc // tools mean what actions it has to perform or the functions it has to call, to complete the task
-            })
-    
-            console.log(response.text)
+            tools: [
+                {
+                    functionDeclarations: toolsfunc
+                }
+            ]
+        });
 
-    }
-// }
+       console.log(response)
+                
+    // }
+}
+
+// Start the agent
+await agent("What are some activity ideas that I can do this afternoon based on my location and weather?");
