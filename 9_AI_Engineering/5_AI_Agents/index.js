@@ -44,20 +44,18 @@ Answer: <Suggested activities based on sunny weather that are highly specific to
 
 `
 
-/**
- * Challenge: Set up the function
- * 1. Create a function called `agent` that takes a `query` as a parameter
- * 2. Create a messages array that follows the pattern gemini expects for 
- *    its chat completions endpoint. The first message should be the system
- *    prompt we wrote above, and the second message should be the query 
- *    from the user found in the `agent` function parameter.
- * 3. Move the code below inside the function (and uncomment it)
- * 4. Call the function with a string query of any kind and see what gets returned.
- */
 
 
 
-await agent('What can I do today?')
+const availableFunctions = {
+    "getLocation": getCurrentLocation,
+    "getWeather": getCurrentWeather
+}
+
+// availableFunctions.getLocation()
+// availableFunctions["getLocation"]() both ways of accessing object property is the same
+
+await agent('What is the weather today')
 async function agent(query){
     const messages = [
         {
@@ -72,20 +70,22 @@ async function agent(query){
         model: "gemini-2.5-flash-lite",
         contents: messages
     })
-    console.log(response.text)
+   
     /**
      * CHALLENGE:
-     * 1. Split the string on the newline character ("\n")
-     * 2. Search through the array of strings for one that has "Action:"
-     *      regex to use: 
-     *      const actionRegex = /^Action: (\w+): (.*)$/
-     * 3. Parse the action (function and parameter) from the string
+     * 4. Calling the function
+     * 5. Add an "Obversation" message with the results of the function call
      */
    const responseText = response.text
     const responseLines = responseText.split("\n")
+    console.log(responseLines)
     
     const actionRegex = /^Action: (\w+): (.*)$/
     const foundActionStr = responseLines.find(str => actionRegex.test(str))
     const actions = actionRegex.exec(foundActionStr)
-    console.log(actions)
+    // const actions = actionRegex["exec"](foundActionStr) same as above
+    // console.log(actions)
+    const [_, action, actionArg] = actions //destrucutring an array, [0] = _(indicating empty), [1] = action(FunctionName), [2] = [actionArg](Argument passed to the function)
+    const observation = await availableFunctions[action](actionArg)
+    console.log(observation)
 }
