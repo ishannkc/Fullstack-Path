@@ -4,7 +4,7 @@
 
 import { GoogleGenAI } from "@google/genai";
 import 'dotenv/config'
-import { getCurrentLocation, getCurrentWeather } from "./tools.js";
+import { getCurrentLocation, getCurrentWeather, toolsfunc } from "./tools.js";
 
 const ai = new GoogleGenAI({})
 
@@ -33,40 +33,15 @@ async function agent(query){
     const MAX_ITERATIONS = 5 //set max no of iterations, so api calls aren't infinite(sometimes)
     
 
-    for(let i =0; i<MAX_ITERATIONS; i++){
-        console.log(`Iteration: #${i+1}`)
+    // for(let i =0; i<MAX_ITERATIONS; i++){
+    //     console.log(`Iteration: #${i+1}`)
             const response = await ai.models.generateContent({
             model: "gemini-2.5-flash-lite",
             contents: messages,
-            tools:[ // tools mean what actions it has to perform or the functions it has to call, to complete the task
-                {
-                    type: "function",
-                    function: {
-                        name: "getLocation",
-                        description: "Get the user's current location",
-                        parameters:{
-                            type: "object",
-                            properties: {}
-                        }
-                    }
-                },
-                {
-                    type: "function",
-                    function: {
-                        name: "getCurrentWeather",
-                        description: "Get the current weather",
-                        parameters:{
-                            type: "object",
-                            properties: {}
-                        }
-                    }
-                }
-            ]
-           
+            tools: toolsfunc // tools mean what actions it has to perform or the functions it has to call, to complete the task
             })
     
-    const responseText = response.text
-    console.log(responseText)
+            console.log(response.text)
 
     }
-}
+// }
