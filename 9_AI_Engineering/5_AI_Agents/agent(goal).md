@@ -1,4 +1,2 @@
 # Goal
-    Goal - build an agent that can get the current weather at my current location
-    and give me some localized ideas of activities I can do.
- 
+    build an agent that can answer any questions that might require knowledge about my current location and the current weather at my location.
