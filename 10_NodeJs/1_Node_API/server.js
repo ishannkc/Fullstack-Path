@@ -1,6 +1,7 @@
 import http from 'node:http'
 import { getDataFromDB } from './database/db.js'
 import { sendJSONResponse } from './utils/sendJSONResponse.js'
+import { filterData } from './utils/filterData.js'
 
 const PORT = 8000
 
@@ -17,19 +18,15 @@ const server = http.createServer(async (req, res) => {
   } else if (req.url.startsWith('/api/continent') && req.method === 'GET') {
 
     const continent = req.url.split('/').pop()
-    const filteredData = destinations.filter((destination) => {
-      return destination.continent.toLowerCase() === continent.toLowerCase()
-    })
+
+    const filteredData = filterData(destinations, 'continent', continent)
+
     sendJSONResponse(res, 200, filteredData)
-/*
-Challenge:
-  1. Add an 'api/country/<country>' route.
-*/
+
   } else if(req.url.startsWith('/api/country') && req.method === 'GET'){
     const country = req.url.split('/').pop()
-    const filteredData = destinations.filter((destination)=>{
-        return destination.country.toLowerCase() === country.toLowerCase()
-    })
+
+    const filteredData = filterData(destinations, 'country', country)
     sendJSONResponse(res, 200, filteredData)
   }
   
