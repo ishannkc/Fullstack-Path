@@ -3,19 +3,19 @@ import { getDataFromDB } from './database/db.js'
  
 const PORT = 8000
 
-const server = http.createServer(async(req, res) => {
+const server = http.createServer(async (req, res) => {
+  const destinations = await getDataFromDB()
 
-/*
-Challenge:
-  1. Store our data in a const ‘destinations’.
-  2. When a GET request is received to the ‘/api' endpoint, send our JSON stringified data.
-    Think: What changes will you need to make to get this to work?
-*/
-    const destinations = await getDataFromDB()
-    const datatoSend = JSON.stringify(destinations) //since http is a text-based protocol, all data transferred should be in the form of strings
 
   if (req.url === '/api' && req.method === 'GET') {
-    res.end(`${datatoSend}`)
+/*
+Challenge:
+1. Access the ‘setHeader’ method on the response object and pass in two strings to set the      
+   Content-Type to ‘application/json’ - watch out for casing! 
+*/
+    res.setHeader('Content-Type', 'application/json') // .setHeader is a method
+    res.statusCode = 200 // .statusCOde is a property
+    res.end(JSON.stringify(destinations))
   }
 })
 
