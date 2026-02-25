@@ -4,14 +4,11 @@ import { sendJSONResponse } from './utils/sendJSONResponse.js'
 
 const PORT = 8000
 
-/*
-Challenge:
-  1. Create a utility function to make this code DRYer.
-  2. Delete unnecessary code.
-*/
-
 const server = http.createServer(async (req, res) => {
   const destinations = await getDataFromDB()
+
+
+
 
   if (req.url === '/api' && req.method === 'GET') {
 
@@ -24,15 +21,27 @@ const server = http.createServer(async (req, res) => {
       return destination.continent.toLowerCase() === continent.toLowerCase()
     })
     sendJSONResponse(res, 200, filteredData)
-  } else {
-
-    sendJSONResponse(res, 404, {
-        error: "not found",
-      message: "The requested route does not exist"
+/*
+Challenge:
+  1. Add an 'api/country/<country>' route.
+*/
+  } else if(req.url.startsWith('/api/country') && req.method === 'GET'){
+    const country = req.url.split('/').pop()
+    const filteredData = destinations.filter((destination)=>{
+        return destination.country.toLowerCase() === country.toLowerCase()
     })
-
+    sendJSONResponse(res, 200, filteredData)
   }
   
+  else {
+
+    res.setHeader('Content-Type', 'application/json')
+    sendJSONResponse(res, 404, ({
+      error: "not found",
+      message: "The requested route does not exist"
+    }))   
+
+  }
 })
 
 server.listen(PORT, () => console.log(`Connected on port: ${PORT}`))
