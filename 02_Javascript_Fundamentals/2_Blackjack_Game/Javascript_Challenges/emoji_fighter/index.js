@@ -11,3 +11,4 @@ fightButton.addEventListener("click", function() {
     let random2 = Math.floor(Math.random() * (fighters.length))
     stageEl.textContent = fighters[random1] + " vs " + fighters[random2]
 })
+
