@@ -9,11 +9,27 @@ const server = http.createServer(async (req, res) => {
   const destinations = await getDataFromDB()
 
 
+/*
+  Challenge:
+  1. Complete the two lines of code below.
+     hint.md for help!
+*/
+                            //endpoints //baseURL
+    const urlObj = new URL(req.url, `http://${req.headers.host}`)
+    // console.log(urlObj)
 
+    const queryObj = Object.fromEntries(urlObj.searchParams)
+    console.log(queryObj)
 
-  if (req.url === '/api' && req.method === 'GET') {
+    //for query: ?name=ishan&age=20
+    // { name: 'ishan', age: '20' }
 
-    sendJSONResponse(res, 200, destinations)
+  if (urlObj.pathname === '/api' && req.method === 'GET') { //after building the construcotr, urlObj.pathname is also req.url
+    const filteredDestinations = destinations
+
+    console.log(queryObj)
+
+    sendJSONResponse(res, 200, filteredDestinations)
 
   } else if (req.url.startsWith('/api/continent') && req.method === 'GET') {
 
