@@ -1,21 +1,37 @@
+import path from 'node:path'
+import fs from 'node:fs/promises'
+import { sendResponse } from './sendResponse.js'
+
+export async function serveStatic(baseDir, req, res) {
+  
+  const filePath = path.join(baseDir, 'public', 'index.html')
+
 /*
-Challenge 2:
+Challenge 1: 
 
-1. Create and export a function called 'serveStatic'. 
-   It should take in the base directory as a parameter.
+- Store index.html as a buffer in a const ‘content’. 
+- As this is an async process, do this inside a try/catch block.
+- For now, just log the error in the catch block.
+- You will need to change something to do with the function declaration. What is it?
 
-2. Build a path to index.html in the 'public' folder and save it to a const 'filePath'. 
-   (Which node module will you need to import to do this? Which method joins the path together?)
+*/
+try{
+   const content = await fs.readFile(filePath)
+   sendResponse(res, 'text/html', content, 200)
+} catch (e){
+   console.error('ERROR: ', e.message)
+   throw e
+}
 
-3. Log 'filePath' to the console.
+/*
+Challenge 3:
+
+- Import sendResponse() and use it to serve index.html. 
+  Pass in all of the information sendResponse() is expecting.
+  serveStatic() will need another param. What is it?
+
+  Make any changes necessary in server.js and delete any unneeded code.
+
 */
 
-
-import path from 'node:path'
-
-export function serveStatic(base_directory){
-    const absfilePath = path.join(base_directory, 'public', 'index.html') 
-    const relativefilePath = path.join( 'public', 'index.html') 
-    console.log("Absolute Path:", absfilePath)
-    console.log("Absolute Path:", relativefilePath)
 }
