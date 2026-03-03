@@ -1,10 +1,3 @@
-    /*
-    Challenge 2:
-
-    - Create and export a function called sendResponse().  
-    What 4 things should this function take in as parameters?
-
-    */
 
     export function sendResponse(res, content_type, payload, statusCode){
         res.statusCode = statusCode
