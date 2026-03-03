@@ -23,7 +23,7 @@ Challenge:
         }
     }
     else if(!req.url.startsWith('/api')){
-       return await serveStatic(__dirname, req,res)
+       return await serveStatic(req,res, __dirname)
     }
 })
 

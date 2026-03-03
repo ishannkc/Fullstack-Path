@@ -3,7 +3,7 @@ import fs from 'node:fs/promises'
 import { sendResponse } from './sendResponse.js'
 import { getContentType } from './getContentType.js'
 
-export async function serveStatic(baseDir, req, res) {
+export async function serveStatic(req, res, baseDir) {
 
   const publicPath = path.join(baseDir, 'public')
   const filePath = path.join(publicPath, 
