@@ -17,7 +17,7 @@ hint.md for help
 
 try{
     const pathJSON = path.join('data', 'data.json')
-    const data = await fs.readFile(pathJSON, 'utf8')
+    const data = await fs.readFile(pathJSON, 'utf-8')
     const parseData = JSON.parse(data)
     return parseData
 } catch (e){
