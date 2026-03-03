@@ -14,23 +14,15 @@ export async function serveStatic(baseDir, req, res) {
 
 try{
    const content = await fs.readFile(filePath)
-   sendResponse(res, contentType, content, 200)
+   sendResponse(res, 200, contentType, content)
 } catch (e){
-  /*
-Challenge:
 
- If the error code is “ENOENT”, serve the 404.html page.  
- If there’s another error, serve a 500 with this string: 
- `<html><h1>Server Error: ${err.code}</h1></html>`. 
-
-The Content-Type for the 500 can be ‘text/html’.
-*/
    console.log(e.code)
    if(e.code === 'ENOENT'){
     const content = await fs.readFile(path.join(publicPath, '404.html'))
-    sendResponse(res, 'text/html', content, 404)
+    sendResponse(res, 404, 'text/html', content)
    } else {
-    sendResponse(res, 'text/html', `<html><h1>Server Error: ${err.code}</h1></html>`, 500)
+    sendResponse(res, 500, 'text/html', `<html><h1>Server Error: ${err.code}</h1></html>` )
    }
 }
 
