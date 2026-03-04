@@ -14,6 +14,12 @@ export async function serveStatic(req, res, baseDir){
         sendResponse(res, 200, 'text/html', content)
     } catch (e){
         console.log(e.code)
+        if(e.code === 'ENOENT'){
+            const content = await fs.readFile(path.join(publicPath, '404.html'))
+            sendResponse(res, 404,'text/html', content )
+        } else{
+            sendResponse(res, 500, 'text/html', `<html><h1>Server Error: ${err.code}</h1></html>` )
+        }
     }
 
 }
