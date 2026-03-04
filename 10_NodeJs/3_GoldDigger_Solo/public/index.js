@@ -5,6 +5,7 @@ const dialog = document.querySelector('dialog')
 const investmentSummary = document.getElementById('investment-summary')
 
 let currentPrice = null
+let pendingPurchase = null  // holds { amount, price, ounces } until the user confirms
 
 // --- SSE: connect to the gold price stream ---
 const eventSource = new EventSource('/gold-price')
@@ -23,7 +24,7 @@ eventSource.onopen = () => {
     connectionStatus.textContent = 'Live Price 🟢'
 }
 
-// --- Invest button ---
+// --- Invest button: show summary dialog ---
 investBtn.addEventListener('click', (e) => {
     e.preventDefault()
     const amount = parseFloat(document.getElementById('investment-amount').value)
@@ -36,12 +37,32 @@ investBtn.addEventListener('click', (e) => {
     }
 
     const ounces = (amount / currentPrice).toFixed(4)
+    const price = currentPrice.toFixed(2)
+
+    pendingPurchase = { amount: amount.toFixed(2), price, ounces }
+
     investmentSummary.textContent =
-        `You just bought ${ounces} ounces (ozt) for £${amount.toFixed(2)}. You will receive documentation shortly.`
+        `You bought ${ounces} ounces (ozt) for £${amount.toFixed(2)}. The sale has executed and we're preparing your documentation.`
 
     dialog.showModal()
 })
 
-dialog.querySelector('button').addEventListener('click', () => {
+// --- OK button: close dialog and log the purchase ---
+dialog.querySelector('button').addEventListener('click', async () => {
     dialog.close()
+
+    if (!pendingPurchase) return
+
+    try {
+        await fetch('/purchase', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(pendingPurchase),
+        })
+    } catch (err) {
+        console.error('Failed to log purchase:', err)
+    } finally {
+        pendingPurchase = null
+    }
 })
+

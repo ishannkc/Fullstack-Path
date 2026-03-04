@@ -1,5 +1,8 @@
 import { goldPriceEvents } from '../events/goldPriceEvents.js'
 import { getGoldPrice } from '../utils/getGoldPrice.js'
+import { parseJSONBody } from '../utils/parseJSONbody.js'
+import { logPurchase } from '../utils/logPurchase.js'
+import { sendResponse } from '../utils/sendResponse.js'
 
 
 export function handleGoldPrice(req, res){
@@ -30,4 +33,14 @@ export function handleGoldPrice(req, res){
     req.on('close', ()=>{
         goldPriceEvents.off('price-update', onPriceUpdate)
     })
+}
+
+export async function handlePurchase(req, res) {
+    try {
+        const { amount, price, ounces } = await parseJSONBody(req)
+        await logPurchase({ amount, price, ounces })
+        sendResponse(res, 201, 'application/json', JSON.stringify({ success: true }))
+    } catch (err) {
+        sendResponse(res, 400, 'application/json', JSON.stringify({ error: err.message }))
+    }
 }
