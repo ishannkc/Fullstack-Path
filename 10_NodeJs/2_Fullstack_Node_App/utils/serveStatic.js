@@ -15,6 +15,7 @@ export async function serveStatic(req, res, baseDir) {
 try{
    const content = await fs.readFile(filePath)
    sendResponse(res, 200, contentType, content)
+   return
 } catch (e){
 
    console.log(e.code)
