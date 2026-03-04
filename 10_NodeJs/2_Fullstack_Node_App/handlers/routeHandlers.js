@@ -2,6 +2,7 @@ import { getData } from '../utils/getData.js'
 import { sendResponse } from '../utils/sendResponse.js'
 import { parseJSONBody } from '../utils/parseJSONbody.js'
 import { addNewSighting } from '../utils/addNewSightings.js'
+import { sanitizeData } from '../utils/sanitizeData.js'
 
 export async function handleGet(res) {
   const data = await getData()
@@ -13,16 +14,12 @@ export async function handlePost(req, res) {
 
   try{
     const parsedBody = await  parseJSONBody(req)
-    console.log(parsedBody)
-    await addNewSighting(parsedBody) //add to data.json
+    const sanitizedData = await sanitizeData(parsedBody)
+    await addNewSighting(sanitizedData) //add to data.json
     sendResponse(res, 201, 'application/json', JSON.stringify(parsedBody))
   } catch (err){
     sendResponse(res, 400, 'application/json', JSON.stringify({error: err}))
   }
 } 
-
-// santizeData() 
-// addNewSighting() will do the donkey work of adding the data to our dataset
-// sendResponse()
 
 
