@@ -4,6 +4,7 @@ import { parseJSONBody } from '../utils/parseJSONbody.js'
 import { addNewSighting } from '../utils/addNewSightings.js'
 import { sanitizeData } from '../utils/sanitizeData.js'
 import { sightingEvents } from '../events/sightingEvents.js'
+import { stories } from '../data/stories.js'
 
 export async function handleGet(res) {
   const data = await getData()
@@ -33,6 +34,9 @@ export async function handleNews(req, res) {
 Challenge 1:
   1. Set Content-Type, Cache-Control, and Connection headers
 */
+  res.setHeader('Content-Type', 'text/event-stream')
+  res.setHeader('Cache-Control', 'no-cache')
+  res.setHeader('Connection', 'keep-alive')
 
   setInterval(() => {
     let randomIndex = Math.floor(Math.random() * stories.length)
@@ -49,6 +53,11 @@ Challenge 2:
   What do you need at the end of the string to signal the end of a message block?
 
 */
+      res.write(
+        `data: ${JSON.stringify({
+          event: 'news-update', story:stories[randomIndex],  
+      } )}\n\n`
+      )
 
   }, 3000)
 
