@@ -36,13 +36,32 @@
 		Select the brand, model, year and price
 */
 
-SELECT brand, model, year, price FROM cars
-	WHERE year != 1965;
+-- SELECT brand, model, year, price FROM cars
+-- 	WHERE year != 1965;
 
     /*
 	Find cars which are not yellow
 		Select the brand, model, price and color
 */
 
-SELECT brand, model, price, color FROM cars
-    WHERE color <> 'yellow';
+-- SELECT brand, model, price, color FROM cars
+--     WHERE color <> 'yellow';
+
+-- Filter partial matches using LIKE AND NOT 
+
+-- SELECT brand, model,color,  price FROM cars
+--  WHERE COLOR LIKE '%green%';  -- any car that is has green in it
+
+-- SELECT brand, model,color,  price FROM cars
+--  WHERE COLOR NOT LIKE '%green%'; -- any car that has not a single green in it
+
+/*
+	Select the brand, model, color and year for cars
+		where the model is 'DB' followed by any other single character
+*/
+
+-- SELECT brand, model, color, year FROM cars
+--  WHERE model LIKE 'DB_';
+
+-- % - anywhere in the string
+-- _ - start or end of the string
