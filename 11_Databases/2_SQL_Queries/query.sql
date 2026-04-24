@@ -171,9 +171,30 @@
 		only select cars where sold is not true
 */
 
-SELECT brand, model, year, sold FROM cars
-    WHERE( (brand = 'Dodge' 
-    AND year BETWEEN 1960 AND 1969)
-    OR (brand IN ('Ford', 'Triumph')
-    AND year BETWEEN 1970 AND 1979))
-    AND sold IS false;
+-- SELECT brand, model, year, sold FROM cars
+--     WHERE( (brand = 'Dodge' 
+--     AND year BETWEEN 1960 AND 1969)
+--     OR (brand IN ('Ford', 'Triumph')
+--     AND year BETWEEN 1970 AND 1979))
+--     AND sold IS false;
+
+
+
+
+-- Order and Aggregrates
+	-- organize our output
+
+-- ORDER BY (sorts out order) default sorting is alphabetical
+
+/*
+		Select the brand, model, condition and price from cars
+		where the car is not sold
+		and the condition is not 5
+		order the table by condition in descending order
+		and by price in ascending order
+*/
+
+SELECT brand, model, condition, price FROM cars
+	WHERE sold IS false
+	AND condition <> 5
+	ORDER BY condition desc, price;
