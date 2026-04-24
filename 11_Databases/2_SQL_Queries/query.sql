@@ -1,12 +1,13 @@
 -- SELECT all --
--- SELECT * FROM cars;
+
+SELECT * FROM cars;
 
 -- selecting from columns
 /*
 	Select the brand, model, condition and year from the cars table
 */
 
--- SELECT brand, model, condition, year FROM cars;
+SELECT brand, model, condition, year FROM cars;
 
 
 -- Filtering results using WHERE
@@ -16,8 +17,8 @@
 		where the condition equals 0
 */
 
--- SELECT brand, model, condition, price FROM cars
---     WHERE condition = 0;
+SELECT brand, model, condition, price FROM cars
+    WHERE condition = 0;
 
 -- Numerical filtering
 
@@ -26,42 +27,42 @@
 		find results where the price is less than $50,000
 */
 
--- SELECT brand, model, condition, price FROM cars
---     WHERE price < 50000;
+SELECT brand, model, condition, price FROM cars
+    WHERE price < 50000;
 
--- Not Equal
+-- Not Equal <> or !=
 
 /*
 	Filter out cars from 1965
 		Select the brand, model, year and price
 */
 
--- SELECT brand, model, year, price FROM cars
--- 	WHERE year != 1965;
+SELECT brand, model, year, price FROM cars
+	WHERE year != 1965;
 
     /*
 	Find cars which are not yellow
 		Select the brand, model, price and color
 */
 
--- SELECT brand, model, price, color FROM cars
---     WHERE color <> 'yellow';
+SELECT brand, model, price, color FROM cars
+    WHERE color <> 'yellow';
 
 -- Filter partial matches using LIKE AND NOT 
 
--- SELECT brand, model,color,  price FROM cars
---  WHERE COLOR LIKE '%green%';  -- any car that is has green in it
+SELECT brand, model,color,  price FROM cars
+ WHERE COLOR LIKE '%green%';  -- any car that is has green in it
 
--- SELECT brand, model,color,  price FROM cars
---  WHERE COLOR NOT LIKE '%green%'; -- any car that has not a single green in it
+SELECT brand, model,color,  price FROM cars
+ WHERE COLOR NOT LIKE '%green%'; -- any car that has not a single green in it
 
 /*
 	Select the brand, model, color and year for cars
 		where the model is 'DB' followed by any other single character
 */
 
--- SELECT brand, model, color, year FROM cars
---  WHERE model LIKE 'DB_';
+SELECT brand, model, color, year FROM cars
+ WHERE model LIKE 'DB_';
 
 -- % - anywhere in the string
 -- _ - start or end of the string
@@ -75,10 +76,10 @@
         and the price is below 100,000
 */
 
-    -- SELECT brand, model, year, condition, price FROM cars
-    --     WHERE condition >= 3
-    --     AND year < 1970
-    --     AND price < 100000;
+    SELECT brand, model, year, condition, price FROM cars
+        WHERE condition >= 3
+        AND year < 1970
+        AND price < 100000;
 
 
 -- BETWEEN( specify lower and upper limit)
@@ -90,10 +91,10 @@
 		and the color contains red
 */
 
--- SELECT brand, model, condition, color, price FROM cars
---     WHERE price BETWEEN 20000 AND 60000
---     AND condition BETWEEN 1 AND 3
---     AND color LIKE '%red%';
+SELECT brand, model, condition, color, price FROM cars
+    WHERE price BETWEEN 20000 AND 60000
+    AND condition BETWEEN 1 AND 3
+    AND color LIKE '%red%';
 
 -- OR(combine conditions and find records where any one condition is true)
 
@@ -105,10 +106,10 @@
 		and sold is false
 */
 
--- SELECT brand, model, color, year,sold, price FROM cars
--- 	WHERE (color LIKE '%red%'
--- 	OR year BETWEEN 1960 AND 1969)
--- 	AND sold = false;
+SELECT brand, model, color, year,sold, price FROM cars
+	WHERE (color LIKE '%red%'
+	OR year BETWEEN 1960 AND 1969)
+	AND sold = false;
 
 -- IN OPerator( multiple possible values in a column)
         -- for Multiple OR clauses we can use IN
@@ -120,10 +121,10 @@
 		and sold is false
 */
 
--- SELECT brand, model, condition, year FROM cars  
---     WHERE year IN (1961, 1963, 1965, 1967, 1969)
---     AND condition >= 3
---     AND sold IS false;
+SELECT brand, model, condition, year FROM cars  
+    WHERE year IN (1961, 1963, 1965, 1967, 1969)
+    AND condition >= 3
+    AND sold IS false;
 
 /*
 	Select brand, model, price and sold from cars
@@ -132,10 +133,10 @@
 		or the price is less than $50000
 */
 
--- SELECT brand, model, price, sold FROM cars
---     WHERE (brand NOT IN ('Ford', 'Triumph', 'Chevrolet', 'Dodge')
---     OR price < 50000)
---     AND sold IS false;
+SELECT brand, model, price, sold FROM cars
+    WHERE (brand NOT IN ('Ford', 'Triumph', 'Chevrolet', 'Dodge')
+    OR price < 50000)
+    AND sold IS false;
 
 
 -- ## CHALLENGE 1 ##
@@ -147,10 +148,10 @@
 		and the car has not been sold
 */
 
--- SELECT brand, model, color FROM cars
---     WHERE color LIKE '%red%'
---     AND brand NOT LIKE '%Ferrari%'
---     AND sold IS false;
+SELECT brand, model, color FROM cars
+    WHERE color LIKE '%red%'
+    AND brand NOT LIKE '%Ferrari%'
+    AND sold IS false;
 
 /*
 	Select brand, model, and color from cars
@@ -159,10 +160,10 @@
 		and sold is false
 */
 
--- SELECT brand, model, color FROM cars
---     WHERE color NOT IN ('red', 'blue', 'white')
---     AND brand NOT IN ('Aston Martin', 'Bentley', 'Jaguar')
---     AND sold IS false;
+SELECT brand, model, color FROM cars
+    WHERE color NOT IN ('red', 'blue', 'white')
+    AND brand NOT IN ('Aston Martin', 'Bentley', 'Jaguar')
+    AND sold IS false;
 
 /*
 	Select brand, model, year, sold from cars
@@ -171,12 +172,12 @@
 		only select cars where sold is not true
 */
 
--- SELECT brand, model, year, sold FROM cars
---     WHERE( (brand = 'Dodge' 
---     AND year BETWEEN 1960 AND 1969)
---     OR (brand IN ('Ford', 'Triumph')
---     AND year BETWEEN 1970 AND 1979))
---     AND sold IS false;
+SELECT brand, model, year, sold FROM cars
+    WHERE( (brand = 'Dodge' 
+    AND year BETWEEN 1960 AND 1969)
+    OR (brand IN ('Ford', 'Triumph')
+    AND year BETWEEN 1970 AND 1979))
+    AND sold IS false;
 
 
 
@@ -194,10 +195,10 @@
 		and by price in ascending order
 */
 
--- SELECT brand, model, condition, price FROM cars
--- 	WHERE sold IS false
--- 	AND condition <> 5
--- 	ORDER BY condition desc, price;
+SELECT brand, model, condition, price FROM cars
+	WHERE sold IS false
+	AND condition <> 5
+	ORDER BY condition desc, price;
 
 -- LIMIT (set a no. of records that we would like to see in the output)
 
@@ -209,18 +210,18 @@
 		limit the results to 5
 */
 
--- SELECT brand, model, color, price FROM cars
--- 	WHERE color LIKE '%red%'
--- 	AND sold IS false
--- 	ORDER BY price
--- 	LIMIT 5;
+SELECT brand, model, color, price FROM cars
+	WHERE color LIKE '%red%'
+	AND sold IS false
+	ORDER BY price
+	LIMIT 5;
 
 -- Aggregrations( finding total no. of records, etc)
 
 -- COUNT and SUM
 
--- SELECT COUNT(*) AS total_sold FROM cars
--- 	WHERE sold IS true;
+SELECT COUNT(*) AS total_sold FROM cars
+	WHERE sold IS true;
 
 /*
 	Sum the price of cars
@@ -237,8 +238,8 @@
 		where the brand is Bentley
 */
 
--- SELECT AVG(price) as average_price FROM cars
--- 	WHERE brand = 'Bentley';
+SELECT AVG(price) as average_price FROM cars
+	WHERE brand = 'Bentley';
 
 /*
 	Select the average, minimum and maximum price from cars
@@ -246,19 +247,19 @@
 	Round the average up to the nearest whole number
 		and use 'avg' as the alias for that result	
 */
-	-- SELECT CEIL(AVG(price)) AS avg, MIN(price), MAX(price) FROM cars
-	-- WHERE sold IS true
+	SELECT CEIL(AVG(price)) AS avg, MIN(price), MAX(price) FROM cars
+	WHERE sold IS true
 
 
--- GROUP BY (gives output for each specific record we have)
+GROUP BY (gives output for each specific record we have)
 
 /*
 	Select the condition, and a count of the condition from cars
 		group by the condition column
 */
 
--- SELECT condition, COUNT(condition) FROM cars
--- 	GROUP BY condition;
+SELECT condition, COUNT(condition) FROM cars
+	GROUP BY condition;
 
 /*
 	Select:
@@ -272,9 +273,9 @@
 	Group the table by brand.
 */
 
--- SELECT brand, COUNT(brand), FLOOR(AVG(price)) AS AVG FROM cars
--- 	WHERE sold IS false
--- 	GROUP BY brand;
+SELECT brand, COUNT(brand), FLOOR(AVG(price)) AS AVG FROM cars
+	WHERE sold IS false
+	GROUP BY brand;
 
 -- HAVING (add conditions to aggregrations)
 
@@ -291,11 +292,11 @@
 	order the result by car_count
 */
 
--- SELECT year, COUNT(year) AS car_count, MAX(price), MIN(price) FROM cars
--- 		WHERE sold IS true
--- 		GROUP BY year
--- 		HAVING COUNT(year) > 1
--- 		ORDER BY car_count;
+SELECT year, COUNT(year) AS car_count, MAX(price), MIN(price) FROM cars
+		WHERE sold IS true
+		GROUP BY year
+		HAVING COUNT(year) > 1
+		ORDER BY car_count;
 
 
 -- ## CHALLENGE 2 ##
@@ -306,10 +307,10 @@
 		show cars which haven't been sold
 */
 
--- SELECT brand, model, year FROM cars
--- 	WHERE sold IS false	
--- 	ORDER BY year
--- 	LIMIT 5;
+SELECT brand, model, year FROM cars
+	WHERE sold IS false	
+	ORDER BY year
+	LIMIT 5;
 
 /*
 	Select color and count how many cars have each color
