@@ -194,7 +194,57 @@
 		and by price in ascending order
 */
 
-SELECT brand, model, condition, price FROM cars
-	WHERE sold IS false
-	AND condition <> 5
-	ORDER BY condition desc, price;
+-- SELECT brand, model, condition, price FROM cars
+-- 	WHERE sold IS false
+-- 	AND condition <> 5
+-- 	ORDER BY condition desc, price;
+
+-- LIMIT (set a no. of records that we would like to see in the output)
+
+/*
+	Select the brand, model, color and price from cars
+		where the color is a shade of 'red'
+		and sold is false
+		order by price
+		limit the results to 5
+*/
+
+-- SELECT brand, model, color, price FROM cars
+-- 	WHERE color LIKE '%red%'
+-- 	AND sold IS false
+-- 	ORDER BY price
+-- 	LIMIT 5;
+
+-- Aggregrations( finding total no. of records, etc)
+
+-- COUNT and SUM
+
+-- SELECT COUNT(*) AS total_sold FROM cars
+-- 	WHERE sold IS true;
+
+/*
+	Sum the price of cars
+		where sold is true
+	Use the alias total_earnings in your output
+*/
+
+-- 
+
+-- MIN, MAX and AVG
+
+/*
+	Use the AVG aggregate function to find the average price
+		where the brand is Bentley
+*/
+
+-- SELECT AVG(price) as average_price FROM cars
+-- 	WHERE brand = 'Bentley';
+
+/*
+	Select the average, minimum and maximum price from cars
+		where sold is true
+	Round the average up to the nearest whole number
+		and use 'avg' as the alias for that result	
+*/
+	SELECT CEIL(AVG(price)) AS avg, MIN(price), MAX(price) FROM cars
+	WHERE sold IS true
