@@ -246,5 +246,32 @@
 	Round the average up to the nearest whole number
 		and use 'avg' as the alias for that result	
 */
-	SELECT CEIL(AVG(price)) AS avg, MIN(price), MAX(price) FROM cars
-	WHERE sold IS true
+	-- SELECT CEIL(AVG(price)) AS avg, MIN(price), MAX(price) FROM cars
+	-- WHERE sold IS true
+
+
+-- GROUP BY (gives output for each specific record we have)
+
+/*
+	Select the condition, and a count of the condition from cars
+		group by the condition column
+*/
+
+-- SELECT condition, COUNT(condition) FROM cars
+-- 	GROUP BY condition;
+
+/*
+	Select:
+		* the brand
+		* a count of the brand
+		* and an average of the price for each brand
+		* round the average down to the nearest number
+		* alias the average as 'AVG' in your output
+	From cars where
+		the car has not been sold
+	Group the table by brand.
+*/
+
+SELECT brand, COUNT(brand), FLOOR(AVG(price)) AS AVG FROM cars
+	WHERE sold IS false
+	GROUP BY brand;
