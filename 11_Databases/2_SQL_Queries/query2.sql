@@ -44,8 +44,26 @@
 		and sold is false
 */
 
-UPDATE cars Set
-    condition = 1,
-    price = 10000
-WHERE brand = 'Porsche'
-    AND sold IS false;
+-- UPDATE cars Set
+--     condition = 1,
+--     price = 10000
+-- WHERE brand = 'Porsche'
+--     AND sold IS false;
+
+-- DELETE (delete rows from the column)
+
+/*
+	Delete from the cars table, any record where
+		condition is 0
+*/
+
+-- DELETE FROM cars
+-- 		WHERE condition = 0;
+
+
+/*
+	Delete any record from the cars table where sold is TRUE
+*/
+
+DELETE FROM cars
+    WHERE sold IS true;
