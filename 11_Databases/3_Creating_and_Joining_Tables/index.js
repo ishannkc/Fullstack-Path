@@ -23,8 +23,12 @@ import fs from 'fs';
     await db.exec(alterTable);
 
     // Insert new data to the tables
-  const insertNewData = fs.readFileSync('insert-new-data.sql', 'utf-8');
+  const insertNewData = fs.readFileSync('insert-new-data.sql', 'utf8');
   await db.exec(insertNewData);
+
+  // Alter constraints dropping NOT NULL
+  const alterConstraints = fs.readFileSync('alter-constraints.sql', 'utf8');
+  await db.exec(alterConstraints);
 
   // Load the SQL query file
   const query = fs.readFileSync('query.sql', 'utf8');
