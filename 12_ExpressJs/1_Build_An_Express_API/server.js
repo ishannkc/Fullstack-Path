@@ -93,8 +93,27 @@ This will throw an error - but that's fine!
 
 app.get('/api/:field/:term', (req,res)=>{
     const {field, term} = req.params
+
+    const allowedFields = ['country', 'continent', 'industry']
+
+
+    /*
+Challenge:
+1. If the client’s 'field' is not supported, serve this object:
+  {message: "Search field not allowed. Please use only 'country', 'continent', 'industry'" }
+2. Chain in the .status(<code>) method to set a status code.
+	What status code should you set?
+3. You might run into an error! Find a solution!
+
+hint.md for help!
+*/
+  
+    if(!allowedFields.includes(field)){
+       return res.status(400).json({message: "Search field not allowed. Please use only 'country', 'continent', 'industry'"} )
+    }
+
     const filteredData = startups.filter(startup =>
-     startup[field].toLowerCase() === term.toLowerCase( )
+     startup[field].toLowerCase() === term.toLowerCase()
     )
 
     res.json(filteredData)
