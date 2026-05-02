@@ -3,7 +3,7 @@ import { getAllData } from '../controllers/getAllData.js'
 import { getDataByPathParams } from '../controllers/getDataByPathParams.js'
 
 
-const apiRouter = express.Router()
+export const apiRouter = express.Router()
 
 apiRouter.get('/', getAllData)
 
