@@ -23,32 +23,34 @@ export async function getProducts(req, res) {
 
     const db = await getDBConnection()
 
-
-    let query = `SELECT * FROM products `
+    let query = 'SELECT * FROM products'
     let params = []
+    const { genre } = req.query
 
-    const {genre} = req.query
-
-    if(genre){
-       query += `WHERE genre = ?`
-       params.push(genre)
+    if (genre) {
+      query += ' WHERE genre = ?'
+      params.push(genre)
     }
-
-
 /*
 Challenge:
-1. Detect if a query string ‘genre’ is used. 
-   If it is, retrieve only products with that genre from the database and serve them. 
-   If not, all products should be served.
 
-hint.md for help
+1. When the user inputs text into the search box, that text will be passed to the server as a query string. We should serve products where the search text finds a match with the title, artist, or genre. We are accepting partial matching queries, so "lo" would match with "block" and "slow" and "allow".
 
-Example incoming query: '?genre=rock'
+hint.md for help!
+
+Example incoming query: '?search=lo'
 */
+    const {search} = req.query
+    if(search){
+      query += ` WHERE title LIKE ? OR artist LIKE ? OR genre LIKE ?`
+      const searchPattern = `%${search}%`
+      params.push(searchPattern, searchPattern, searchPattern)
+    }
 
-    let products = await db.all(query,params)
+    const products = await db.all(query, params)
 
     res.json(products)
+
 
   } catch (err) {
 
