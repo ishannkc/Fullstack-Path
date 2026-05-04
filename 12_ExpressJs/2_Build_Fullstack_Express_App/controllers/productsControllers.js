@@ -30,7 +30,10 @@ Challenge:
    As we will need to modify it in the next challenge, store the SQL query in a let and pass it into the all() method.
 */
 
-    
+    let query = `SELECT * FROM products`
+
+    let products = await db.all(query)
+    res.json(products)
 
   } catch (err) {
 
