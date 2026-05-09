@@ -44,11 +44,6 @@ export async function registerUser(req, res) {
     const result = await db.run('INSERT INTO users (name, email, username, password) VALUES (?, ?, ?, ?)', [name, email, username, hashed])
     console.log(result)
     
-
-/*
-Challenge:
-  1. Store the 'lastID' from the database insertion above to the 'userId' property on the 'session' object on the request. This will bind our logged in user to the session.
-*/
      req.session.userId = result.lastID
 
     res.status(201).json({ message: 'User registered'})
