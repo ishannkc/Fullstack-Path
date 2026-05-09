@@ -5,7 +5,7 @@ import session from 'express-session'
 
 const app = express()
 const PORT = 8000
-const secret = process.env.SPIRAL_SESSION_SECRET || 'hello-world-123'
+const secret = process.env.SPIRAL_SESSION_SECRET
  
 app.use(express.json())
 
