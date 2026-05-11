@@ -34,11 +34,6 @@ export async function getCartCount(req, res) {
 
 export async function getAll(req, res) {
 
-// Don't touch this code!
-  if (!req.session.userId) {
-    return res.json({err: 'not logged in'})
-  }
-
   const db = await getDBConnection()
 
   const items = await db.all(`SELECT ci.id AS cartItemId, ci.quantity, p.title, p.artist, p.price FROM cart_items ci JOIN products p ON p.id = ci.product_id WHERE ci.user_id = ?`, [req.session.userId])
@@ -73,10 +68,6 @@ export async function deleteAll(req, res) {
 
   const db = await getDBConnection()
 
-/*
-Challenge:
-1. Delete all cart items for a user.
-*/
         await db.run(`
             DELETE FROM cart_items
             WHERE user_id = ?
