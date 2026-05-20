@@ -1,9 +1,12 @@
-// Challenge: Re-write the first lines of React code we just had.
-// You can render anything you want to the screen, doesn't have
-// to be an h1 element.
+/**
+ * Challenge: Set up a React app from scratch again.
+ * This time, try rendering an unordered list with 2-3 list items inside
+ * with why you're excited to be learning React.
+ */
+import {createRoot} from 'react-dom/client'
 
-import { createRoot } from "react-dom/client";
-
-const root = createRoot(document.getElementById('root'))
-
-root.render(<h1>Hello! World</h1>)
+createRoot(document.getElementById('root')).render(<ul>
+    <li>React is saturated</li>
+    <li>Need to make money</li>
+    <li>Get a job</li>
+</ul>)
