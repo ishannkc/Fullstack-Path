@@ -6,7 +6,9 @@
     "@supabase/supabase-js": "^2.97.0",
     "dotenv": "^17.3.1",
     "jsdom": "^27.0.0",
-    "openai": "^6.22.0"
+    "openai": "^6.22.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
