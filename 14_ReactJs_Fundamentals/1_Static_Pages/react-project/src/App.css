@@ -182,3 +182,7 @@
     border-right-color: var(--border);
   }
 }
+
+.react-logo{
+  width: 40px;
+}
