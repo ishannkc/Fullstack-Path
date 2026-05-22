@@ -25,3 +25,31 @@ handles the tedious task which is more complex and takes a lot of time
 
 5. What does it mean for something to be "composable"?
 can be composed again and again, encapsulates code
+
+
+1. What is a React component?
+    encapsulated function which includes some code
+
+2. What's wrong with this code?
+```
+function myComponent() {
+    return (
+        <small>I'm tiny text!</small>
+    )
+}
+```
+the component name should be in Pasal Case
+
+3. What's wrong with this code?
+```
+function Header() {
+    return (
+        <header>
+            <img src="./react-logo.png" width="40px" alt="React logo" />
+        </header>
+    )
+}
+
+root.render(Header())
+```
+the method of calling the componet is in angular brackets <Header/>
