@@ -19,18 +19,24 @@ function App() {
   )
 }
 
-/** Challenge: 
- * Move the `main` element into its own component called "MainContent" 
- * and render that component inside the Page component.
+/**
+ * Challenge:
  * 
- * Do the same with the `footer` element, moving it into a new
- * component called "Footer"
-*/
+ * - Add a `nav` > `ul` > `li` (x3). The 3 items should say:
+ *   "Pricing", "About", and "Contact"
+ */
 function Header(){
   return (
     <>
       <header>
-                <img src="/src/assets/react-logo.png" width="40px" alt="React logo" />
+                <img src="/src/assets/react-logo.png" className='nav-logo' alt="React logo" />
+                <nav>
+                  <ul className='nav-list'>
+                    <li className='nav-list-item'>Pricing</li>
+                    <li className='nav-list-item'>About</li>
+                    <li className='nav-list-item'>Contact</li>
+                  </ul>
+                </nav>
             </header>
     </>
   )
