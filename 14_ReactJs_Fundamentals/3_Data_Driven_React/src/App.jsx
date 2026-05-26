@@ -17,7 +17,9 @@ import data from './data/data'
 function App() {
 
   const dataElement = data.map(item => {
-    return <Entry img = {
+    return <Entry 
+                key = {item.id}
+                img = {
                               {
                                src: item.img.src,
                                alt: item.img.alt
@@ -38,7 +40,7 @@ function App() {
       <Header/>
 
       {dataElement}
-      
+
     </div>
     </>
   )
