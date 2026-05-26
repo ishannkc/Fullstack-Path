@@ -1,8 +1,10 @@
-function Joke({setup, punchline}){ //destrucuting props
+function Joke(props){ 
         return(
             <>
-                <h1>{setup}</h1>
-                <h2>{punchline}</h2>
+            {console.log(props.vote)}
+            {console.log(props.isVoted)}
+                <h1>{props.setup}</h1>
+                <h2>{props.punchline}</h2>
                 <br/>
             </>
         )
