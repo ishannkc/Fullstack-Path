@@ -1,18 +1,47 @@
 import React from 'react'
 import Header from './components/header'
 import Entry from './components/entry'
+import data from './data/data'
 
-export default function App() {
-    
-    /**
-     * Challenge: manually turn this string array into an array of
-     * JSX elements by surrounding each ninja turtle with an <h2> element
-     */
-    
-    const ninjaTurtles = [<h2>Donatello</h2>, <h2>Michaelangelo</h2>, <h2>Rafael</h2>, <h2>Leonardo</h2>]
-    return (
-        <main>
-            {ninjaTurtles}
-        </main>
-    )
+/**
+ * Challenge:
+ * - import the array of data from data.js
+ * - map over the array to create an <Entry /> component
+ *   for every item in the data array.
+ * - display the array of Entry components in place of the current
+ *   hard-coded <Entry /> instance.
+ */
+
+
+
+function App() {
+
+  const dataElement = data.map(item => {
+    return <Entry img = {
+                              {
+                               src: item.img.src,
+                               alt: item.img.alt
+                              }
+                        }
+                  img_marker = {item.marker}
+                  country = {item.country}
+                  googleMapsLink = {item.googleMapsLink}
+                  title = {item.title}
+                  dates = {item.dates}
+                  text = {item.text}
+                        />
+  })
+
+  return (
+    <>  
+    <div className="card">
+      <Header/>
+
+      {dataElement}
+      
+    </div>
+    </>
+  )
 }
+
+export default App
