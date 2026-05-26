@@ -8,7 +8,7 @@ function App() {
   const dataElement = data.map(item => {
     return <Entry 
                 key = {item.id}
-                item = {item} // will provide all the elements from the index(item)
+                {...item} // will provide all the elements from the index(item)
                         />
   })
 
