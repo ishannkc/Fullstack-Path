@@ -2,29 +2,17 @@ import React from 'react'
 import Header from './components/header'
 import Entry from './components/entry'
 
-function App() {
-  return (
-    <>  
-    <div className="card">
-      <Header/>
-
-      <Entry  
-              img = { //entered js
-                { //object
-                  src: "https://scrimba.com/links/travel-journal-japan-image-url",
-    alt: "Mount Fuji"
-                }
-              }
-            img_marker = '/src/assets/marker.png'
-            country = 'JAPAN'
-            googleMapsLink = 'https://www.google.com/maps/place/Mount+Fuji/@35.3606421,138.7170637,15z/data=!3m1!4b1!4m6!3m5!1s0x6019629a42fdc899:0xa6a1fcc916f3a4df!8m2!3d35.3606255!4d138.7273634!16zL20vMGNrczA?entry=ttu'
-            title = 'Mount Fuji'
-            dates = '12 Jan, 2021 - 24 Jan, 2021'
-            text = 'Mount Fuji is the tallest mountain in Japan, standing at 3,776 meters (12,380 feet). Mount Fuji is the single most popular tourist site in Japan, for both Japanese and foreign tourists.'
-      />
-    </div>
-    </>
-  )
+export default function App() {
+    
+    /**
+     * Challenge: manually turn this string array into an array of
+     * JSX elements by surrounding each ninja turtle with an <h2> element
+     */
+    
+    const ninjaTurtles = [<h2>Donatello</h2>, <h2>Michaelangelo</h2>, <h2>Rafael</h2>, <h2>Leonardo</h2>]
+    return (
+        <main>
+            {ninjaTurtles}
+        </main>
+    )
 }
-
-export default App
