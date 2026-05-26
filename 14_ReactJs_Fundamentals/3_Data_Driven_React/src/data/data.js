@@ -5,7 +5,7 @@ export default [
             src: "https://scrimba.com/links/travel-journal-japan-image-url",
             alt: "Mount Fuji"
         },
-        marker: '/src/assets/marker.png',
+        imgMarker: '/src/assets/marker.png',
         title: "Mount Fuji",
         country: "Japan",
         googleMapsLink: "https://maps.app.goo.gl/6RLYZDuuuqJ7kNGZ9",
@@ -18,7 +18,7 @@ export default [
             src: "https://scrimba.com/links/travel-journal-australia-image-url",
             alt: "Sydney Opera House"
         },
-        marker: '/src/assets/marker.png',
+        imgMarker: '/src/assets/marker.png',
         title: "Sydney Opera House",
         country: "Australia",
         googleMapsLink: "https://maps.app.goo.gl/Zr17SCrsJeCEKMd36",
@@ -31,7 +31,7 @@ export default [
             src: "https://scrimba.com/links/travel-journal-norway-image-url",
             alt: "Geirangerfjord"
         },
-        marker: '/src/assets/marker.png',
+        imgMarker: '/src/assets/marker.png',
         title: "Geirangerfjord",
         country: "Norway",
         googleMapsLink: "https://maps.app.goo.gl/fhkJuBhmFDv47tiB7",
