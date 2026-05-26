@@ -27,3 +27,16 @@ function Navbar(props) {
 
 5. What data type is `props` when the component receives it?
 object
+
+
+1. What does the `.map()` array method do?
+it loops through each index/elemnt of an array to a new array
+
+
+2. What do we usually use `.map()` for in React?
+   to iterate through each element of an array and to render components
+
+
+3. Critical thinking: why is using `.map()` better than just
+   creating the components manually by typing them out?
+   it reduces DRY(Don't Repeat Yourself) and less human load
