@@ -1,17 +1,25 @@
-export default function App() {
+import React from "react"
 
-    const isGoingOut = true
-        
+export default function App() {
+    
+    const [isGoingOut, setIsGoingOut] = React.useState(false)
     /**
-     * Challenge: move our ternary directly inside of the JSX
-     * so the "Yes" and "No" are determined inside the <h1>
-     * 
-     * Hint: you will no longer need the `answer` variable
+     * Challenge:
+     * - Make it so clicking the button flips that
+     *   boolean value (true -> false, false -> true)
      */
+    function flipValues(){
+      setIsGoingOut(prev => {
+        return !prev
+      })
+    }
+
     return (
         <main>
             <h1 className="title">Do I feel like going out tonight?</h1>
-            <button className="value">{isGoingOut ? 'Yes' : 'No'}</button>
+            <button 
+            onClick={flipValues}
+            className="value">{isGoingOut ? "Yes" : "No"}</button>
         </main>
     )
 }
