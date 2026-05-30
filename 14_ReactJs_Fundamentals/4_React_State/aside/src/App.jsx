@@ -1,25 +1,15 @@
 import React from 'react'
 
 function App() {
-  
-  function handleClick() {
-    console.log("I was clicked!")
-  }
-  
-  /**
-   * Challenge: Log something to the console when the mouse
-   * hovers over the image
-   */
-  
+
+  const state = React.useState('Yes')
+
+
   return (
-    <main className="container">
-      <img
-      onMouseOver={e => console.log("Mouse HOvered")}
-        src="https://picsum.photos/640/360"
-        alt="Placeholder image from Picsum"
-      />
-      <button onClick={handleClick}>Click me</button>
-    </main>
+    <main> 
+            <h1 className="title">Is state important to know?</h1>
+            <button className="value">{result[0]}</button>
+        </main>
   )
 }
 
