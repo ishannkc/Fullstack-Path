@@ -16,16 +16,16 @@ export default function App() {
 
     function toggleFavorite() {
         console.log("Toggle Favorite")
+
+        setContact(prev => {
+          return {
+            ...prev,
+            isFavorite : !prev.isFavorite
+          }
+        })
     }
     
-    /**
-     * Challenge:
-     * Update the following:
-     * - aria-pressed should reflect the same value as contact.isFavorite.
-     * - aria-label should switch to say "Remove from favorites" if
-     *   contact.isFavorite is `true`.
-     * - img alt should say "filled star icon" when it is filled.
-     */
+    
 
     return (
         <main>
