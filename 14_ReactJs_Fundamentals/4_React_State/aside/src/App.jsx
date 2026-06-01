@@ -2,27 +2,22 @@ import React from "react"
 
 export default function App() {
 
-    /**
-   * Challenge: get the password from the form too and log
-   * it to the console to be sure it came in correctly.
+   /**
+   * Challenge: see if you can remember how to grab an array of checked
+   * items from the dietaryRestrictions checkboxes.
    */
-  
-    function signUp(formData){
-    
 
-        
-
-            // submit to backend
-
-        const email = formData.get('email')
-        console.log(email)
-        const password = formData.get('password')
-        console.log(password)
-        
+  function signUp(formData) {
+    const data = Object.fromEntries(formData)
+    const dietaryRestrictions = formData.getAll("dietaryRestrictions")
+    const allData = {
+      ...data,
+      dietaryRestrictions
     }
+    console.log(allData)
+  }
 
- 
-    return (
+  return (
     <section>
       <h1>Signup form</h1>
       <form action={signUp}>
@@ -39,20 +34,46 @@ export default function App() {
         <fieldset>
           <legend>Employment Status:</legend>
           <label>
-            <input type="radio" name="employmentStatus" />
+            <input type="radio" name="employmentStatus" value="unemployed" />
             Unemployed
         </label>
           <label>
-            <input type="radio" name="employmentStatus" />
+            <input type="radio" name="employmentStatus" value="part-time" />
             Part-time
         </label>
           <label>
-            <input type="radio" name="employmentStatus" />
+            <input type="radio" name="employmentStatus" defaultChecked={true} value="full-time" />
             Full-time
         </label>
         </fieldset>
 
+        <fieldset>
+          <legend>Dietary restrictions:</legend>
+          <label>
+            <input type="checkbox" name="dietaryRestrictions" value="kosher" />
+            Kosher
+        </label>
+          <label>
+            <input type="checkbox" name="dietaryRestrictions" value="vegan" />
+            Vegan
+        </label>
+          <label>
+            <input type="checkbox" name="dietaryRestrictions" defaultChecked={true} value="gluten-free" />
+            Gluten-free
+        </label>
+        </fieldset>
 
+        <label htmlFor="favColor">What is your favorite color?</label>
+        <select id="favColor" name="favColor" defaultValue="blue" required>
+          <option value="" disabled>-- Choose a color --</option>
+          <option value="red">Red</option>
+          <option value="orange">Orange</option>
+          <option value="yellow">Yellow</option>
+          <option value="green">Green</option>
+          <option value="blue">Blue</option>
+          <option value="indigo">Indigo</option>
+          <option value="violet">Violet</option>
+        </select>
 
         <button>Submit</button>
 
