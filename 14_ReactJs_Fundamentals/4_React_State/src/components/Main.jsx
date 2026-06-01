@@ -14,19 +14,10 @@ function Main() {
     })
 
  
-    function handleSubmit(e){
+    function handleSubmit(formData){
 
-        /**
-         * Like before, don't worry about this FormData stuff yet.
-         * Just use the newIngredient below to help you finish the
-         * challenge.
-         */
-
-
-        e.preventDefault()
         console.log("Form submitted!")
 
-        const formData = new FormData(e.currentTarget)
         const newIngredient = formData.get("ingredient")
         // console.log(newIngredient)
 
@@ -38,7 +29,7 @@ function Main() {
   return (
    <main>
             <form 
-                onSubmit={handleSubmit}
+                action={handleSubmit}
             className="add-ingredient-form"
             >
                 <input 
