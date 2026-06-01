@@ -14,7 +14,7 @@ function Main() {
     })
 
  
-    function handleSubmit(formData){
+    function addIngredient(formData){
 
         console.log("Form submitted!")
 
@@ -29,7 +29,7 @@ function Main() {
   return (
    <main>
             <form 
-                action={handleSubmit}
+                action={addIngredient}
             className="add-ingredient-form"
             >
                 <input 
