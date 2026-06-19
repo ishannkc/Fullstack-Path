@@ -1,24 +1,25 @@
 import React from "react"
 
-export default function Joke(props) {
-    const [isShown, setIsShown] = React.useState(false)
-    
-    function toggleShown() {
-        setIsShown(prevShown => !prevShown)
-    }
+export default function App() {
+    const [unreadMessages, setUnreadMessages] = React.useState(["a", "b"])
     
     /**
      * Challenge:
-     * Only display the punchline paragraph if `isShown` is true
+     * If there are 0 unread messages, display a paragraph that says "You
+     * have no unread messages". (So, the logic will be the opposite of
+     * what we have for the h1)
      */
     
     return (
         <div>
-            {props.setup && <h3>{props.setup}</h3>}
-
-            {isShown &&  <p>{props.punchline}</p>}
-            <button onClick={toggleShown}>Show punchline</button>
-            <hr />
+            {
+                unreadMessages.length > 0 && 
+                <h1>You have {unreadMessages.length} unread messages!</h1>
+            }
+            
+            {unreadMessages.length === 0 &&
+              <h1>You have no unread messages</h1>
+            }
         </div>
     )
 }
