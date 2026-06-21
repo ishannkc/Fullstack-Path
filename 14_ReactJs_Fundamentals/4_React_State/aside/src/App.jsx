@@ -1,28 +1,48 @@
 import React from "react"
+import Count from "../components/Count"
 
 export default function App() {
-    const [messages, setMessages] = React.useState(["a", "b"])
+    const [count, setCount] = React.useState(0)
+
+    function add() {
+        setCount(prevCount => prevCount + 1)
+    }
+
+    function subtract() {
+        setCount(prevCount => prevCount - 1)
+    }
+    
     /**
      * Challenge:
-     * - If there are no unread messages, display "You're all caught up!"
-     * - If there's exactly 1 unread message, it should read "You have 
-     *   1 unread message" (singular)
-     * - If there are > 1 unread messages, display "You have <n> unread
-     *   messages" (plural)
+     * - Create a new component called `Count`
+     *    - It should receive a prop called `number`, whose value
+     *      is the current value of our count
+     *    - Have the component render the h2.count element below
+     *      and display the incoming prop `number`
+     * - Replace the h2.count below with an instance of
+     *   the new Count component, passing the correct value
+     *   to its `number` prop.
+     * - After doing this, everything should be working the
+     *   same as before.
      */
 
-    let text 
-
-    if(messages.length === 0)
-      text = "You're all caught up!"
-    else if (messages.length ===1 ){
-      text = "You have 1 unread message"
-    } else {
-      text = `You have ${messages.length} unread messages`
-    }
     return (
-        <div>
-          <h1>{text}</h1>
-        </div>
+        <main className="container">
+            <div className="counter">
+                <button
+                    className="minus"
+                    onClick={subtract}
+                    aria-label="Decrease count"
+                >-</button>
+
+                <Count number={count}/>
+
+                <button
+                    className="plus"
+                    onClick={add}
+                    aria-label="Increase count"
+                >+</button>
+            </div>
+        </main>
     )
 }
