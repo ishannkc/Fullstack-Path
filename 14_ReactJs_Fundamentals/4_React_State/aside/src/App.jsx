@@ -1,15 +1,29 @@
-import React from "react"
-import Header from "./Header"
-import Body from "./Body"
+import { useState } from "react"
+import soundPads from "../components/pads.js"
 
 export default function App() {
-    
-      const [userName, setUserName] = React.useState("Joe")
-      
+    /**
+     * Challenge part 1:
+     * 1. Initialize state with the default value of the
+     *    array pulled in from pads.js
+     * 2. Map over that state array and display each one
+     *    as a <button> (CSS is already written for you)
+     *    (Don't worry about using the "on" or "color" 
+     *    properties yet)
+     */
+
+        const [pads, setPads] = useState(soundPads)
+
+        const buttonElement = pads.map((pad)=>{
+            return <button
+                    key={pad.id}
+            ></button>
+        })
     return (
         <main>
-            <Header user={userName}/>
-            <Body user={userName}/>
+            <div className="pad-container">
+                {buttonElement}
+            </div>
         </main>
     )
 }
