@@ -1,48 +1,53 @@
 import React from "react"
-import Count from "../components/Count"
+import avatar from "./images/user.png"
+import Star from "../components/Star"
 
 export default function App() {
-    const [count, setCount] = React.useState(0)
-
-    function add() {
-        setCount(prevCount => prevCount + 1)
-    }
-
-    function subtract() {
-        setCount(prevCount => prevCount - 1)
+    const [contact, setContact] = React.useState({
+        firstName: "John",
+        lastName: "Doe",
+        phone: "+1 (212) 555-1212",
+        email: "itsmyrealname@example.com",
+        isFavorite: false
+    })
+    
+    function toggleFavorite() {
+        setContact(prevContact => ({
+            ...prevContact,
+            isFavorite: !prevContact.isFavorite
+        }))
     }
     
     /**
-     * Challenge:
-     * - Create a new component called `Count`
-     *    - It should receive a prop called `number`, whose value
-     *      is the current value of our count
-     *    - Have the component render the h2.count element below
-     *      and display the incoming prop `number`
-     * - Replace the h2.count below with an instance of
-     *   the new Count component, passing the correct value
-     *   to its `number` prop.
-     * - After doing this, everything should be working the
-     *   same as before.
+     * Challenge: Move the star image into its own component (Star)
+     * - It should receive a prop called `isFilled` that it
+     *   uses to determine which icon it will display. (You'll
+     *   need to import the 2 star icons into that new component first).
+     * - Import and render that component, passing the value of
+     *   `isFavorite` to the new `isFilled` prop.
+     * - Don't worry about the abiliity to flip this value quite yet.
+     *   Instead, you can test if it's working by manually changing
+     *   `isFavorite` in state above.
      */
 
     return (
-        <main className="container">
-            <div className="counter">
-                <button
-                    className="minus"
-                    onClick={subtract}
-                    aria-label="Decrease count"
-                >-</button>
+        <main>
+            <article className="card">
+                <img
+                    src={avatar}
+                    className="avatar"
+                    alt="User profile picture of John Doe"
+                />
+                <div className="info">
+                    <Star isFilled={contact.isFavorite} handleClick= {toggleFavorite}/>
+                    <h2 className="name">
+                        {contact.firstName} {contact.lastName}
+                    </h2>
+                    <p className="contact">{contact.phone}</p>
+                    <p className="contact">{contact.email}</p>
+                </div>
 
-                <Count number={count}/>
-
-                <button
-                    className="plus"
-                    onClick={add}
-                    aria-label="Increase count"
-                >+</button>
-            </div>
+            </article>
         </main>
     )
 }
