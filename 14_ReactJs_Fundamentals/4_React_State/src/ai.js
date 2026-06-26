@@ -16,8 +16,8 @@
                     { role: "user", content: `I have ${ingredientsString}. Please give me a recipe you'd recommend I make!` },
                 ],
             })
-            console.log(response.choices[0].message);
-        return response.choices[0].message
+            console.log(response.choices[0].message.content);
+        return response.choices[0].message.content
             
         } catch (err) {
             console.error(err.message)
