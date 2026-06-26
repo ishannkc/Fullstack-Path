@@ -6,6 +6,7 @@
     const hf = new InferenceClient(import.meta.env.VITE_HF_ACCESS_TOKEN)
 
     export async function getRecipeFromMistral(ingredientsArr) {
+        console.log('Generating response...')
         const ingredientsString = ingredientsArr.join(", ")
         try {
             const response = await hf.chatCompletion({
