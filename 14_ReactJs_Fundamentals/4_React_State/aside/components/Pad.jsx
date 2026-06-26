@@ -6,7 +6,7 @@
        
         return (
             <button 
-                onClick={props.toggle}
+                onClick={()=> props.toggle(props.id)}
                 style={{backgroundColor: props.color}}
                 className={padState ? "on" : undefined}
             ></button>
