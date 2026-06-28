@@ -12,7 +12,7 @@ export default function App(props) {
     
     fetch("https://swapi.dev/api/people/1")
         .then(res => res.json())
-        .then(data => setStarWarsData(data))
+        .then(data => setStarWarsData(data)) //infinite loop, as we're changing a local state, to avoid this we use side effects - useEffect
     
     return (
         <div>
