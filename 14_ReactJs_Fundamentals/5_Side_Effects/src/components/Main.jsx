@@ -8,7 +8,7 @@ export default function Main() {
     })
     
     function handleChange(event) {
-        const {value} = event.currentTarget
+        const {value, name} = event.currentTarget
         /**
          * Challenge: update the topText value in the meme state
          * object every time the topText input box is changed
@@ -17,7 +17,7 @@ export default function Main() {
          */
         setMeme(prevMeme => ({
             ...prevMeme,
-            topText: value
+            [name]: value
         }))
     }
 
@@ -38,6 +38,7 @@ export default function Main() {
                         type="text"
                         placeholder="Walk into Mordor"
                         name="bottomText"
+                        onChange={handleChange}
                     />
                 </label>
                 <button>Get a new meme image 🖼</button>
