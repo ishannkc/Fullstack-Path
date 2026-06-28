@@ -1,20 +1,26 @@
 import { useState } from "react"
 
 export default function Main() {
-    /**
-     * Challenge: move the hardcoded meme info into React
-     * state. Use an object with `topText`, `bottomText`,
-     * and `imageUrl` properties, and set the initial values to
-     * the ones hardcoded below.
-     */
-
-    const [data, setData] = useState({
-            topText: 'One does not simply',
-            bottomText: 'Walk into Mordor',
-            imageUrl: 'http://i.imgflip.com/1bij.jpg'
-
+    const [meme, setMeme] = useState({
+        topText: "One does not simply",
+        bottomText: "Walk into Mordor",
+        imageUrl: "http://i.imgflip.com/1bij.jpg"
     })
     
+    function handleChange(event) {
+        const {value} = event.currentTarget
+        /**
+         * Challenge: update the topText value in the meme state
+         * object every time the topText input box is changed
+         * 
+         * Note: don't worry about bottomText at this point.
+         */
+        setMeme(prevMeme => ({
+            ...prevMeme,
+            topText: value
+        }))
+    }
+
     return (
         <main>
             <div className="form">
@@ -23,6 +29,7 @@ export default function Main() {
                         type="text"
                         placeholder="One does not simply"
                         name="topText"
+                        onChange={handleChange}
                     />
                 </label>
 
@@ -36,9 +43,9 @@ export default function Main() {
                 <button>Get a new meme image 🖼</button>
             </div>
             <div className="meme">
-                <img src={data.imageUrl} />
-                <span className="top">{data.topText}</span>
-                <span className="bottom">{data.bottomText}</span>
+                <img src={meme.imageUrl} />
+                <span className="top">{meme.topText}</span>
+                <span className="bottom">{meme.bottomText}</span>
             </div>
         </main>
     )
