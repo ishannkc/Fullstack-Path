@@ -1,22 +1,25 @@
-import React from "react"
+    import React, { useEffect } from "react"
 
-export default function App(props) {
-    const [starWarsData, setStarWarsData] = React.useState(null)
-    
-    /**
-     * Challenge:
-     * Instead of console logging the data, save it in state
-     * and display it to the page. (Just replace the hard-coded
-     * object inside the `<pre>` element with the data)
-     */
-    
-    fetch("https://swapi.dev/api/people/1")
-        .then(res => res.json())
-        .then(data => setStarWarsData(data)) //infinite loop, as we're changing a local state, to avoid this we use side effects - useEffect
-    
-    return (
-        <div>
-            <pre>{JSON.stringify(starWarsData)}</pre>
-        </div>
-    )
-}
+    export default function App() {
+        const [starWarsData, setStarWarsData] = React.useState({})
+        const [count, setCount] = React.useState(0)
+        
+        console.log("Rendered!")
+        
+        /**
+         * Challenge: re-write the useEffect
+         * It should run any time `count` changes
+         * For now, just console.log("Effect function ran")
+         */
+        useEffect(()=>{
+            console.log('Effect function ran')
+        }, [count])
+        
+        return (
+            <div>
+                <h2>The count is {count}</h2>
+                <button onClick={() => setCount(prevCount => prevCount + 1)}>Add</button>
+                <pre>{JSON.stringify(starWarsData, null, 2)}</pre>
+            </div>
+        )
+    }
