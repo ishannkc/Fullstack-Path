@@ -1,23 +1,33 @@
 import React from "react"
-import ClaudeRecipe from "./ClaudeRecipe"
 import IngredientsList from "./IngredientsList"
-import { getRecipeFromMistral } from "../ai"
+import ClaudeRecipe from "./ClaudeRecipe"
+import { getRecipeFromChefClaude, getRecipeFromMistral } from "../ai"
 
 export default function Main() {
-
     const [ingredients, setIngredients] = React.useState(
-        ["all the main spices", "pasta", "ground beef", "tomato paste"]
+        ["chicken", "all the main spices", "corn", "heavy cream", "pasta"]
     )
-    const [recipe, setRecipe] = React.useState('')
-    
-   async function getRecipie() {
-      const recipieRaw =  await getRecipeFromMistral(ingredients)
-      setRecipe(recipieRaw)
-    }
+    const [recipe, setRecipe] = React.useState("")
+    const recipeSection = React.useRef(null)
 
-    const ingredientsListItems = ingredients.map(ingredient => (
-        <li key={ingredient}>{ingredient}</li>
-    ))
+     /**
+     * Challenge:
+     * Add a new effect that calls `recipeSection.current.scrollIntoView()`
+     * only if recipe is not an empty string and recipeSection.current is not null.
+     * Think carefully about what value(s) you would want to include in
+     * the dependencies array.
+     */
+
+     React.useEffect(()=>{
+        if (recipe !== '' && recipeSection.current  !== null){
+            recipeSection.current.scrollIntoView()
+        }
+     },[recipe])
+
+    async function getRecipe() {
+        const recipeMarkdown = await getRecipeFromChefClaude(ingredients)
+        setRecipe(recipeMarkdown)
+    }
 
     function addIngredient(formData) {
         const newIngredient = formData.get("ingredient")
@@ -35,18 +45,16 @@ export default function Main() {
                 />
                 <button>Add ingredient</button>
             </form>
-            
-            {ingredients.length > 0 && <IngredientsList
-                            items = {ingredientsListItems}
-                            ingredientLength = {ingredients.length}
-                            getRecipie = {getRecipie}
-            />}
-            
-            {recipe && 
-                <ClaudeRecipe
-                    recipe={recipe}
+
+            {ingredients.length > 0 &&
+                <IngredientsList
+                    ref = {recipeSection}
+                    ingredients={ingredients}
+                    getRecipe={getRecipe}
                 />
-                }
+            }
+
+            {recipe && <ClaudeRecipe recipe={recipe} />}
         </main>
     )
 }
