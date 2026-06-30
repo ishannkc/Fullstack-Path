@@ -3,14 +3,14 @@ import Die from "./components/Die";
 import {nanoid} from 'nanoid'
 
 export default function App() {
-  /**
-   * Challenge: Update the array of numbers in state to be
-   * an array of objects instead. Each object should look like:
-   * { value: <random number>, isHeld: false }
-   *
-   * Making this change will break parts of our code, so make
-   * sure to update things so we're back to a working state
-   */
+ /**
+     * Challenge: Add conditional styling to the Die component
+     * so that if it's held (isHeld === true), its background color
+     * changes to a light green (#59E391)
+     * 
+     * Remember: currently the Die component has no way of knowing
+     * if it's "held" or not.
+     */
 
   const [dice, setDice] = useState(generateAllNewDice());
 
@@ -19,7 +19,7 @@ export default function App() {
       .fill(0)
       .map(() => ({ 
               value: Math.ceil(Math.random() * 6), 
-              isHeld: false,
+              isHeld: true,
               id: nanoid()
       }));
   }
@@ -28,7 +28,7 @@ export default function App() {
     setDice(generateAllNewDice());
   }
 
-  const diceElements = dice.map((dieObj) => <Die 
+  const diceElements = dice.map((dieObj) => <Die  isHeld={dieObj.isHeld}
                                                   key={dieObj.id}
                                                   value={dieObj.value} 
                                                   />);
