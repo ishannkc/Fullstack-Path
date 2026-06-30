@@ -1,31 +1,37 @@
-import { useState } from "react";
-import Die from "./components/Die";
+import { useState } from "react"
+import Die from "./components/Die"
 
-/**
- * Challenge:
- *
- * Create state to hold our array of numbers. (Initialize
- * the state by calling our `generateAllNewDice` function so it
- * loads all new dice as soon as the app loads)
- *
- * Map over the state numbers array to generate our array
- * of Die components and render those in place of our
- * manually-written 10 Die elements.
- */
-
-/** map over dice here */
 export default function App() {
-  function generateAllNewDice() {
-    return new Array(10).fill(0).map(() => Math.ceil(Math.random() * 6));
-  }
-
-  const [dice, setDice] = useState(generateAllNewDice());
-
-  const diceElements = dice.map((num) => <Die value={num} />);
-
-  return (
-    <main>
-      <div className="dice-container">{diceElements}</div>
-    </main>
-  );
+    /**
+     * Challenge: Create a `Roll Dice` button that will re-roll
+     * all 10 dice
+     * 
+     * Clicking the button should generate a new array of numbers
+     * and set the `dice` state to that new array (thus re-rendering
+     * the array to the page)
+     */
+    
+    const [dice, setDice] = useState(generateAllNewDice())
+    
+    function generateAllNewDice() {
+        return new Array(10)
+            .fill(0)
+            .map(() => Math.ceil(Math.random() * 6))
+    }
+    
+    const diceElements = dice.map(num => <Die value={num} />)
+    
+    function triggerNewRoll(){
+      setDice(generateAllNewDice())
+    }
+    return (
+        <main>
+            <div className="dice-container">
+                {diceElements}
+            </div>
+            
+            <button onClick={triggerNewRoll} className="roll-dice">Roll</button>
+            
+        </main>
+    )
 }
