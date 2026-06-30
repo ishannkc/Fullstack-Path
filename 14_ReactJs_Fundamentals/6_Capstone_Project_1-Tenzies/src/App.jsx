@@ -1,35 +1,31 @@
-
+import { useState } from "react";
 import Die from "./components/Die";
 
 /**
  * Challenge:
- * 
- * Write a function (generateAllNewDice) that returns an array 
- * of 10 random numbers between 1-6 inclusive.
- * 
- * Log the array of numbers to the console for now
+ *
+ * Create state to hold our array of numbers. (Initialize
+ * the state by calling our `generateAllNewDice` function so it
+ * loads all new dice as soon as the app loads)
+ *
+ * Map over the state numbers array to generate our array
+ * of Die components and render those in place of our
+ * manually-written 10 Die elements.
  */
 
-function generateAllNewDice(){
-  return new Array(10)
-        .fill(0)
-        .map(()=> Math.ceil(Math.random()*6))
-}
-console.log(generateAllNewDice())
+/** map over dice here */
 export default function App() {
-    return <main>
-      <div className="dice-container">
-        <Die value={1}/>
-        <Die value={1}/>
-        <Die value={1}/>
-        <Die value={1}/>
-        <Die value={1}/>
-        <Die value={1}/>
-        <Die value={1}/>
-        <Die value={1}/>
-        <Die value={1}/>
-        <Die value={1}/>
-      </div>
+  function generateAllNewDice() {
+    return new Array(10).fill(0).map(() => Math.ceil(Math.random() * 6));
+  }
 
+  const [dice, setDice] = useState(generateAllNewDice());
+
+  const diceElements = dice.map((num) => <Die value={num} />);
+
+  return (
+    <main>
+      <div className="dice-container">{diceElements}</div>
     </main>
+  );
 }
