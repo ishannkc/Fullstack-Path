@@ -11,13 +11,9 @@ import Die from "./components/Die";
  */
 
 function generateAllNewDice(){
-  const newDice = []
-
-  for(let i=0; i<10; i++){
-    const rand = Math.ceil[(Math.random()*6)]
-    newDice.push(rand)
-  }
-  return newDice
+  return new Array(10)
+        .fill(0)
+        .map(()=> Math.ceil(Math.random()*6))
 }
 console.log(generateAllNewDice())
 export default function App() {
