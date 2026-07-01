@@ -14,6 +14,32 @@ export default function App() {
     
     const [dice, setDice] = useState(generateAllNewDice())
 
+
+    /**
+     * Critical thinking time!
+     * 
+     * We want to indicate to the user that the game is over
+     * if (1) all the dice are held, and (2) all the dice have
+     * the same value.
+     * 
+     * How might we do this? Some questions to consider:
+     * 
+     * 1. Do we need to save a `gameWon` value in state? If so, why?
+     *    If not, why not?
+     *      No because a simple if statement can solve the problem
+     * 
+     * 
+     * 2. Do we need to create a side effect to synchronize the `gameWon`
+     *    value (whether it's in state or not) with the current state of 
+     *    the dice?
+     *    No as we don't need a gameWon state value
+     * 
+     * Conclusion:
+     *          We can simply get the gameWon values dervied from the condition(s) of the current dice state.
+     * 
+     * 
+     */
+
     function generateAllNewDice() {
         return new Array(10)
             .fill(0)
@@ -30,15 +56,6 @@ export default function App() {
         )))
     }
 
-    /**
-     * Challenge: Update the `rollDice` function to not just roll
-     * all new dice, but instead to look through the existing dice
-     * to NOT role any that are being `held`.
-     * 
-     * Hint: this will look relatively similiar to the `hold`
-     * function below. When we're "rolling" a die, we're really
-     * just updating the `value` property of the die object.
-     */
     const diceElements = dice.map(dieObj => (
         <Die key={dieObj.id} value={dieObj.value} isHeld={dieObj.isHeld}  getId={()=>hold(dieObj.id)}/>)
     )
