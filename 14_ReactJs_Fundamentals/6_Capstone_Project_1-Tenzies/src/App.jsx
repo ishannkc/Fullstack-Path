@@ -3,20 +3,13 @@ import Die from "./components/Die";
 import {nanoid} from 'nanoid'
 
 export default function App() {
-    /**
-     * Challenge: Create a function `hold` that takes
-     * `id` as a parameter. For now, just have the function
-     * console.log(id).
-     * 
-     * Then, figure out how to pass that function down to each
-     * instance of the Die component so when each one is clicked,
-     * it logs its own unique ID property. (Hint: there's more
-     * than one way to make that work, so just choose whichever
-     * you want)
-     */
-
+  
     function hold(id){
       console.log(id)
+      setDice(prevDice => prevDice.map(die => (
+        die.id === id ? {...die, isHeld: !die.isHeld} 
+        : die
+      )))
     }
     
     const [dice, setDice] = useState(generateAllNewDice())
@@ -34,6 +27,16 @@ export default function App() {
     function rollDice() {
         setDice(generateAllNewDice())
     }
+
+    /**
+     * Challenge: Update the `hold` function to flip
+     * the `isHeld` property on the object in the array
+     * that was clicked, based on the `id` prop passed
+     * into the function.
+     * 
+     * Hint: as usual, there's more than one way to 
+     * accomplish this.
+     */ 
 
     const diceElements = dice.map(dieObj => (
         <Die key={dieObj.id} value={dieObj.value} isHeld={dieObj.isHeld}  getId={()=>hold(dieObj.id)}/>)
