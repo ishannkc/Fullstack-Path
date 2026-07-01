@@ -16,14 +16,9 @@ export default function App() {
       )))
     }
     
-    const [dice, setDice] = useState(generateAllNewDice())
+    const [dice, setDice] = useState(()=>generateAllNewDice())
 
     const gameWon = (dice.every(die => die.isHeld) && dice.every(die => die.value === dice[0].value))
-
-    /**
-     * Challenge:
-     * Make the confetti drop when the game is won! 🎉🎊
-     */
 
     function generateAllNewDice() {
         return new Array(10)
@@ -35,10 +30,19 @@ export default function App() {
             }))
     }
 
+    /**
+     * Challenge: Allow the user to play a new game when the
+     * button is clicked
+     */
+
     function rollDice() {
+      {gameWon ?
+          setDice(generateAllNewDice())
+          :
         setDice(prevDice => prevDice.map(die => (
           die.isHeld ? die : {...die, value:Math.ceil(Math.random() * 6) }
         )))
+      }
     }
 
     const diceElements = dice.map(dieObj => (
