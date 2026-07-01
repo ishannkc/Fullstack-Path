@@ -6,7 +6,7 @@ function Die(props) {
     }
   return (
     <>
-        <button style={styles}>{props.value}</button>
+        <button onClick={props.getId} style={styles}>{props.value}</button>
     </>
   )
 }
