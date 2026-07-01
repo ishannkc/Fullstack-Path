@@ -1,9 +1,13 @@
 import { useState } from "react";
 import Die from "./components/Die";
 import {nanoid} from 'nanoid'
+import { useWindowSize } from 'react-use'
+import Confetti from 'react-confetti'
 
 export default function App() {
   
+  const {width, height} = useWindowSize()
+
     function hold(id){
       // console.log(id)
       setDice(prevDice => prevDice.map(die => (
@@ -14,16 +18,12 @@ export default function App() {
     
     const [dice, setDice] = useState(generateAllNewDice())
 
-
-   /**
-     * Challenge part 2:
-     * 1. Create a new `gameWon` variable.
-     * 2. If `gameWon` is true, change the button text to
-     *    "New Game" instead of "Roll"
-     */
-
-    
     const gameWon = (dice.every(die => die.isHeld) && dice.every(die => die.value === dice[0].value))
+
+    /**
+     * Challenge:
+     * Make the confetti drop when the game is won! 🎉🎊
+     */
 
     function generateAllNewDice() {
         return new Array(10)
@@ -47,6 +47,11 @@ export default function App() {
 
     return (
         <main>
+          {gameWon && 
+              <Confetti width={width}
+                        height={height}
+              />
+            }
           <h1 className="title">Tenzies</h1>
             <p className="instructions">Roll until all dice are the same. Click each die to freeze it at its current value between rolls.</p>
             <div className="dice-container">
