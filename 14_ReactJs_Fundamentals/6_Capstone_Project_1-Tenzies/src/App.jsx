@@ -5,7 +5,7 @@ import {nanoid} from 'nanoid'
 export default function App() {
   
     function hold(id){
-      console.log(id)
+      // console.log(id)
       setDice(prevDice => prevDice.map(die => (
         die.id === id ? {...die, isHeld: !die.isHeld} 
         : die
@@ -25,19 +25,20 @@ export default function App() {
     }
 
     function rollDice() {
-        setDice(generateAllNewDice())
+        setDice(prevDice => prevDice.map(die => (
+          die.isHeld ? die : {...die, value:Math.ceil(Math.random() * 6) }
+        )))
     }
 
     /**
-     * Challenge: Update the `hold` function to flip
-     * the `isHeld` property on the object in the array
-     * that was clicked, based on the `id` prop passed
-     * into the function.
+     * Challenge: Update the `rollDice` function to not just roll
+     * all new dice, but instead to look through the existing dice
+     * to NOT role any that are being `held`.
      * 
-     * Hint: as usual, there's more than one way to 
-     * accomplish this.
-     */ 
-
+     * Hint: this will look relatively similiar to the `hold`
+     * function below. When we're "rolling" a die, we're really
+     * just updating the `value` property of the die object.
+     */
     const diceElements = dice.map(dieObj => (
         <Die key={dieObj.id} value={dieObj.value} isHeld={dieObj.isHeld}  getId={()=>hold(dieObj.id)}/>)
     )
