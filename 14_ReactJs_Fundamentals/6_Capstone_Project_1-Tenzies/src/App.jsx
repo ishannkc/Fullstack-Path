@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Die from "./components/Die";
 import {nanoid} from 'nanoid'
 import { useWindowSize } from 'react-use'
@@ -30,11 +30,6 @@ export default function App() {
             }))
     }
 
-    /**
-     * Challenge: Allow the user to play a new game when the
-     * button is clicked
-     */
-
     function rollDice() {
       {gameWon ?
           setDice(generateAllNewDice())
@@ -48,6 +43,30 @@ export default function App() {
     const diceElements = dice.map(dieObj => (
         <Die key={dieObj.id} value={dieObj.value} isHeld={dieObj.isHeld}  getId={()=>hold(dieObj.id)}/>)
     )
+
+    /**
+     * Challenge:
+     * Make it so when the game is over, the "New Game" button
+     * automatically receives keyboard focus so keyboard users
+     * can easily trigger that button without having to tab
+     * through all the dice first.
+     * 
+     * Hints:
+     * 1. Focusing a DOM element with the DOMNode.focus() method
+     *    requires accessing the native DOM node. What tool have
+     *    we learned about that allows us to do that?
+     * 
+     * 2. Automatically calling the .focus() on a DOM element when
+     *    the game is won requires us to synchronize the local
+     *    `gameWon` variable with an external system (the DOM). What
+     *    tool have we learned about that allows us to do that?
+     */
+const buttonRef = useRef(null)
+    useEffect(() => {
+        if (gameWon) {
+            buttonRef.current.focus()
+        }
+    }, [gameWon])
 
     return (
         <main>
@@ -64,7 +83,7 @@ export default function App() {
             <div className="dice-container">
                 {diceElements}
             </div>
-            <button className="roll-dice" onClick={rollDice}>{gameWon ? 'New Game' : 'Roll'}</button>
+            <button ref={buttonRef} className="roll-dice" onClick={rollDice}>{gameWon ? 'New Game' : 'Roll'}</button>
         </main>
     )
 }
