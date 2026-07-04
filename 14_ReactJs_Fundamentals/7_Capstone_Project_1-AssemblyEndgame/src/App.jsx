@@ -1,30 +1,21 @@
 import React from "react"
 
 /**
- * Project planning:
+ * Goal: Build out the main parts of our app
  * 
- * Questions to ask yourself before writing any code:
- * 
- * - What are the main containers of elements I need
- *   in this app?
- * Header, Langugages, Input box component, Alphabet(button elements), Result section
- * 
- * - What values will need to be saved in state vs.
- *   what values can be derived from the state?
- *  Languages values, alphabets will need to besaved in state
- *  result can be dervied from the input state
- * 
- * - How will the user interact with the app? What
- *   events do I need to handle?
- *  user selects the alphabet keys(button elements), if correct goes in the input box, else one of the languages is removed
- *  events such as: handleInput, removeLanguage, handleResult are some events I need to handle
- * 
+ * Challenge: Add a header with the game title
+ * and description. Startin' out easy 🙂🚶‍➡️
  */
 
-export default function Hangman() {
+
+
+export default function AssemblyEndgame() {
     return (
         <main>
-            Game goes here
+            <header>
+              <h1>Assembly: Endgame</h1>
+              <p>Guess the word within 8 attempts to keep the programming world safe from Assembly!</p>
+            </header>
         </main>
     )
 }
