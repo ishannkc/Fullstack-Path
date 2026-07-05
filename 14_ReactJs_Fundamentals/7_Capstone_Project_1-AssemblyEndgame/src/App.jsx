@@ -2,21 +2,32 @@ import { useState } from "react"
 import { languages } from "./languages"
 
 /**
- * Goal: Build out the main parts of our app
+ * Goal: Allow the user to start guessing the letters
  * 
- * Challenge: 
- * Display the keyboard ⌨️. Use <button>s for each letter
- * since it'll need to be clickable and tab-accessible.
+ * Challenge: Create a new array in state to hold user's
+ * guessed letters. When the user chooses a letter, add
+ * that letter to this state array.
+ * 
+ * Don't worry about whether it was a right or wrong 
+ * guess yet.
  */
 
 export default function AssemblyEndgame() {
     const [currentWord, setCurrentWord] = useState("react")
+    const [letter, setLetter] = useState([])
+
+    function checkLetter(letter){
+      setLetter(prevLetter => [...prevLetter, letter])
+      console.log(letter)
+    }
     
     const alphabet = "abcdefghijklmnopqrstuvwxyz"
 
     const buttonElements = alphabet.split("").map((alphabet, index) =>{
       return (
-        <button key={index}>{alphabet.toUpperCase()}</button>
+        <button 
+          onClick={()=>checkLetter(alphabet)}
+        key={index}>{alphabet.toUpperCase()}</button>
       )
     })
 
@@ -57,7 +68,8 @@ export default function AssemblyEndgame() {
             <section className="word">
                 {letterElements}
             </section>
-            <section className="keyboard">
+            <section className="keyboard"
+                >
               {buttonElements}
             </section>
             <button className="new-game">New Game</button>
