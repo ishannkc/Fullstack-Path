@@ -15,9 +15,12 @@ import { languages } from "./languages"
 export default function AssemblyEndgame() {
     const [currentWord, setCurrentWord] = useState("react")
     const [letter, setLetter] = useState([])
+    console.log(letter)
 
     function checkLetter(letter){
-      setLetter(prevLetter => [...prevLetter, letter])
+      setLetter(prevLetter => {
+        prevLetter.includes(letter) ? prevLetter : [...prevLetter, letter]
+      })
       console.log(letter)
     }
     
