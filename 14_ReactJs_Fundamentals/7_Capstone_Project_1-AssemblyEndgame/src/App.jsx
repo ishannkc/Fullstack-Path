@@ -148,6 +148,13 @@ export default function AssemblyEndgame() {
             </section>
 
             <section className="sr-only" aria-live="polite" role="status">
+                <p>
+                    {!islatestGuessWrong ? 
+                        `Correct! The letter ${latestGuessedLetter} is in the word.` : 
+                        `Sorry, the letter ${latestGuessedLetter} is not in the word.`   
+                }
+                You have {languages.length - 1} left.
+                </p>
                     <p>Current word: {currentWord.split('').map(letter => currentWord.includes(letter) ? letter + '.' : 'blank.').join('')}</p>
             </section>
 
