@@ -9,16 +9,11 @@ import { getFarewellText, getRandomWord } from "./utils"
  * ✅ Farewell messages in status section
  * ✅ Disable the keyboard when the game is over
  * ✅ Fix a11y issues
- * - Choose a random word from a list of words
+ * ✅ Choose a random word from a list of words
  * - Make the New Game button reset the game
  * - Confetti drop when the user wins
  * 
- * Challenge: Choose a random word from a list of words
- * 
- * 1. Create a new function in utils.js that chooses a random
- *    word from the imported array of words and returns it
- * 2. import the function into this file
- * 3. Figure out where to use that function.
+ * Challenge: Make the New Game button reset the game
  */
 
 export default function AssemblyEndgame() {
@@ -131,6 +126,11 @@ export default function AssemblyEndgame() {
         }
     }
 
+    function resetGame(){
+        setCurrentWord(getRandomWord())
+        setGuessedLetters([])
+    }
+
 
     return (
         <main>
@@ -167,7 +167,7 @@ export default function AssemblyEndgame() {
                 {keyboardElements}
             </section>
 
-            {isGameOver && <button className="new-game">New Game</button>}
+            {isGameOver && <button className="new-game" onClick={resetGame}>New Game</button>}
         </main>
     )
 }
