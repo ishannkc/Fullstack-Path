@@ -1,97 +1,64 @@
-import React from "react";
+import React, { useEffect } from "react";
 
-export default function Quiz() {
+export default function Quiz({setQuestions, questions}) {
+
+  function shuffleAnswer(correct_ans, incorrect_ans){
+    const answers = [correct_ans, ...incorrect_ans]
+
+    for (let i = answers.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [answers[i], answers[j]] = [answers[j], answers[i]];
+    }
+    return answers;
+  }
+
+    function formatQuestions(data){
+      return data.map(question => {
+        return {
+          ...question,
+          answers: shuffleAnswer(question.correct_answer, question.incorrect_answers)
+        }
+      })
+    }
+
+
+    useEffect(()=>{
+    async function getQuestions(){
+            const res = await fetch(`https://opentdb.com/api.php?amount=5&category=9&difficulty=medium&type=multiple`)
+            const data = await res.json()
+            
+            // console.log((data.results))
+            const formattedQuestion =  formatQuestions(data.results)
+            console.log(formattedQuestion)
+           setQuestions(formattedQuestion)  
+    }
+    getQuestions()
+    },[])
+
+    
   return (
     <section className="quiz-page">
-      {/* Sample */}
-      <form action="">
-        <div className="question-block">
-          <h3>How would you say one in Spanish?</h3>
-          <div className="options">
-            <input type="radio" id="uno" name="q1" value="uno" />
-            <label htmlFor="uno">Uno</label>
+     
+        {questions.map((question,index) => {
+            return (
+                <form action="" key={index}>
+                    <div className="question-block">
+                        <h3>{question.question}</h3>
+                    </div>
+                    <div className="options">
+                      {question.answers.map((answer,index)=> {
+                        return (
+                          <div key={index}>
+                            <input type="radio" value={answer} id={`q${index}-a${index}`} name={`question-${index}`}/>
 
-            <input type="radio" id="dos" name="q1" value="dos" />
-            <label htmlFor="dos">dos</label>
-
-            <input type="radio" id="tres" name="q1" value="tres" />
-            <label htmlFor="tres">tres</label>
-
-            <input type="radio" id="Sinko" name="q1" value="Sinko" />
-            <label htmlFor="Sinko">Sinko</label>
-          </div>
-        </div>
-        {/*  */}
-         <div className="question-block">
-          <h3>Which best selling toy of 1983 caused hysteria, resulting in riots breaking in stores?</h3>
-          <div className="options">
-            <input type="radio" id="uno" name="uno" value="uno" />
-            <label htmlFor="uno">Uno</label>
-
-            <input type="radio" id="dos" name="dos" value="dos" />
-            <label htmlFor="dos">dos</label>
-
-            <input type="radio" id="tres" name="tres" value="tres" />
-            <label htmlFor="tres">tres</label>
-
-            <input type="radio" id="Sinko" name="Sinko" value="Sinko" />
-            <label htmlFor="Sinko">Sinko</label>
-          </div>
-        </div>
-        {/*  */}
-
-         <div className="question-block">
-          <h3>How would you say one in Spanish?</h3>
-          <div className="options">
-            <input type="radio" id="uno" name="uno" value="uno" />
-            <label htmlFor="uno">Uno</label>
-
-            <input type="radio" id="dos" name="dos" value="dos" />
-            <label htmlFor="dos">dos</label>
-
-            <input type="radio" id="tres" name="tres" value="tres" />
-            <label htmlFor="tres">tres</label>
-
-            <input type="radio" id="Sinko" name="Sinko" value="Sinko" />
-            <label htmlFor="Sinko">Sinko</label>
-          </div>
-        </div>
-        {/*  */}
-             <div className="question-block">
-          <h3>How would you say one in Spanish?</h3>
-          <div className="options">
-            <input type="radio" id="uno" name="uno" value="uno" />
-            <label htmlFor="uno">Uno</label>
-
-            <input type="radio" id="dos" name="dos" value="dos" />
-            <label htmlFor="dos">dos</label>
-
-            <input type="radio" id="tres" name="tres" value="tres" />
-            <label htmlFor="tres">tres</label>
-
-            <input type="radio" id="Sinko" name="Sinko" value="Sinko" />
-            <label htmlFor="Sinko">Sinko</label>
-          </div>
-        </div>
-        {/*  */}
-         <div className="question-block">
-          <h3>How would you say one in Spanish?</h3>
-          <div className="options">
-            <input type="radio" id="uno" name="uno" value="uno" />
-            <label htmlFor="uno">Uno</label>
-
-            <input type="radio" id="dos" name="dos" value="dos" />
-            <label htmlFor="dos">dos</label>
-
-            <input type="radio" id="tres" name="tres" value="tres" />
-            <label htmlFor="tres">tres</label>
-
-            <input type="radio" id="Sinko" name="Sinko" value="Sinko" />
-            <label htmlFor="Sinko">Sinko</label>
-          </div>
-        </div>
-{/*  */}
-      </form>
+                            <label htmlFor={`q${index}-a${index}`}>{answer}</label>
+                          </div>
+                        )
+                      })}
+                    </div>
+                </form>
+            )
+        })}
 
       <button>Check answers</button>
     </section>
