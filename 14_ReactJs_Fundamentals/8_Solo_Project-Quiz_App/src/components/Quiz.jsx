@@ -38,29 +38,31 @@ export default function Quiz({setQuestions, questions}) {
     
   return (
     <section className="quiz-page">
-     
-        {questions.map((question,index) => {
+     <form action="">
+        {questions.map((question,questionIndex) => {
             return (
-                <form action="" key={index}>
-                    <div className="question-block">
+                <div key={questionIndex} className="question-wrapper">
+                    <div className="question-block" >
                         <h3>{question.question}</h3>
                     </div>
-                    <div className="options">
-                      {question.answers.map((answer,index)=> {
-                        return (
-                          <div key={index}>
-                            <input type="radio" value={answer} id={`q${index}-a${index}`} name={`question-${index}`}/>
 
-                            <label htmlFor={`q${index}-a${index}`}>{answer}</label>
+                    <div className="options">
+                      {question.answers.map((answer,answerIndex)=> {
+                        return (
+                          <div key={answerIndex}>
+                            <input type="radio" value={answer} id={`q${questionIndex}-a${answerIndex}`} name={`question-${questionIndex}`}/>
+
+                            <label htmlFor={`q${questionIndex}-a${answerIndex}`}>{answer}</label>
                           </div>
                         )
                       })}
                     </div>
-                </form>
+                  </div>
+
             )
         })}
-
       <button>Check answers</button>
+      </form>
     </section>
   );
 }

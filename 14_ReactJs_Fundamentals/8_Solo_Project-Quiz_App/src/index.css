@@ -17,6 +17,8 @@ main {
   position: relative;
 }
 
+/* ===== HOME PAGE ===== */
+
 .home-page {
   position: relative;
   min-height: 100vh;
@@ -29,7 +31,6 @@ main {
   overflow: hidden;
 }
 
-/* Yellow blob - top right */
 .home-page::before {
   content: '';
   position: absolute;
@@ -42,7 +43,6 @@ main {
   z-index: 0;
 }
 
-/* Blue blob - bottom left */
 .home-page::after {
   content: '';
   position: absolute;
@@ -89,38 +89,39 @@ main {
 .home-page button:active {
   transform: scale(0.98);
 }
+
+/* ===== QUIZ PAGE ===== */
+
 .quiz-page {
   min-height: 100vh;
   background-color: #f4f6fb;
   position: relative;
   overflow: hidden;
-  padding: 40px 24px;
+  padding: 28px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* Yellow blob - top right */
 .quiz-page::before {
   content: '';
   position: absolute;
-  top: -100px;
-  right: -100px;
-  width: 320px;
-  height: 320px;
+  top: -120px;
+  right: -120px;
+  width: 300px;
+  height: 300px;
   background-color: #fdf6b2;
   border-radius: 50% 50% 40% 60% / 60% 40% 60% 40%;
   z-index: 0;
 }
 
-/* Blue blob - bottom left */
 .quiz-page::after {
   content: '';
   position: absolute;
-  bottom: -100px;
-  left: -100px;
-  width: 320px;
-  height: 320px;
+  bottom: -120px;
+  left: -120px;
+  width: 300px;
+  height: 300px;
   background-color: #dcebf9;
   border-radius: 50% 50% 60% 40% / 40% 60% 40% 60%;
   z-index: 0;
@@ -128,29 +129,43 @@ main {
 
 .quiz-page form {
   width: 100%;
-  max-width: 700px;
-  margin: 0 auto;
+  max-width: 880px;
   z-index: 1;
 }
 
-.question-block {
-  padding: 14px 0;
+/* Wraps question + its options together */
+.question-wrapper {
+  padding: 10px 0;
   border-bottom: 1px solid #dcdfec;
+}
+
+.question-wrapper:last-of-type {
+  border-bottom: none;
+}
+
+.question-block {
   text-align: center;
+  margin-bottom: 10px;
 }
 
 .question-block h3 {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: #363a94;
-  margin-bottom: 12px;
+  line-height: 1.35;
 }
 
 .options {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+
+.option {
+  display: inline-flex;
 }
 
 /* Hide the actual radio input */
@@ -167,11 +182,13 @@ main {
   border: 2px solid #4f56a3;
   border-radius: 30px;
   color: #363a94;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   cursor: pointer;
   background-color: transparent;
   transition: background-color 0.15s ease, transform 0.1s ease;
   user-select: none;
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .options label:hover {
@@ -189,13 +206,14 @@ main {
 }
 
 /* Check answers button */
-.quiz-page > button {
+.quiz-page form > button {
+  display: block;
+  margin: 18px auto 0;
   z-index: 1;
-  margin-top: 20px;
   background-color: #4f56a3;
   color: #fff;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 700;
   border: none;
   padding: 12px 32px;
   border-radius: 12px;
@@ -203,10 +221,10 @@ main {
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-.quiz-page > button:hover {
+.quiz-page form > button:hover {
   background-color: #434a92;
 }
 
-.quiz-page > button:active {
+.quiz-page form > button:active {
   transform: scale(0.98);
 }
