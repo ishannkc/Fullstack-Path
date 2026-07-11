@@ -1,10 +1,14 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Home from './components/Home'
+import Quiz from './components/Quiz'
 
 function App() {
+  const [page, setPage] = useState('home')
   return (
     <main>
-      <Home/>
+      { page === 'home' && <Home setPage={setPage}/>}
+
+      {page === 'quiz' && <Quiz/>}
     </main>
   )
 }
