@@ -1,0 +1,91 @@
+/* index.css or App.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+main {
+  min-height: 100vh;
+  background-color: #f4f6fb;
+  overflow: hidden;
+  position: relative;
+}
+
+.home-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Yellow blob - top right */
+.home-page::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  background-color: #fdf6b2;
+  border-radius: 50% 50% 40% 60% / 60% 40% 60% 40%;
+  z-index: 0;
+}
+
+/* Blue blob - bottom left */
+.home-page::after {
+  content: '';
+  position: absolute;
+  bottom: -140px;
+  left: -140px;
+  width: 420px;
+  height: 420px;
+  background-color: #dcebf9;
+  border-radius: 50% 50% 60% 40% / 40% 60% 40% 60%;
+  z-index: 0;
+}
+
+.home-page h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: #363a94;
+  z-index: 1;
+}
+
+.home-page p {
+  font-size: 1.1rem;
+  color: #363a94;
+  z-index: 1;
+}
+
+.home-page button {
+  z-index: 1;
+  background-color: #4f56a3;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.home-page button:hover {
+  background-color: #434a92;
+}
+
+.home-page button:active {
+  transform: scale(0.98);
+}
