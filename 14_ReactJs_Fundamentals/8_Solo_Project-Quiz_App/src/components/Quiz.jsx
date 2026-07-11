@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import {decode, encode} from 'html-entities';
 
 export default function Quiz({setQuestions, questions}) {
 
@@ -16,7 +17,10 @@ export default function Quiz({setQuestions, questions}) {
       return data.map(question => {
         return {
           ...question,
-          answers: shuffleAnswer(question.correct_answer, question.incorrect_answers)
+          question: decode(question.question),
+          correct_answer: decode(question.correct_answer),
+          incorrect_answers: question.incorrect_answers.map(answer => decode(answer)),
+          answers: shuffleAnswer(question.correct_answer, question.incorrect_answers.map(answer => decode(answer)))
         }
       })
     }
@@ -29,7 +33,7 @@ export default function Quiz({setQuestions, questions}) {
             
             // console.log((data.results))
             const formattedQuestion =  formatQuestions(data.results)
-            console.log(formattedQuestion)
+            console.log('formatted questions: ', formattedQuestion)
            setQuestions(formattedQuestion)  
     }
     getQuestions()
