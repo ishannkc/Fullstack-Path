@@ -81,7 +81,8 @@ export default function Quiz({setQuestions, questions}) {
                     <div className="options">
                       {question.answers.map((answer,answerIndex)=> {
                         const className = clsx({
-                          'correct-answer': showResults && answer === question.correct_answer
+                          'correct-answer': showResults && answer === question.correct_answer,
+                          'wrong-answer': showResults && answer === question.selected_answer && answer !== question.correct_answer
                         })
                         return (
                           <div key={answerIndex}>
