@@ -2,7 +2,7 @@ import React from "react";
 import Quiz from "./Quiz";
 
 function Home({ setPage }) {
-  function loadQuizPage() {
+   function loadQuizPage() {
     setPage("quiz");
   }
   return (

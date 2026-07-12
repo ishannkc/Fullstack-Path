@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {decode, encode} from 'html-entities';
 
 export default function Quiz({setQuestions, questions}) {
@@ -20,13 +20,11 @@ export default function Quiz({setQuestions, questions}) {
           question: decode(question.question),
           correct_answer: decode(question.correct_answer),
           incorrect_answers: question.incorrect_answers.map(answer => decode(answer)),
-          answers: shuffleAnswer(question.correct_answer, question.incorrect_answers.map(answer => decode(answer)))
+          answers: shuffleAnswer(decode(question.correct_answer), question.incorrect_answers.map(answer => decode(answer)))
         }
       })
     }
 
-
-    useEffect(()=>{
     async function getQuestions(){
             const res = await fetch(`https://opentdb.com/api.php?amount=5&category=9&difficulty=medium&type=multiple`)
             const data = await res.json()
@@ -36,8 +34,23 @@ export default function Quiz({setQuestions, questions}) {
             console.log('formatted questions: ', formattedQuestion)
            setQuestions(formattedQuestion)  
     }
+
+    useEffect(()=>{
     getQuestions()
     },[])
+
+    const [showResults, setShowResults] = useState(false)
+    function loadResults(e){
+      e.preventDefault()
+      setShowResults(true)
+
+    }
+
+    function loadNewQuiz(e){
+      e.preventDefault()
+      setShowResults(false)
+      getQuestions()
+    }
 
     
   return (
@@ -65,7 +78,15 @@ export default function Quiz({setQuestions, questions}) {
 
             )
         })}
-      <button>Check answers</button>
+        {!showResults ? (
+          <button onClick={loadResults} className="btn-primary">Check answers</button>
+        ):(
+          <div className="results-footer">
+            <h2>You scored 2/5 correct answers</h2>
+            <button onClick={loadNewQuiz} className="btn-primary">Play again</button>
+          </div>
+        )}
+
       </form>
     </section>
   );
