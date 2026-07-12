@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import {decode, encode} from 'html-entities';
+import { clsx } from 'clsx';
 
 export default function Quiz({setQuestions, questions}) {
 
@@ -20,7 +21,8 @@ export default function Quiz({setQuestions, questions}) {
           question: decode(question.question),
           correct_answer: decode(question.correct_answer),
           incorrect_answers: question.incorrect_answers.map(answer => decode(answer)),
-          answers: shuffleAnswer(decode(question.correct_answer), question.incorrect_answers.map(answer => decode(answer)))
+          answers: shuffleAnswer(decode(question.correct_answer), question.incorrect_answers.map(answer => decode(answer))),
+          selected_answer: ""
         }
       })
     }
@@ -31,7 +33,7 @@ export default function Quiz({setQuestions, questions}) {
             
             // console.log((data.results))
             const formattedQuestion =  formatQuestions(data.results)
-            console.log('formatted questions: ', formattedQuestion)
+            // console.log('formatted questions: ', formattedQuestion)
            setQuestions(formattedQuestion)  
     }
 
@@ -52,6 +54,19 @@ export default function Quiz({setQuestions, questions}) {
       getQuestions()
     }
 
+    function selectAnswer(questionIndex, answer){
+      const updatedQuestion = questions.map((question, index)=>{
+        if(index === questionIndex){
+          return {
+            ...question,
+            selected_answer: answer
+          }
+        }
+        return question
+      })
+      console.log('updated question:',updatedQuestion)
+      setQuestions(updatedQuestion)
+    }
     
   return (
     <section className="quiz-page">
@@ -65,11 +80,18 @@ export default function Quiz({setQuestions, questions}) {
 
                     <div className="options">
                       {question.answers.map((answer,answerIndex)=> {
+                        const className = clsx({
+                          'correct-answer': showResults && answer === question.correct_answer
+                        })
                         return (
                           <div key={answerIndex}>
-                            <input type="radio" value={answer} id={`q${questionIndex}-a${answerIndex}`} name={`question-${questionIndex}`}/>
+                            <input type="radio" value={answer} id={`q${questionIndex}-a${answerIndex}`} name={`question-${questionIndex}`}
+                               disabled={showResults}
+                               checked={question.selected_answer === answer}
+                               onChange={()=>selectAnswer(questionIndex, answer)}
+                            />
 
-                            <label htmlFor={`q${questionIndex}-a${answerIndex}`}>{answer}</label>
+                            <label htmlFor={`q${questionIndex}-a${answerIndex}`} className={className}>{answer}</label>
                           </div>
                         )
                       })}
