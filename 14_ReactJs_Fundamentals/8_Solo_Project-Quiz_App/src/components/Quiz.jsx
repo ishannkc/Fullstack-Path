@@ -3,6 +3,10 @@ import {decode, encode} from 'html-entities';
 import { clsx } from 'clsx';
 
 export default function Quiz({setQuestions, questions}) {
+const [showResults, setShowResults] = useState(false)
+
+const score = questions.filter(question => question.selected_answer === question.correct_answer).length
+
 
   function shuffleAnswer(correct_ans, incorrect_ans){
     const answers = [correct_ans, ...incorrect_ans]
@@ -41,7 +45,6 @@ export default function Quiz({setQuestions, questions}) {
     getQuestions()
     },[])
 
-    const [showResults, setShowResults] = useState(false)
     function loadResults(e){
       e.preventDefault()
       setShowResults(true)
@@ -105,7 +108,7 @@ export default function Quiz({setQuestions, questions}) {
           <button onClick={loadResults} className="btn-primary">Check answers</button>
         ):(
           <div className="results-footer">
-            <h2>You scored 2/5 correct answers</h2>
+            <h2>You scored {score}/{questions.length}  correct answers</h2>
             <button onClick={loadNewQuiz} className="btn-primary">Play again</button>
           </div>
         )}
