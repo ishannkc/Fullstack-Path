@@ -262,3 +262,10 @@ main {
   font-size: 1.05rem;
   color: #363a94;
 }
+
+/* Reset the block-level auto margin from .btn-primary — inside a flex
+   container, margin:auto absorbs free space and pushes the item to the
+   edge instead of letting justify-content center the group */
+.results-footer .btn-primary {
+  margin: 0;
+}
