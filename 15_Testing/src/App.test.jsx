@@ -28,4 +28,14 @@ describe("Passes user interactions", () => {
 
     expect(screen.getByText("Code without coffee")).toBeInTheDocument();
   });
+
+  test('gets the new meme image', async()=>{
+    const user = userEvent.setup()
+    render(<App/>)
+    const getMemeButton = screen.getByRole('button')
+
+    await user.click(getMemeButton)
+
+    expect(screen.getAllByRole('img')[1].src).toBe('https://i.imgflip.com/1c1uej.jpg')
+  })
 });
