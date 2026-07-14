@@ -1,16 +1,19 @@
 # Challenge:
 ************
 
-Task: Add another component test for the Main component to cover the rest of the UI of the app. 
+Task: Add a test for updating the bottom text. Use the Arrange-Act-Assert pattern.
 
-Description: Check that the Main component shows the labels "Top Text" and "Bottom Text". In addition, it should show two text input fields with the placeholder texts "One does not simply" and "Walk into Mordor" in the document. Finally, check that it shows a button with the text "Get a new meme image 🖼". Organize all tests in the file in a test suite.
+Description: Check that after the user clears the second textbox and types "Code without coffee" in it, the App component will display the new bottom text in the document.
 
 Steps:
-1. Add a new test in the file `Main.test.jsx`.
+1. Add a new test in the file `App.test.jsx`.
 2. Pick a good name that sums up what the test is asserting.
-3. Render the component.
-4. Add 5 assertions using `expect`. Use the queries `getByText` for querying the labels, `getByPlaceholderText` for querying the text input fields, and `getByRole` for querying the button.
-5. What's the accessible role of the button in the DOM? It's `button`. See the list of all available roles here: 
-https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Techniques#roles
-6. See Vitest test runner picking up the new test, running it, and passing, all green.
-7. Use `describe` to organize all tests in this file in a test suite. What should the name of the test suite be?
+3. Apply the Arrange-Act-Assert pattern.
+4. Create a user using `userEvent.setup()`.
+5. Render the component.
+6. Query the second textbox, using `getAllByRole`, and the role `textbox`.
+7. `await` the user `clear`ing the textbox. Make the function `async`.
+8. `await` the user `type`ing the text `Code without coffee`.
+9. Assert, using `expect` that the text is displayed in the document.
+10. See Vitest test runner picking up the new test, running it, and passing, all green.
+11. Use `describe` to organize all tests in this file in a test suite. What should the name of the test suite be?
