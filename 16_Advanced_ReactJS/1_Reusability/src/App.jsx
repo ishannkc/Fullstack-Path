@@ -5,7 +5,9 @@ import Button from "./Button"
 function App() {
   return (
     <main>
-      <Button size="lg" className = 'green'>Log in with Google</Button>
+      <Button size="lg" variant='warning'>Log in with Google</Button>
+      <Button size="lg" variant='success'>Log in with Google</Button>
+      <Button size="lg" variant='danger'>Log in with Google</Button>
     </main>
   )
 }
