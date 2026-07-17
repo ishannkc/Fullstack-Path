@@ -1,4 +1,5 @@
 import React from "react"
+import classnames from 'classnames'
 
 export default function Button({children, size,className,variant, ...rest}) {
    /**
@@ -10,16 +11,12 @@ export default function Button({children, size,className,variant, ...rest}) {
      * variant.
      */
     
-    let sizeClass
-    if (size === "sm") sizeClass = `button-small`
-    if (size === "lg") sizeClass = "button-large"
-
-    if(variant==='success') className = 'button-success'
-    if(variant==='warning') className = 'button-warning'
-    if(variant==='danger') className = 'button-danger'
+    let sizeClass = size && `button-${size}`
+    let variantClass = variant && `button-${variant}`
+    const allClasses = classnames(sizeClass, variantClass)
     
     return (
-        <button className={`${sizeClass} ${className}`}>
+        <button className={allClasses} {...rest}>
             {children}
         </button>
     )
