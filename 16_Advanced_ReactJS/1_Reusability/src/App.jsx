@@ -1,6 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import Menu from './components/Menu';
+import MenuButton from './components/MenuButton';
+import MenuDropdown from './components/MenuDropdown';
 
 /**
  * Challenge:
@@ -22,13 +24,15 @@ import Menu from './components/Menu';
  */
 
 function App() {
+
+  const items = ['Tennis', 'Pickleball', 'Racquetball', 'Squash']
   return (
-    <>
-      <Menu
-        buttonText="Sports"
-        items={["Tennis", "Pickleball", "Racquetball", "Squash"]}
-      />
-    </>
+    
+
+      <Menu >
+        <MenuButton buttonText='Sports'/>
+        <MenuDropdown items={items} /></Menu>
+    
   )
 }
 export default App
