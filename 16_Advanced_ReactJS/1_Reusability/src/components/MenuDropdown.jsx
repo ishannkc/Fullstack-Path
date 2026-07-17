@@ -1,9 +1,11 @@
-import React from "react"
+    import React from "react"
 
-export default function MenuDropdown({ children }) {
-    return (
+    export default function MenuDropdown({ children, open }) {
+        return (
+            open &&  (
         <div className="menu-dropdown">
-            {children}
-        </div>
-    )
-}
+                {children}
+            </div>
+            )
+        )
+    }

@@ -1,8 +1,8 @@
 import React from "react"
 import Button from './Button'
 
-export default function MenuButton({ children, onClick }) {
+export default function MenuButton({ children, toggle }) {
     return (
-        <Button onClick={onClick}>{children}</Button>
+        <Button onClick={toggle}>{children}</Button>
     )
 }
