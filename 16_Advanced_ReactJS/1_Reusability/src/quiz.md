@@ -15,3 +15,11 @@
 3. How can compound components help you avoid having to drill props multiple levels
    down?
     By flattening down the structure, using components as children props
+
+* Write a summary of the steps you took when completing
+the previous challenge, and how the parts all work
+together:
+    Compound Components is just the opposite way of passing props in a traditional way
+        Here each custom component is a children component, each data being passed as props.children to its respective component where its being rendered as it children only. 
+    Compound Component flattens up the structure
+
