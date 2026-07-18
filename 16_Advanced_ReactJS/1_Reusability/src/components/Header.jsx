@@ -1,9 +1,18 @@
+import { ThemeContext } from "../App"
 import React from "react"
-
 export default function Header() {
+    const value = React.useContext(ThemeContext)
+    
+    /**
+     * Challenge:
+     * Part 1: Update our CSS className to use the context 
+     * value instead of being hard-coded as "dark". Also,
+     * change the text "Dark" in the h1 to correspond with
+     * the `value` from context.
+     */
     return (
-        <header className="dark-theme">
-            <h1>Dark Theme</h1>
+        <header className={`${value}-theme`}>
+            <h1>{value} Theme</h1>
         </header>
     )
 }
