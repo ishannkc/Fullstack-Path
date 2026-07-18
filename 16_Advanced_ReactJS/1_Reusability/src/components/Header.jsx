@@ -10,9 +10,10 @@ export default function Header() {
      * change the text "Dark" in the h1 to correspond with
      * the `value` from context.
      */
+    
     return (
         <header className={`${value}-theme`}>
-            <h1>{value} Theme</h1>
+            <h1>{value === 'light' ? 'Light' : 'Dark'} Theme</h1>
         </header>
     )
 }

@@ -1,6 +1,6 @@
 import React, { createContext, useContext } from "react"
-import Header from "./Header"
-import Button from "./Button"
+import Header from "./components/Header"
+import Button from "./components/Button"
 
 /**
  * Challenge: set up the context again on your own!
