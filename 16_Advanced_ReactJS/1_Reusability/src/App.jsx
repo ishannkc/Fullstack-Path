@@ -1,21 +1,18 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import Menu from './components/Menu';
-import MenuButton from './components/MenuButton';
-import MenuItem from './components/MenuItem';
-import MenuDropdown from './components/MenuDropdown';
+import Menu from './components';
 
 export default function App() {
   const sports = ["Tennis", "Pickleball", "Racquetball", "Squash"]
 
   return (
     <Menu>
-      <MenuButton>Sports</MenuButton>
-      <MenuDropdown>
+      <Menu.Button>Sports</Menu.Button>
+      <Menu.Dropdown>
         {sports.map(sport => (
-          <MenuItem key={sport}>{sport}</MenuItem>
+          <Menu.Item key={sport}>{sport}</Menu.Item>
         ))}
-      </MenuDropdown>
+      </Menu.Dropdown>
     </Menu>
   )
 }

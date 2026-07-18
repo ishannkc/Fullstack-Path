@@ -4,7 +4,7 @@ import { MenuContext } from "./Menu"
 
 export default function MenuDropdown({ children }) {
     const {open} = useContext(MenuContext)
-    return value     ? (
+    return open ? (
         <div className="menu-dropdown">
             {children}
         </div>
