@@ -1,13 +1,14 @@
 import React from "react"
-import {ThemeContext} from "../App"
+import classnames from "classnames"
 
-export default function Button() {
-    const value = (React.useContext(ThemeContext)).theme
-    const toggle = (React.useContext(ThemeContext)).toggleTheme
-    
+export default function Button({ children, className, size, variant, ...rest }) {
+    let sizeClass = size && `button-${size}`
+    let variantClass = variant && `button-${variant}`
+    const allClasses = classnames(sizeClass, variantClass, className)
+
     return (
-        <button className={`${value}-theme`} onClick={toggle}>
-            Switch Theme
+        <button className={allClasses} {...rest}>
+            {children}
         </button>
     )
 }

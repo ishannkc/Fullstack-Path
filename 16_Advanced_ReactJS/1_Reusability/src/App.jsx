@@ -1,32 +1,21 @@
-import React from "react"
-import Header from "./components/Header"
-import Button from "./components/Button"
-
-const ThemeContext = React.createContext()
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import Menu from './components/Menu';
+import MenuButton from './components/MenuButton';
+import MenuItem from './components/MenuItem';
+import MenuDropdown from './components/MenuDropdown';
 
 export default function App() {
-    const [theme, setTheme] = React.useState("light")
+  const sports = ["Tennis", "Pickleball", "Racquetball", "Squash"]
 
-    function toggleTheme() {
-        setTheme(prevTheme => prevTheme === "light" ? "dark" : "light")
-    }
-    
-    /**
-     * Final challenge:
-     * 1. Update the div below with the className that uses the 
-     *    `theme` value from state
-     * 2. Add back the onClick handler in our Button component to
-     *    use the `toggleTheme` function we're passing down via context
-     */
-    
-    return (
-        <ThemeContext.Provider value={{theme, toggleTheme}}>
-            <div className={`container ${theme}-theme`}>
-                <Header />
-                <Button />
-            </div>
-        </ThemeContext.Provider>
-    )
+  return (
+    <Menu>
+      <MenuButton>Sports</MenuButton>
+      <MenuDropdown>
+        {sports.map(sport => (
+          <MenuItem key={sport}>{sport}</MenuItem>
+        ))}
+      </MenuDropdown>
+    </Menu>
+  )
 }
-
-export { ThemeContext }

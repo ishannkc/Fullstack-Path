@@ -1,34 +1,28 @@
-import React, { createContext } from "react"
+import React from "react"
 import MenuButton from "./MenuButton"
 import MenuDropdown from "./MenuDropdown"
 
-
-/**
- * Challenge:
- * Part 1:
- * 1. Create new context here in the Menu component. Make sure
- *    to export it from this file as well.
- * 2. Wrap the `div` below with the Context Provider
- * 3. Give the Provider a value of the boolean `false` (represents
- *    the hardcoded `open` state for now - we'll fix this very soon.)
- */
-
-const MenuContext = createContext()
+const MenuContext = React.createContext()
 
 export default function Menu({ children }) {
+    /**
+     * Challenge:
+     * Using what you know now, complete the Menu component so 
+     * everything is working again via Context + State
+     */
     const [open, setOpen] = React.useState(true)
 
     function toggle() {
         setOpen(prevOpen => !prevOpen)
     }
-    
+
     return (
-        <MenuContext.Provider value={false}>
+        <MenuContext.Provider value={{open, toggle}}>
             <div className="menu">
-               {children}
+                {children}
             </div>
         </MenuContext.Provider>
     )
 }
 
-export {MenuContext}
+export { MenuContext }
