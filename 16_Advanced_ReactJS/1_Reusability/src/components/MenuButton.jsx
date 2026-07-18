@@ -3,7 +3,7 @@ import Button from "./Button"
 import { MenuContext } from "./Menu"
 
 export default function MenuButton({ children }) {
-    const toggle = (useContext(MenuContext)).toggle
+    const {toggle} = useContext(MenuContext)
     return (
         <Button onClick={toggle}>{children}</Button>
     )
