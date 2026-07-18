@@ -1,7 +1,7 @@
 import { ThemeContext } from "../App"
 import React from "react"
 export default function Header() {
-    const value = React.useContext(ThemeContext)
+    const value = (React.useContext(ThemeContext)).theme
     
     /**
      * Challenge:

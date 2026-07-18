@@ -1,22 +1,31 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import Menu from './components/Menu';
-import MenuButton from './components/MenuButton';
-import MenuItem from './components/MenuItem';
-import MenuDropdown from './components/MenuDropdown';
+import React from "react"
+import Header from "./components/Header"
+import Button from "./components/Button"
+
+const ThemeContext = React.createContext()
 
 export default function App() {
-  const sports = ["Tennis", "Pickleball", "Racquetball", "Squash"]
+    const [theme, setTheme] = React.useState("light")
 
-  return (
-    <Menu>
-      <MenuButton>Sports</MenuButton>
-      <MenuDropdown>
-        {sports.map(sport => (
-          <MenuItem key={sport}>{sport}</MenuItem>
-        ))}
-      </MenuDropdown>
-    </Menu>
-  )
+    function toggleTheme() {
+        setTheme(prevTheme => prevTheme === "light" ? "dark" : "light")
+    }
+    
+    /**
+     * Challenge part 4:
+     * Now that we're passing an object instead of a string through
+     * context, update the Button and Header components to receive the
+     * correct values again.
+     */
+    
+    return (
+        <ThemeContext.Provider value={{theme, toggleTheme}}>
+            <div className="container dark-theme">
+                <Header />
+                <Button />
+            </div>
+        </ThemeContext.Provider>
+    )
 }
 
+export { ThemeContext }
