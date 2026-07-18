@@ -12,15 +12,16 @@ export default function App() {
     }
     
     /**
-     * Challenge part 4:
-     * Now that we're passing an object instead of a string through
-     * context, update the Button and Header components to receive the
-     * correct values again.
+     * Final challenge:
+     * 1. Update the div below with the className that uses the 
+     *    `theme` value from state
+     * 2. Add back the onClick handler in our Button component to
+     *    use the `toggleTheme` function we're passing down via context
      */
     
     return (
         <ThemeContext.Provider value={{theme, toggleTheme}}>
-            <div className="container dark-theme">
+            <div className={`container ${theme}-theme`}>
                 <Header />
                 <Button />
             </div>
