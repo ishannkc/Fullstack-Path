@@ -1,24 +1,22 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import Menu from "./components/Menu";
-import MenuButton from "./components/MenuButton";
-import MenuDropdown from "./components/MenuDropdown";
-import MenuItem from "./components/MenuItem";
+import React, { createContext, useContext } from "react"
+import Header from "./Header"
+import Button from "./Button"
 
+/**
+ * Challenge: set up the context again on your own!
+ */
 
-function App() {
-  const items = ["Tennis", "Pickleball", "Racquetball", "Squash"];
-  return (
-    <Menu>
-      <MenuButton>Sports</MenuButton>
-      <MenuDropdown>
-        {items.map(item => {
-          return (
-            <MenuItem>{item}</MenuItem>
-          )
-        })}
-      </MenuDropdown>
-    </Menu>
-  );
+const ThemeContext = createContext()
+
+export default function App() {
+    return (
+      <ThemeContext.Provider value='light'>
+          <div className="container dark-theme">
+              <Header />
+              <Button />
+          </div>
+        </ThemeContext.Provider>
+    )
 }
-export default App;
+
+export {ThemeContext}
