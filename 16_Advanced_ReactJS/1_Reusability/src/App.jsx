@@ -14,11 +14,11 @@ export default function App() {
       
   return (
     <>
-      <Star/>
+      <Star onChange={()=>console.log('changed')}/>
 
       <br />
 
-        <Menu>
+        {/* <Menu>
             <Menu.Button>Menu</Menu.Button>
             <Menu.Dropdown>
               <Menu.Item>Home</Menu.Item>
@@ -26,7 +26,7 @@ export default function App() {
               <Menu.Item>Contact</Menu.Item>
               <Menu.Item>Blog</Menu.Item>
             </Menu.Dropdown>
-        </Menu>
+        </Menu> */}
     </>
   );
 }
