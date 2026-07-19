@@ -1,4 +1,4 @@
-import Menu from '.';
+import Menu from './Menu';
 import MenuButton from './MenuButton';
 import MenuItem from './MenuItem';
 import MenuDropdown from './MenuDropdown';

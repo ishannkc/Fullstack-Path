@@ -1,10 +1,8 @@
 import React, { useContext } from "react"
-import Button from "./Button"
-import { MenuContext } from "./Menu"
+import Button from "../Button/Button"
 
 export default function MenuButton({ children }) {
-    const {toggle} = useContext(MenuContext)
     return (
-        <Button onClick={toggle}>{children}</Button>
+        <Button >{children}</Button>
     )
 }

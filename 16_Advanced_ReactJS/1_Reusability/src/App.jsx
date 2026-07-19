@@ -1,9 +1,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import Star from './components/Star';
 import Toggle from './components/Toggle/index';
+import { BsStar, BsStarFill } from "react-icons/bs"
 
-function App() {
+import Menu from './components/Menu/index';
+
+
+export default function App() {
   /**
    * Challenge: Refactor the Menu components to use the logic 
    * from Toggle instead of doing any logic of its own.
@@ -30,6 +33,26 @@ function App() {
       
       {/* Your Menu code goes here */}
       
+      <br />
+      <br />
+
+      <Toggle>
+        <Menu>
+          <Toggle.Button>
+        <Menu.Button>Menu</Menu.Button>
+        </Toggle.Button>
+        <Toggle.On>
+          <Menu.Dropdown>
+            <Menu.Item>Home</Menu.Item>
+            <Menu.Item>About</Menu.Item>
+            <Menu.Item>Contact</Menu.Item>
+            <Menu.Item>Blog</Menu.Item>
+          </Menu.Dropdown>
+          </Toggle.On>
+        </Menu>
+      </Toggle>
+
+
     </>
   )
 }
