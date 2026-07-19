@@ -5,12 +5,6 @@ import Menu from "./components/Menu/index";
 import Star from "./components/Star";
 
 export default function App() {
-/**
-       * Challenge: 
-       * Move other Toggle logic to be composed with the Menu
-       * components internally, so the person using our Menu
-       * component never needs to touch the generic Toggle at all.
-       */
       
   return (
     <>
@@ -18,7 +12,7 @@ export default function App() {
 
       <br />
 
-        {/* <Menu>
+        <Menu onOpen={()=>console.log('menu clicked')}>
             <Menu.Button>Menu</Menu.Button>
             <Menu.Dropdown>
               <Menu.Item>Home</Menu.Item>
@@ -26,7 +20,7 @@ export default function App() {
               <Menu.Item>Contact</Menu.Item>
               <Menu.Item>Blog</Menu.Item>
             </Menu.Dropdown>
-        </Menu> */}
+        </Menu>
     </>
   );
 }
