@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import Star from './components/Star';
 import Toggle from './components/Toggle/Toggle';
+import ToggleButton from './components/Toggle/Toggle.Button';
 
 export default function App() {
   /**
@@ -12,6 +13,7 @@ export default function App() {
     <>
     <Toggle>
         <Star />
+        <ToggleButton/>
       </Toggle>
     </>
   )
