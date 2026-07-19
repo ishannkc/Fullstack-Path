@@ -1,18 +1,18 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import Menu from './components';
+import Star from './components/Star';
+import Toggle from './components/Toggle';
 
 export default function App() {
-  const sports = ["Tennis", "Pickleball", "Racquetball", "Squash"]
-
+  /**
+   * Challenge: Fix the broken parts! You'll know it's 
+   * working when the star is displayed again.
+   */
   return (
-    <Menu>
-      <Menu.Button>Sports</Menu.Button>
-      <Menu.Dropdown>
-        {sports.map(sport => (
-          <Menu.Item key={sport}>{sport}</Menu.Item>
-        ))}
-      </Menu.Dropdown>
-    </Menu>
+    <>
+    <Toggle>
+        <Star />
+      </Toggle>
+    </>
   )
 }
