@@ -2,15 +2,15 @@ import React from "react"
 import Decision from "./components/Decision"
 
 function App() {
-    /**
-     * Challenge:
-     * Pass a function down via props to Decision that receives
-     * the boolean in state and logs it
-     */
     return (
         <div>
-            <Decision sayName={function(bool){
-              console.log(bool)
+            <Decision render={(goingOut) => {
+                return (
+                    <h1>
+                        Am I going out tonight?? {goingOut ? 
+                        "Yes!" : "Nope..."}
+                    </h1>
+                )
             }} />
         </div>
     )
