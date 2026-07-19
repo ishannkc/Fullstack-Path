@@ -1,9 +1,12 @@
 import React, { useContext } from "react"
+import Toggle from "../Toggle/index"
 
 export default function MenuDropdown({ children }) {
     return (
-        <div className="menu-dropdown">
-            {children}
-        </div>
+        <Toggle.On>
+            <div className="menu-dropdown">
+                {children}
+            </div>
+        </Toggle.On>
     ) 
 }
