@@ -1,19 +1,18 @@
 import React, { useRef } from "react"
+import useEffectOnUpdate from "../../hooks/useEffectOnUpdate"
 
 const ToggleContext = React.createContext()
 
 export default function Toggle({ children, onToggle }) {
     const [on, setOn] = React.useState(false)
 
-    const firstRender = useRef(true)
 
     function toggle() {
         setOn(prevOn => !prevOn)
     }
+
+    useEffectOnUpdate(onToggle, [on])
     
-    React.useEffect(() => {
-        firstRender.current ? firstRender.current=false: onToggle()
-    }, [on])
 
     return (
         <ToggleContext.Provider value={{ on, toggle }}>
