@@ -7,7 +7,7 @@ function useEffectOnUpdate(effectFunction, deps) {
   useEffect(()=>{
 if (firstRender.current) {
             firstRender.current = false
-        } else {
+        } else if (effectFunction) {
             effectFunction()
         }
   },deps)

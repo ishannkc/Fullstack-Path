@@ -5,17 +5,9 @@ import Star from "./components/Star"
 import Toggle from "./components/Toggle/index"
 
 export default function App() {
-  return (
+    return (
     <>
-      <Toggle onToggle={()=>console.log('toggled')}>
-        <Toggle.Button>
-          <Toggle.Display>
-            {(on) => {
-              return <div className={`box ${on ? "filled" : ""}`}></div>
-            }}
-          </Toggle.Display>
-        </Toggle.Button>
-      </Toggle>
+      <Star onChange={() => console.log("Star toggled")} />
     </>
   )
 }
