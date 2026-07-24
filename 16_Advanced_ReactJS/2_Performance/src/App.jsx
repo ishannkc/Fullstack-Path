@@ -15,13 +15,13 @@ import ReactDOM from "react-dom/client"
  *    while it's downloading all the code for the suspended
  *    component.
  */
-
-export default function App() {
-
-        //suspensed component
+    //suspensed component
     const ProductsList = lazy(()=>{
         return import('./components/ProductsList')
     })
+    
+export default function App() {
+
   const [count, setCount] = React.useState(0)
   const [showProducts, setShowProducts] = React.useState(false)
 
