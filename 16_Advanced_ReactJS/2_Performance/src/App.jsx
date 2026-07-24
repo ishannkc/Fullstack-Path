@@ -1,26 +1,26 @@
-import React from "react"
-import GrandParent from "./components/GrandParent"
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { faker } from "@faker-js/faker"
+import Timer from './components/Timer';
 
 export default function App() {
-    const [count, setCount] = React.useState(0)
+  const [showTimer, setShowTimer] = React.useState(false)
 
-    function increment() {
-        setCount(prevCount => prevCount + 1)
-    }
-    
-    function decrement() {
-        setCount(prevCount => prevCount - 1)
-    }
+  function toggleTimer() {
+    setShowTimer(prev => !prev)
+  }
 
-    console.log("[GP] [P] [C] [GC] APP just rendered")
-    return (
-        <div>
-            <button onClick={decrement}>-1</button>
-            <button onClick={increment}>+1</button>
-            <h2>{count}</h2>
-            <p>App component</p>
-            <GrandParent count={count} />
-            <GrandParent />
-        </div>
-    )
+  return (
+    <div>
+      <button className="button" onClick={toggleTimer}>{showTimer ? "Hide" : "Show"} Timer</button>
+      {showTimer &&
+        <Timer />
+      }
+    </div>
+  )
 }
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+); 
