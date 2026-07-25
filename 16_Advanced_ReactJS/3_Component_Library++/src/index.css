@@ -639,3 +639,173 @@ main::after {
     margin-right: auto;
   }
 }
+
+/* ToolTip */
+
+.tooltip-grid {
+  display: flex;
+  gap: 40px;
+  padding: 60px 24px;
+  align-items: flex-start;
+}
+
+.bold-container,
+.light-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tooltipm-container-black,
+.tooltipm-container-blue,
+.tooltipm-container-pink,
+.tooltipm-container-green,
+.tooltipm-container-light,
+.tooltipm-container-light-blue,
+.tooltipm-container-light-pink,
+.tooltipm-container-light-green {
+  width: 300px;
+}
+
+/* ---------- Buttons ---------- */
+.archive-btn {
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.archive-btn:hover {
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.archive-btn-black { background-color: #262626; color: #fff; }
+.archive-btn-blue { background-color: #2b3fd6; color: #fff; }
+.archive-btn-pink { background-color: #a21caf; color: #fff; }
+.archive-btn-green { background-color: #16a34a; color: #fff; }
+
+.archive-btn-light {
+  background-color: #ffffff;
+  color: #1f2937;
+  border: 1px solid #e5e7eb;
+}
+.archive-btn-light-blue { background-color: #dbeafe; color: #1d4ed8; }
+.archive-btn-light-pink { background-color: #fce7f3; color: #be185d; }
+.archive-btn-light-green { background-color: #d1fae5; color: #047857; }
+
+/* ---------- Tooltip container ---------- */
+.tooltip-container {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.tooltip-box {
+  font-family: 'Inter', sans-serif;
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 0;
+  width: 300px;
+  background-color: var(--tt-bg);
+  color: var(--tt-text);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 100;
+}
+
+.tooltip-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.arrow {
+  position: absolute;
+  bottom: -8px;
+  left: 24px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--tt-bg);
+}
+
+/* ---------- Tooltip color variants ---------- */
+.tooltip-black { --tt-bg: #262626; --tt-text: #ffffff; --tt-muted: #a3a3a3; }
+.tooltip-blue { --tt-bg: #2b3fd6; --tt-text: #ffffff; --tt-muted: #c7d2fe; }
+.tooltip-pink { --tt-bg: #a21caf; --tt-text: #ffffff; --tt-muted: #f3c6ef; }
+.tooltip-green { --tt-bg: #16a34a; --tt-text: #ffffff; --tt-muted: #bbf7d0; }
+
+.tooltip-light {
+  --tt-bg: #ffffff;
+  --tt-text: #1f2937;
+  --tt-muted: #9ca3af;
+  border: 1px solid #ececec;
+}
+.tooltip-light-blue { --tt-bg: #dbeafe; --tt-text: #1d4ed8; --tt-muted: #7ba0f0; }
+.tooltip-light-pink { --tt-bg: #fce7f3; --tt-text: #be185d; --tt-muted: #ec9dc7; }
+.tooltip-light-green { --tt-bg: #d1fae5; --tt-text: #047857; --tt-muted: #6fd6a3; }
+
+/* ---------- Tooltip content ---------- */
+.archive-note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.archive-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.archive-icon {
+  font-size: 18px;
+  color: var(--tt-text);
+  flex-shrink: 0;
+}
+
+.archive-header h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--tt-text);
+  flex: 1;
+}
+
+.archive-close {
+  font-size: 16px;
+  color: var(--tt-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.archive-close:hover {
+  color: var(--tt-text);
+}
+
+.archive-note p {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tt-muted);
+  margin: 0;
+  padding-left: 26px;
+}
