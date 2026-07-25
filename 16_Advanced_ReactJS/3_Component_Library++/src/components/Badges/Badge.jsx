@@ -1,7 +1,8 @@
-import React from 'react'
+import React, { useContext } from 'react'
+import { PageContext } from '../../App'
 
 function Badge() {
-
+const {page, setPage} = useContext(PageContext)
 const colors = ['Gray', 'Red', 'Yellow', 'Green', 'Blue', 'Indigo', 'Purple', 'Pink']
 
   return (
@@ -27,7 +28,7 @@ const colors = ['Gray', 'Red', 'Yellow', 'Green', 'Blue', 'Indigo', 'Purple', 'P
                 )
             })
         }
-                
+                    <button className="home-btn" onClick={()=>setPage('Home')}>Home</button>
     </div>
     
   )

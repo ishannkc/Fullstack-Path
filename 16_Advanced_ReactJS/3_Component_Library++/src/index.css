@@ -1,4 +1,3 @@
-
 * {
   margin: 0;
   padding: 0;
@@ -30,13 +29,10 @@ h1 {
 }
 
 /* ---------- Button grid ---------- */
-/* Wraps to 3-per-row on wide screens, collapses gracefully on smaller ones */
 main > .button {
   flex: 0 1 260px;
 }
 
-/* Container for the buttons — since your JSX renders them as siblings of h1
-   inside <main>, this rule targets the flex flow of main itself */
 main {
   flex-direction: column;
 }
@@ -46,15 +42,11 @@ main {
   max-width: 260px;
 }
 
-/* Force the button group into a proper 3x2 grid using a wrapper-free
-   approach: nth-child based row alignment via flex-wrap on main */
 main::after {
   content: '';
   display: none;
 }
 
-/* Actual grid: since Home.jsx maps buttons as direct children of the
-   fragment (siblings inside main), style them as a wrapping flex row */
 .button {
   display: flex;
 }
@@ -105,7 +97,7 @@ main::after {
 }
 
 /* Badges */
- 
+
 .badges {
   display: grid;
   grid-template-columns: auto repeat(8, auto);
@@ -113,7 +105,7 @@ main::after {
   gap: 16px 10px;
   font-family: 'Inter', sans-serif;
 }
- 
+
 .row-label {
   margin: 0;
   font-size: 15px;
@@ -121,9 +113,9 @@ main::after {
   color: #1f2937;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-   font-family: 'Permanent Marker', cursive;
+  font-family: 'Permanent Marker', cursive;
 }
- 
+
 .badges p {
   margin: 0;
   font-size: 14px;
@@ -131,7 +123,7 @@ main::after {
   white-space: nowrap;
   cursor: pointer;
 }
- 
+
 [class$="-Square-btn"],
 [class$="-Pill-btn"] {
   display: inline-flex;
@@ -140,15 +132,15 @@ main::after {
   padding: 6px 14px;
   border: 1px solid transparent;
 }
- 
+
 [class$="-Square-btn"] {
   border-radius: 6px;
 }
- 
+
 [class$="-Pill-btn"] {
   border-radius: 999px;
 }
- 
+
 .Gray-Square-btn, .Gray-Pill-btn {
   background-color: #ffffff;
   border-color: #d1d5db;
@@ -182,12 +174,9 @@ main::after {
   background-color: #fce7f3;
   color: #be185d;
 }
- 
+
 /* Banners */
 
-/* ============================
-   LAYOUT (GRID)
-============================ */
 .banner-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -197,9 +186,6 @@ main::after {
   font-family: 'Inter', sans-serif;
 }
 
-/* ============================
-   MULTI LINE
-============================ */
 .success-multiline,
 .warning-multiline,
 .error-multiline,
@@ -246,7 +232,6 @@ main::after {
   margin-top: 2px;
 }
 
-/* Success */
 .success-multiline { background-color: #e9f9f0; }
 .success-multiline svg {
   color: #ffffff;
@@ -258,7 +243,6 @@ main::after {
 .success-multiline h3 { color: #16803c; }
 .success-multiline p { color: #2f8a56; }
 
-/* Warning */
 .warning-multiline { background-color: #fef9e7; }
 .warning-multiline svg {
   color: #ffffff;
@@ -270,7 +254,6 @@ main::after {
 .warning-multiline h3 { color: #92700f; }
 .warning-multiline p { color: #a3822f; }
 
-/* Error */
 .error-multiline { background-color: #fdedec; }
 .error-multiline svg {
   color: #ffffff;
@@ -282,7 +265,6 @@ main::after {
 .error-multiline h3 { color: #b91c1c; }
 .error-multiline p { color: #c0392b; }
 
-/* Neutral */
 .neutral-multiline { background-color: #eaf2fe; }
 .neutral-multiline svg {
   color: #ffffff;
@@ -294,9 +276,6 @@ main::after {
 .neutral-multiline h3 { color: #1e4fa3; }
 .neutral-multiline p { color: #2563eb; }
 
-/* ============================
-   SINGLE LINE
-============================ */
 .success-singleline,
 .warning-singleline,
 .error-singleline,
@@ -326,7 +305,6 @@ main::after {
   flex-shrink: 0;
 }
 
-/* Success */
 .success-singleline { background-color: #e9f9f0; }
 .success-singleline svg {
   color: #ffffff;
@@ -337,7 +315,6 @@ main::after {
 }
 .success-singleline h3 { color: #16803c; }
 
-/* Warning */
 .warning-singleline { background-color: #fef9e7; }
 .warning-singleline svg {
   color: #ffffff;
@@ -348,7 +325,6 @@ main::after {
 }
 .warning-singleline h3 { color: #92700f; }
 
-/* Error */
 .error-singleline { background-color: #fdedec; }
 .error-singleline svg {
   color: #ffffff;
@@ -359,7 +335,6 @@ main::after {
 }
 .error-singleline h3 { color: #b91c1c; }
 
-/* Neutral */
 .neutral-singleline { background-color: #eaf2fe; }
 .neutral-singleline svg {
   color: #ffffff;
@@ -446,12 +421,11 @@ main::after {
   gap: 48px;
 }
 
-/* ===== Mobile (default) ===== */
 .pic-container {
   position: relative;
   width: 100%;
   max-width: 300px;
-  margin-top: 60px; /* room for the overlapping image up top */
+  margin-top: 60px;
 }
 
 .pic-container::before {
@@ -510,7 +484,6 @@ main::after {
   margin: 0;
 }
 
-/* ===== Desktop ===== */
 @media (min-width: 768px) {
   .pic-container {
     max-width: 700px;
@@ -546,7 +519,6 @@ main::after {
   }
 }
 
-/* ===== No-pic (simple centered) ===== */
 .nopic-container {
   position: relative;
   width: 100%;
@@ -625,7 +597,6 @@ main::after {
   margin: 0;
 }
 
-/* ===== No-pic Desktop ===== */
 @media (min-width: 768px) {
   .nopic-container {
     max-width: 700px;
@@ -667,7 +638,6 @@ main::after {
   width: 300px;
 }
 
-/* ---------- Buttons ---------- */
 .archive-btn {
   font-family: 'Inter', sans-serif;
   width: 100%;
@@ -702,7 +672,6 @@ main::after {
 .archive-btn-light-pink { background-color: #fce7f3; color: #be185d; }
 .archive-btn-light-green { background-color: #d1fae5; color: #047857; }
 
-/* ---------- Tooltip container ---------- */
 .tooltip-container {
   position: relative;
   display: block;
@@ -746,7 +715,6 @@ main::after {
   border-top: 8px solid var(--tt-bg);
 }
 
-/* ---------- Tooltip color variants ---------- */
 .tooltip-black { --tt-bg: #262626; --tt-text: #ffffff; --tt-muted: #a3a3a3; }
 .tooltip-blue { --tt-bg: #2b3fd6; --tt-text: #ffffff; --tt-muted: #c7d2fe; }
 .tooltip-pink { --tt-bg: #a21caf; --tt-text: #ffffff; --tt-muted: #f3c6ef; }
@@ -762,7 +730,6 @@ main::after {
 .tooltip-light-pink { --tt-bg: #fce7f3; --tt-text: #be185d; --tt-muted: #ec9dc7; }
 .tooltip-light-green { --tt-bg: #d1fae5; --tt-text: #047857; --tt-muted: #6fd6a3; }
 
-/* ---------- Tooltip content ---------- */
 .archive-note {
   display: flex;
   flex-direction: column;
@@ -818,16 +785,8 @@ main::after {
   justify-content: center;
   align-content: center;
   min-height: 100vh;
+  margin: 0 auto;
 }
-
-/* Containers no longer affect layout — button becomes a direct grid child */
-.success-toast-container,
-.information-toast-container,
-.warning-toast-container,
-.error-toast-container {
-  display: contents;
-}
-
 
 /* ============ SUCCESS ============ */
 .success-toast-btn {
@@ -844,6 +803,14 @@ main::after {
 }
 .success-toast-btn:hover { background-color: #15803d; }
 .success-toast-btn:active { transform: scale(0.97); }
+
+/* container no longer affects layout — its button becomes a direct grid child */
+.success-toast-container,
+.information-toast-container,
+.warning-toast-container,
+.error-toast-container {
+  display: contents;
+}
 
 .success-toast-message {
   position: fixed;
@@ -888,7 +855,6 @@ main::after {
   font-weight: 400;
   color: #16a34a;
 }
-
 
 /* ============ INFORMATION ============ */
 .information-toast-btn {
@@ -950,7 +916,6 @@ main::after {
   color: #2563eb;
 }
 
-
 /* ============ WARNING ============ */
 .warning-toast-btn {
   font-family: 'Inter', sans-serif;
@@ -1010,7 +975,6 @@ main::after {
   font-weight: 400;
   color: #b45309;
 }
-
 
 /* ============ ERROR ============ */
 .error-toast-btn {
@@ -1072,7 +1036,6 @@ main::after {
   color: #c2410c;
 }
 
-
 /* ============ SHARED ANIMATION ============ */
 @keyframes slideIn {
   from {
@@ -1083,4 +1046,68 @@ main::after {
     opacity: 1;
     transform: translateX(0);
   }
+}
+
+/* ---------- Home button ---------- */
+.home-btn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 1000;
+
+  font-family: 'Permanent Marker', cursive;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  color: #111111;
+
+  background-color: #ffffff;
+  border: 3px solid #111111;
+  border-radius: 8px;
+  padding: 14px 32px;
+
+  cursor: pointer;
+  box-shadow: 6px 6px 0px #111111;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px #111111;
+}
+
+.home-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #111111;
+}
+/* ---------- Home button (banner page variant) ---------- */
+.home-btn-banner {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  font-family: 'Permanent Marker', cursive;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  color: #111111;
+
+  background-color: #ffffff;
+  border: 3px solid #111111;
+  border-radius: 8px;
+  padding: 14px 32px;
+
+  cursor: pointer;
+  box-shadow: 6px 6px 0px #111111;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-btn-banner:hover {
+  transform: translateX(-50%) translate(-2px, -2px);
+  box-shadow: 8px 8px 0px #111111;
+}
+
+.home-btn-banner:active {
+  transform: translateX(-50%) translate(2px, 2px);
+  box-shadow: 2px 2px 0px #111111;
 }

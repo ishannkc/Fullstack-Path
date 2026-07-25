@@ -1,11 +1,13 @@
-import React, { createContext, useState, useEffect } from "react";
+import React, { createContext, useState, useEffect, useContext } from "react";
 import Success from "./Success";
 import Information from "./Information";
 import Warning from "./Warning";
 import Error from "./Error";
+import { PageContext } from "../../App";
 
 const ToastContext = createContext();
 function Toast() {
+  const {page, setPage} = useContext(PageContext)
   const [showActiveToast, setShowActiveToast] = useState(null);
 
   function handleClick(type) {
@@ -61,6 +63,7 @@ function Toast() {
           </button>
         </Error>
       </div>
+       <button className="home-btn" onClick={()=>setPage('Home')}>Home</button>
     </ToastContext.Provider>
   );
 }

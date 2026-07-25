@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useContext } from "react";
 import ToolTip from "./ToolTip";
 import { MdInbox, MdClose } from "react-icons/md";
+import { PageContext } from "../../App";
 
 function ToolTipM() {
+  const {page, setPage} = useContext(PageContext)
   const toolTipColorsBold = ["black", "blue", "pink", "green"];
   const toolTipColorsLight = [
     "light",
@@ -52,6 +54,7 @@ function ToolTipM() {
           );
         })}
       </div>
+      <button className="home-btn" onClick={()=>setPage('Home')}>Home</button>
     </div>
   );
 }
