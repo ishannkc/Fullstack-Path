@@ -1,8 +1,48 @@
 import React from 'react'
 
+import Badge from './components/Badges/Badge'
+import Banner from './components/Banners/Banner'
+import Card from './components/Cards/Card'
+import Testimonial from './components/Testimonials/Testimonial'
+import Toast from './components/Toast/Toast'
+import ToolTip from './components/ToolTip/ToolTip'
+import Home from './components/Home'
+
 function App() {
+
+  const [page, setPage] = React.useState('Home')
   return (
-    <div>App</div>
+  <main>
+
+
+      {page === 'Home' && 
+        <Home setPage={setPage}/>
+      }
+
+      {page === 'Badges' && 
+        <Badge setPage={setPage}/>
+      }
+
+      {page === 'Banners' && 
+        <Banner setPage={setPage}/>
+      }
+
+      {page === 'Cards' && 
+        <Card setPage={setPage}/>
+      }
+
+      {page === 'Testimonials' && 
+        <Testimonial setPage={setPage}/>
+      }
+
+      {page === 'Toast' && 
+        <Toast setPage={setPage}/>
+      }
+
+      {page === 'ToolTip' && 
+        <ToolTip setPage={setPage}/>
+      }
+  </main>
   )
 }
 
