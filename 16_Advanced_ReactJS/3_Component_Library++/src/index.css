@@ -103,3 +103,83 @@ main::after {
   width: 100%;
   max-width: 900px;
 }
+
+/* Badges */
+ 
+.badges {
+  display: grid;
+  grid-template-columns: auto repeat(8, auto);
+  align-items: center;
+  gap: 16px 10px;
+  font-family: 'Inter', sans-serif;
+}
+ 
+.row-label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+   font-family: 'Permanent Marker', cursive;
+}
+ 
+.badges p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+ 
+[class$="-Square-btn"],
+[class$="-Pill-btn"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+}
+ 
+[class$="-Square-btn"] {
+  border-radius: 6px;
+}
+ 
+[class$="-Pill-btn"] {
+  border-radius: 999px;
+}
+ 
+.Gray-Square-btn, .Gray-Pill-btn {
+  background-color: #ffffff;
+  border-color: #d1d5db;
+  color: #374151;
+}
+.Red-Square-btn, .Red-Pill-btn {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+.Yellow-Square-btn, .Yellow-Pill-btn {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+.Green-Square-btn, .Green-Pill-btn {
+  background-color: #d1fae5;
+  color: #047857;
+}
+.Blue-Square-btn, .Blue-Pill-btn {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+.Indigo-Square-btn, .Indigo-Pill-btn {
+  background-color: #e0e7ff;
+  color: #4338ca;
+}
+.Purple-Square-btn, .Purple-Pill-btn {
+  background-color: #ede9fe;
+  color: #6d28d9;
+}
+.Pink-Square-btn, .Pink-Pill-btn {
+  background-color: #fce7f3;
+  color: #be185d;
+}
+ 
