@@ -809,3 +809,278 @@ main::after {
   margin: 0;
   padding-left: 26px;
 }
+
+/* ============ BUTTON GRID (2x2, centered) ============ */
+.toast-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 160px);
+  gap: 16px;
+  justify-content: center;
+  align-content: center;
+  min-height: 100vh;
+}
+
+/* Containers no longer affect layout — button becomes a direct grid child */
+.success-toast-container,
+.information-toast-container,
+.warning-toast-container,
+.error-toast-container {
+  display: contents;
+}
+
+
+/* ============ SUCCESS ============ */
+.success-toast-btn {
+  font-family: 'Inter', sans-serif;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #16a34a;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.success-toast-btn:hover { background-color: #15803d; }
+.success-toast-btn:active { transform: scale(0.97); }
+
+.success-toast-message {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+  width: 340px;
+  padding: 18px 20px;
+  background-color: #ecfdf5;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  animation: slideIn 0.3s ease-out;
+}
+
+.success-toast-message svg {
+  grid-row: 1 / 3;
+  width: 22px;
+  height: 22px;
+  color: #16a34a;
+}
+
+.success-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #15803d;
+  font-family: 'Inter', sans-serif;
+}
+
+.success-toast-message p {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #16a34a;
+}
+
+
+/* ============ INFORMATION ============ */
+.information-toast-btn {
+  font-family: 'Inter', sans-serif;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.information-toast-btn:hover { background-color: #1d4ed8; }
+.information-toast-btn:active { transform: scale(0.97); }
+
+.information-toast-message {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+  width: 340px;
+  padding: 18px 20px;
+  background-color: #eff6ff;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  animation: slideIn 0.3s ease-out;
+}
+
+.information-toast-message svg {
+  grid-row: 1 / 3;
+  width: 22px;
+  height: 22px;
+  color: #2563eb;
+}
+
+.information-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1d4ed8;
+  font-family: 'Inter', sans-serif;
+}
+
+.information-toast-message p {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #2563eb;
+}
+
+
+/* ============ WARNING ============ */
+.warning-toast-btn {
+  font-family: 'Inter', sans-serif;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #ca8a04;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.warning-toast-btn:hover { background-color: #a16207; }
+.warning-toast-btn:active { transform: scale(0.97); }
+
+.warning-toast-message {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+  width: 340px;
+  padding: 18px 20px;
+  background-color: #fefce8;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  animation: slideIn 0.3s ease-out;
+}
+
+.warning-toast-message svg {
+  grid-row: 1 / 3;
+  width: 22px;
+  height: 22px;
+  color: #eab308;
+}
+
+.warning-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #b45309;
+  font-family: 'Inter', sans-serif;
+}
+
+.warning-toast-message p {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #b45309;
+}
+
+
+/* ============ ERROR ============ */
+.error-toast-btn {
+  font-family: 'Inter', sans-serif;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #dc2626;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.error-toast-btn:hover { background-color: #b91c1c; }
+.error-toast-btn:active { transform: scale(0.97); }
+
+.error-toast-message {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+  width: 340px;
+  padding: 18px 20px;
+  background-color: #fef2f2;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  animation: slideIn 0.3s ease-out;
+}
+
+.error-toast-message svg {
+  grid-row: 1 / 3;
+  width: 22px;
+  height: 22px;
+  color: #f87171;
+}
+
+.error-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #b91c1c;
+  font-family: 'Inter', sans-serif;
+}
+
+.error-toast-message p {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #c2410c;
+}
+
+
+/* ============ SHARED ANIMATION ============ */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
