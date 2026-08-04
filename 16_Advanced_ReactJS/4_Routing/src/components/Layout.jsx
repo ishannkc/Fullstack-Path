@@ -1,9 +1,15 @@
-import React from 'react'
+import React from "react"
+import { Outlet } from "react-router-dom"
+import Header from "./Header"
 
-function Layout() {
-  return (
-    <div>Layout</div>
-  )
+export default function Layout() {
+    /**
+     * Challenge: get the Header working again
+     */
+    return (
+        <>
+            <Header/>
+            <Outlet/>
+        </>
+    )
 }
-
-export default Layout
