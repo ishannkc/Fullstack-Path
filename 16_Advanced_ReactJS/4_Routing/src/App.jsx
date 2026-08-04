@@ -11,17 +11,18 @@ import Dashboard from './pages/Host/Dashboard'
 import Income from './pages/Host/Income'
 import Reviews from './pages/Host/Reviews'
 import HostLayout from './components/HostLayout'
-
- /**
-   * Thought experiment:
-   * 
-   * Re-write the vans route as a nested route. Because there's no shared
-   * UI between /vans and /vans/:id, the parent "vans" route won't have its
-   * own `element` prop, just a `path` prop.
-   * 
-   * Hint: you're not creating a Layout Route (since that's only for
-   * shared UI), but you are using another kind of "pathless" route...
-   */
+/**
+ * Challenge: Add the footer to the site! Make a separate Footer component
+ * in the components folder, and just use this as the markup:
+ * 
+ * <footer>&#169; 2022 #VANLIFE</footer>
+ * 
+ * I'm mostly wanting to test your ability to find where the footer would
+ * be added, and don't care too much about getting the styling correct.
+ * But if you feel you need extra CSS practice, feel free to do the styling
+ * as well!
+ * 
+ */
 
 function App() {
 
@@ -33,10 +34,9 @@ function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           
-          <Route path='vans'>
-            <Route index element={<Vans />} />
-            <Route path = ':id' element={<VanDetail />} />
-          </Route>
+        
+            <Route path="vans" element={<Vans />} />
+            <Route path="vans/:id" element={<VanDetail />} />
 
           <Route path="host" element={<HostLayout />}>
             <Route index element={<Dashboard />} />
