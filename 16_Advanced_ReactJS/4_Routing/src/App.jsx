@@ -13,17 +13,14 @@ import Reviews from './pages/Host/Reviews'
 import HostLayout from './components/HostLayout'
 
  /**
-   * Challenge: Make the HostLayout component!
-   * The HostLayout should use Links to navigate to the following
-   * routes: 
-   *    * Dashboard ("/host")
-   *    * Income ("/host/income")
-   *    * Reviews ("/host/reviews")
-   * Then replace the parent "/host" route's element below with the
-   * new HostLayout component you made.
+   * Thought experiment:
    * 
-   * NOTE: The dashboard route/page will be gone for now, but don't fret.
-   * We'll be fixing that in the next lesson.
+   * Re-write the vans route as a nested route. Because there's no shared
+   * UI between /vans and /vans/:id, the parent "vans" route won't have its
+   * own `element` prop, just a `path` prop.
+   * 
+   * Hint: you're not creating a Layout Route (since that's only for
+   * shared UI), but you are using another kind of "pathless" route...
    */
 
 function App() {
@@ -35,8 +32,11 @@ function App() {
         <Route path = '/' element={<Layout/>}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
-          <Route path="vans" element={<Vans />} />
-          <Route path="vans/:id" element={<VanDetail />} />
+          
+          <Route path='vans'>
+            <Route index element={<Vans />} />
+            <Route path = ':id' element={<VanDetail />} />
+          </Route>
 
           <Route path="host" element={<HostLayout />}>
             <Route index element={<Dashboard />} />
