@@ -10,8 +10,7 @@ import {BrowserRouter, Routes} from 'react-router-dom'
  * Note: nothing will render to the page yet.
  */
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter>
+
     <App/>
-  </BrowserRouter>
-  
+
 )
