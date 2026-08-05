@@ -1,5 +1,5 @@
 import React from "react"
-import { useParams, Link } from "react-router-dom"
+import { useParams, Link, Outlet } from "react-router-dom"
 
 export default function HostVanDetail() {
     const { id } = useParams()
@@ -14,18 +14,6 @@ export default function HostVanDetail() {
     if (!currentVan) {
         return <h1>Loading...</h1>
     }
-    /**
-     * Mini challenge: Try to make it so the "Back to all vans"
-     * Link takes people BACK one route.
-     * 
-     * MAJOR HINT: we just talked about how `cd .` and `cd ..`
-     * work in a terminal, and mentioned how `.` represents
-     * the current route
-     * 
-     * MAJOR CAVEAT: it's not going to do what you think it'll
-     * do, but we'll learn why and see an easy fix 🤭
-     */
-        
     return (
         <section>
             <Link
@@ -47,6 +35,7 @@ export default function HostVanDetail() {
                         <h4>${currentVan.price}/day</h4>
                     </div>
                 </div>
+                <Outlet/>
             </div>
         </section>
     )
