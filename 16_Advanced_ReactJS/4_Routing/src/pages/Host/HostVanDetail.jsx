@@ -1,15 +1,15 @@
 import React from "react"
-import { useParams, Link, Outlet, NavLink } from "react-router-dom"
+import { useParams, Link, NavLink, Outlet } from "react-router-dom"
 
 export default function HostVanDetail() {
     const { id } = useParams()
     const [currentVan, setCurrentVan] = React.useState(null)
 
-   const activeStyles = {
-     fontWeight: "bold",
-    textDecoration: "underline",
-    color: "#161616"
-  }
+    const activeStyles = {
+        fontWeight: "bold",
+        textDecoration: "underline",
+        color: "#161616"
+    }
 
     React.useEffect(() => {
         fetch(`/api/host/vans/${id}`)
@@ -43,26 +43,37 @@ export default function HostVanDetail() {
                 </div>
 
                 <nav className="host-van-detail-nav">
-                {/* Your links go here */}
-                    <NavLink to='.' end style={({isActive})=> isActive ? activeStyles : null}>Details</NavLink>
-                    <NavLink to='pricing' style={({isActive})=> isActive ? activeStyles : null}>Pricing</NavLink>
-                    <NavLink to='photos' style={({isActive})=> isActive ? activeStyles : null}>Photos</NavLink>
+                    <NavLink
+                        to="."
+                        end
+                        style={({ isActive }) => isActive ? activeStyles : null}
+                    >
+                        Details
+                    </NavLink>
+                    <NavLink
+                        to="pricing"
+                        style={({ isActive }) => isActive ? activeStyles : null}
+                    >
+                        Pricing
+                    </NavLink>
+                    <NavLink
+                        to="photos"
+                        style={({ isActive }) => isActive ? activeStyles : null}
+                    >
+                        Photos
+                    </NavLink>
                 </nav>
-
-                <Outlet />
+                <Outlet context={[currentVan, setCurrentVan]}/>
             </div>
         </section>
     )
 }
 
 /**
- * Challenge: Add the links for the navbar! Check the 
- * Figma design slide to see what the text is.
+ * Challenge: check out the docs linked in the slide, and see if you
+ * can implement the Outlet Context feature it talks about.
  * 
- * Make it so the link style changes to more clearly
- * indicate which route we're currently on.
- * 
- * Remember, "Details" leads to /host/vans/:id, not
- * /host/vans/:id/details, so you'll need to employ a
- * trick we recently learned for that to work.
+ * Part of this challenge will require you to (finally) build out those
+ * nested components. Again, if you don't need CSS practice, you can
+ * skip the styling part, and I'll handle that for you.
  */
