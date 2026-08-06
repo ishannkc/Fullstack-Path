@@ -15,7 +15,7 @@ function HostVans() {
   const hostVanElements = hostVans.map((hostVan) => {
     return (
       <Link
-        to={`/host/vans/${hostVan.id}`}
+        to={`${hostVan.id}`}
         className="host-van-link-wrapper"
         key={hostVan.id}
       >
@@ -34,7 +34,7 @@ function HostVans() {
   });
   return (
     <section>
-        <h1 className="host-vans-tile">Your listed Vans</h1>
+        <h1 className="host-vans-title">Your listed Vans</h1>
         <div className="host-vans-list">
                 {
                     hostVans.length > 0 ? (<section>
