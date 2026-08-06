@@ -1,17 +1,20 @@
-import React from "react"
+import React, { useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { getVans } from "../../../api"
 
 export default function Vans() {
     const [searchParams, setSearchParams] = useSearchParams()
     const [vans, setVans] = React.useState([])
+    const [loading, setLoading] = useState(false)
 
     const typeFilter = searchParams.get("type")
 
     React.useEffect(() => {
         async function loadVans(){
+            setLoading(true)
             const data = await getVans()
             setVans(data)
+            setLoading(false)
         }
         loadVans()
     }, [])
@@ -46,6 +49,9 @@ export default function Vans() {
         })
     }
 
+    if(loading){
+        return <h1>Loading...</h1>
+    }
     return (
         <div className="van-list-container">
             <h1>Explore our van options</h1>
