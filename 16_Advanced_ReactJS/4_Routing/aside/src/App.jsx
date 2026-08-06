@@ -1,62 +1,56 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter, Routes, Route, NavLink, Outlet } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useSearchParams } from "react-router-dom";
 
-function Layout() {
-
-  const activeStyles = {
-    fontWeight: "bold",
-    textDecoration: "underline",
-    color: "red"
-  }
-  return (
-    <div>
-      <h3>Welcome to my page!</h3>
-      <nav>
-        <NavLink to="/"  style={({isActive})=> isActive ? activeStyles : null}>Home</NavLink>
-        <NavLink to="/about" style={({isActive})=> isActive ? activeStyles : null}>About</NavLink>
-        <NavLink to="/contact" style={({isActive})=> isActive ? activeStyles : null}>Contact</NavLink>
-      </nav>
-      <Outlet /> 
-    </div>
-  )
-};
+const swCharacters = [
+  { name: "Luke Skywalker", type: "Jedi" },
+  { name: "Darth Vader", type: "Sith" },
+  { name: "Emperor Palpatine", type: "Sith" },
+  { name: "Yoda", type: "Jedi" }
+]
 
 function HomePage() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const typeFilter = searchParams.get("type")
+  
+  /**
+   * Challenge: think how we might approach filtering the list of
+   * characters down based on the typeFilter we grabbed from the 
+   * searchParams.
+   * 
+   * Extra credit: try doing it yourself!
+   */
+
+  const displayCharacters = typeFilter ? swCharacters.filter(char => char.type.toLowerCase()===typeFilter) : swCharacters
+  
+  const charEls = displayCharacters
+    .map(char => (
+      <div key={char.name}>
+        <h3
+          style={{ color: char.type.toLowerCase() === "jedi" ? "blue" : "red" }}
+        >
+          Name: {char.name}
+        </h3>
+        <p>Type: {char.type}</p>
+        <hr />
+      </div>
+    ))
+
   return (
     <main>
       <h2>Home</h2>
+      {charEls}
     </main>
   );
 }
 
-function AboutPage() {
-  return (
-    <main>
-      <h2>About Me</h2>
-    </main>
-  );
-}
-
-function ContactPage() {
-  return (
-    <main>
-      <h2>Contact</h2>
-    </main>
-  );
-}
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="about" element={<AboutPage />} />
-          <Route path="contact" element={<ContactPage />} />
-        </Route>
+        <Route path="/characters" element={<HomePage />} />
       </Routes>
     </BrowserRouter>
   )
 }
-
