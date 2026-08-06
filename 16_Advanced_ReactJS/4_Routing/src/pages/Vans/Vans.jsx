@@ -2,28 +2,26 @@ import React from "react"
 import { Link, useSearchParams } from "react-router-dom"
 
 export default function Vans() {
-    /**
-     * Challenge: access the search params in this component
-     * 1. Using the hook from react-router-dom, set a variable
-     *    called `searchParams`
-     * 2. Save the value of the `type` parameter (from the
-     *    `searchParams` object) to a variable called `typeFilter`
-     * 3. Log the value of the `typeFilter` to the console
-     */
-
     const [searchParams, setSearchParams] = useSearchParams()
-
-    const typeFilter = searchParams.get('type')
-    console.log(typeFilter)
-    
     const [vans, setVans] = React.useState([])
+    
+    const typeFilter = searchParams.get("type")
+    
     React.useEffect(() => {
         fetch("/api/vans")
             .then(res => res.json())
             .then(data => setVans(data.vans))
     }, [])
+    
+    /**
+     * Challenge: filter the list of vans based on the `typeFilter`
+     * we created earlier. For now, just enter "simple", "luxury",
+     * or "rugged" into the search param in the URL to check your work.
+     */
 
-    const vanElements = vans.map(van => (
+    const filteredVans = typeFilter? vans.filter(van => van.type.toLowerCase() === typeFilter) : vans
+
+    const vanElements = filteredVans.map(van => (
         <div key={van.id} className="van-tile">
             <Link to={`/vans/${van.id}`}>
                 <img src={van.imageUrl} />
