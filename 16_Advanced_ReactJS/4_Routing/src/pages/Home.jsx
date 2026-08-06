@@ -1,5 +1,4 @@
 import React from 'react'
-import HomeBackgroundImage from '../assets/home-background.png'
 import { Link } from 'react-router-dom'
 
 function Home() {
