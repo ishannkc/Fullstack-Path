@@ -13,17 +13,11 @@ function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const typeFilter = searchParams.get("type")
   
-  /**
-   * Challenge: think how we might approach filtering the list of
-   * characters down based on the typeFilter we grabbed from the 
-   * searchParams.
-   * 
-   * Extra credit: try doing it yourself!
-   */
-
-  const displayCharacters = typeFilter ? swCharacters.filter(char => char.type.toLowerCase()===typeFilter) : swCharacters
+  const displayedCharacters = typeFilter 
+    ? swCharacters.filter(char => char.type.toLowerCase() === typeFilter)
+    : swCharacters
   
-  const charEls = displayCharacters
+  const charEls = displayedCharacters
     .map(char => (
       <div key={char.name}>
         <h3
@@ -35,10 +29,20 @@ function HomePage() {
         <hr />
       </div>
     ))
+    
+    /**
+     * Challenge: add another Link that clears out the search params
+     */
 
   return (
     <main>
       <h2>Home</h2>
+      <div>
+        <Link to="?type=jedi">Jedi</Link>
+        <Link to="?type=sith">Sith</Link>
+        <Link to=".">Clear</Link>
+      </div>
+      <hr />
       {charEls}
     </main>
   );
@@ -54,3 +58,4 @@ export default function App() {
     </BrowserRouter>
   )
 }
+
