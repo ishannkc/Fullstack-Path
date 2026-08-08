@@ -1,35 +1,44 @@
-import supabase from "./supabase-client";
-import { useEffect } from "react";
+import supabase from './supabase-client';
+import { useEffect, useState } from 'react';
 
 function Dashboard() {
 
-  useEffect(() => {
-    fetchMetrics();
-  }, []);
-
   /** 
 Challenge: 
-* 1. Run the commands below in Supabase SQL editor to allow postgreSQL aggregates:
-		 ALTER ROLE authenticator SET pgrst.db_aggregates_enabled = 'true';
-	   NOTIFY pgrst, 'reload config';
-	
-* 2. Write the SQL for the ‘Total Sales this Quarter’ bar chart in the 
-		 Supabase translator. Hint: SELECT the name, and combined total of each 
-		 employee's deal values. CLUE: GROUP BY name
-* 3. Copy the Javascript client code into the 'fetchMetrics' function
-* 4. Log the response to the console and save (Cmd/Ctrl + s).
+* 1. Import useState and create a new state variable, 'metrics', with a
+	   corresponding setter function, and initialise it as an empty array.
+* 2. Use the try...catch syntax in the 'fetchMetrics' function and execute 
+		 the Supabase request.
+* 3. If there's an 'error', throws this error.
+* 4. After this if statement, log the 'data' variable to the console and 
+	   use the setter function to store the 'data' variable in the 'metrics' state.
+* 5. Catch the 'error' and log it to the console with a custom message.
+* 6. Save (Cmd/Ctrl + s).
 */
 
-  async function fetchMetrics() {
-    const response = await supabase
-  .from('sales_deals')
-  .select(
-    `
-    name,
-    total_sales:value.sum()
-    `,
-  )
-  console.log(response)
+    const [metrics, setMetrics] = useState([])
+  useEffect(() => {
+    fetchMetrics()
+  }, []);
+	
+	async function fetchMetrics() {
+        try{
+            const { data, error } = await supabase
+              .from('sales_deals')
+              .select(
+                `
+                name,
+                value.sum()
+                `,
+              )
+              if(error){
+                throw error 
+              }
+              console.log(data)
+              setMetrics(data)
+        }catch(err){
+            console.log(err)
+        }
   }
 
   return (
@@ -40,5 +49,6 @@ Challenge:
     </div>
   );
 }
+
 
 export default Dashboard;
