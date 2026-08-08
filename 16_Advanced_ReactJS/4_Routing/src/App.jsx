@@ -1,5 +1,5 @@
 import React from 'react'
-import { Routes,Route, BrowserRouter, Link } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import Home from './pages/Home'
 import About from './pages/About'
 
@@ -20,47 +20,42 @@ import HostVanPhotos from './pages/Host/HostVanPhotos'
 
 
 function App() {
-  /**
- * Challenge: Create a 404 page.
- * 
- * 1. Create a new component in the pages dir called "NotFound"
- * 2. Add the elements from the design. Style it if you want.
- * 3. Add a "catch-all" route as a nested route under the Route. 
- *    (It doesn't matter where amongst the children it is.)
- * 4. Use the NotFound component as the element for that catch-all route
- */
+    const routesArray = [
+      {
+        path: '/',
+        element: <Layout/>,
+        children: [
+          {path: '*', element: <NotFound/>},
+          {index: true, element: <Home/>},
+          {path: 'about', element: <About/>},
+          {path: 'vans', element: <Vans/>},
+          {path: 'vans/:id', element: <VanDetail/>},
+          {
+            path: 'host',
+            element: <HostLayout/>,
+            children:[
+              {index: true, element: <Dashboard/>},
+              {path: 'income', element: <Income/>},
+              {path: 'vans', element: <HostVans/>},
+              {
+                path: 'vans/:id', 
+                element: <HostVanDetail/>,
+                children: [
+                  {index: true, element: <HostVanInfo/>},
+                  {path: 'pricing', element: <HostVanPricing/>},
+                  {path: 'photos', element: <HostVanPhotos/>}
+                ]
+              },
+              {path: 'reviews', element: <Reviews/>}
+            ]
+          }
+        ]
+      }
+    ]
 
+    const router = createBrowserRouter(routesArray)
  return (
-    <BrowserRouter>
-     
-      <Routes>
-        <Route path = '/' element={<Layout/>}>
-          <Route path="*" element={<NotFound />} />
-          <Route index element={<Home />} />
-          <Route path="about" element={<About />} />
-          
-        
-            <Route path="vans" element={<Vans />} />
-            <Route path="vans/:id" element={<VanDetail />} />
-
-          <Route path="host" element={<HostLayout />}>
-            <Route index element={<Dashboard />} />
-            <Route path="income" element={<Income />} />
-            <Route path="vans" element={<HostVans />} />
-
-            <Route path="vans/:id" element={<HostVanDetail />}>
-              <Route index element={<HostVanInfo/>}/>
-              <Route path='pricing' element={<HostVanPricing/>}/>
-              <Route path='photos' element={<HostVanPhotos/>}/>
-            </Route>
-            
-            <Route path="reviews" element={<Reviews />} />
-          
-          </Route>
-
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <RouterProvider router={router}/>
   )
 }
 
