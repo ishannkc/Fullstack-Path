@@ -1,38 +1,36 @@
-import { useEffect } from "react";
 import supabase from "./supabase-client";
+import { useEffect } from "react";
 
 function Dashboard() {
 
+  useEffect(() => {
+    fetchMetrics();
+  }, []);
+
   /** 
-	Challenge: 
-* 1) Import the supabase client.
-* 2) Wrap the Supabase client code in a 'fetchMetrics' asynchronous function.
-* 3) Import useEffect and add this hook at the top of the Dashboard component. 
-* 4) Call the 'fetchMetrics' function as the effect in this hook and have it run
-		 only once after inital render.
-* 5) Log the response to the console and save (Cmd/Ctrl + s).
-     Hint: What makes useEffect only run on 1st render? Google is your friend.
+Challenge: 
+* 1. Run the commands below in Supabase SQL editor to allow postgreSQL aggregates:
+		 ALTER ROLE authenticator SET pgrst.db_aggregates_enabled = 'true';
+	   NOTIFY pgrst, 'reload config';
+	
+* 2. Write the SQL for the ‘Total Sales this Quarter’ bar chart in the 
+		 Supabase translator. Hint: SELECT the name, and combined total of each 
+		 employee's deal values. CLUE: GROUP BY name
+* 3. Copy the Javascript client code into the 'fetchMetrics' function
+* 4. Log the response to the console and save (Cmd/Ctrl + s).
 */
 
-useEffect(()=>{
-    fetchMetrics()
-},[])
-
-
-async function fetchMetrics(){
+  async function fetchMetrics() {
     const response = await supabase
-      .from('sales_deals')
-        .select(
-          `
-          name,
-          value
-          `,
-        )
-        .order('value', { ascending: false })
-        .limit(1)
-        console.log(response)
-}
-
+  .from('sales_deals')
+  .select(
+    `
+    name,
+    total_sales:value.sum()
+    `,
+  )
+  console.log(response)
+  }
 
   return (
     <div className="dashboard-wrapper">
