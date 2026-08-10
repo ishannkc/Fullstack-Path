@@ -1,20 +1,7 @@
 import supabase from './supabase-client';
 import { useEffect, useState } from 'react';
-
+import { Chart } from 'react-charts';
 function Dashboard() {
-
-  /** 
-Challenge: 
-* 1. Import useState and create a new state variable, 'metrics', with a
-	   corresponding setter function, and initialise it as an empty array.
-* 2. Use the try...catch syntax in the 'fetchMetrics' function and execute 
-		 the Supabase request.
-* 3. If there's an 'error', throws this error.
-* 4. After this if statement, log the 'data' variable to the console and 
-	   use the setter function to store the 'data' variable in the 'metrics' state.
-* 5. Catch the 'error' and log it to the console with a custom message.
-* 6. Save (Cmd/Ctrl + s).
-*/
 
     const [metrics, setMetrics] = useState([])
   useEffect(() => {
@@ -41,10 +28,64 @@ Challenge:
         }
   }
 
+  console.log(metrics)
+
+  const chartData = [
+    {
+      data: metrics.map((metric)=> (
+        {
+          primary : metric.name,
+          secondary: metric.sum
+        }
+      ))
+    }
+  ]
+
+   const primaryAxis = {
+    getValue: (d) => d.primary,
+    scaleType: 'band',
+    padding: 0.2,
+    position: 'bottom',
+  };
+
+  const secondaryAxes = [
+    {
+      getValue: (d) => d.secondary,
+      scaleType: 'linear',
+      min: 0,
+      max: y_max(),
+      padding: {
+        top: 20,
+        bottom: 40,
+      },
+    },
+  ];
+    function y_max() {
+    if (metrics.length > 0) {
+      const maxSum = Math.max(...metrics.map((m) => m.sum));
+      return maxSum + 2000;
+    }
+    return 5000; 
+  }
+
   return (
     <div className="dashboard-wrapper">
       <div className="chart-container">
         <h2>Total Sales This Quarter ($)</h2>
+        <div style={{flex:1}}>
+          <Chart
+              options={{
+              data: chartData,
+              primaryAxis,
+              secondaryAxes,
+              type: 'bar',
+              defaultColors: ['#58d675'],
+              tooltip: {
+                show: false,
+              },
+            }}
+          />
+        </div>
       </div>
     </div>
   );
