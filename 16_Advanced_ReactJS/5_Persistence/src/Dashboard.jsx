@@ -6,8 +6,42 @@ function Dashboard() {
     const [metrics, setMetrics] = useState([])
   useEffect(() => {
     fetchMetrics()
+
+
+    /**
+Challenge:
+* 1) Call this new channel 'deal-changes'.
+* 2) Listen for all types of event (e.g. INSERT, UPDATE and DELETE).
+* 3) Add the schema (Hint: Check your Supabase Table Editor) and table name.
+* 4) Log the 'new' property of the 'payload' object to the console and save (Cmd/Ctrl + s).
+* 5) Navigate to your Supabase Table Editor and insert another row
+*/
+
+    const channel = supabase
+      .channel('deal-changes')
+      .on(
+        'postgres_changes',
+        { 
+          event: '*', 
+          schema: 'public', 
+          table: 'sales_deals' 
+        },
+        (payload) => {
+          // Action
+          console.log(payload.new)
+          fetchMetrics()
+        })
+      .subscribe();
+
+    // Clean up subscription
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 	
+
+
+  
 	async function fetchMetrics() {
         try{
             const { data, error } = await supabase
@@ -21,14 +55,14 @@ function Dashboard() {
               if(error){
                 throw error 
               }
-              console.log(data)
+              // console.log(data)
               setMetrics(data)
         }catch(err){
             console.log(err)
         }
   }
 
-  console.log(metrics)
+  // console.log(metrics)
 
   const chartData = [
     {
