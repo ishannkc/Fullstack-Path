@@ -16,10 +16,10 @@ Challenge:
 */
 const [error, submitAction, isPending] = useActionState(
   async(previousState, formData) => {
-    const newData = {
-      name: formData.get('email'),
-      password: formData.get('password')
-    }
+  
+     const name= formData.get('email')
+      const password=  formData.get('password')
+  
  console.log(newData)
     if(error){
       console.log(error)
