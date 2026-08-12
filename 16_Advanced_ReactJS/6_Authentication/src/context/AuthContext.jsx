@@ -25,7 +25,6 @@ export const AuthContextProvider = ({ children }) => {
     getInitialSession();
 
     //2) Listen for changes in auth state
-
     supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
       console.log("Session changed", session);
@@ -55,8 +54,6 @@ export const AuthContextProvider = ({ children }) => {
   };
 
   //Sign out
-  
-
   async function signOut() {
     try {
       const { error } = await supabase.auth.signOut();

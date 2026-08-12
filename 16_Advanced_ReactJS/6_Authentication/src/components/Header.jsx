@@ -1,17 +1,25 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 function Header() {
 
-  const {signOut} = useAuth()
-  const [error, setError] = useState('Failed ')
+  const {signOut, session} = useAuth()
+  const [error, setError] = useState(null)
+  const navigate = useNavigate()
 
   async function handleSignOut(e){
     e.preventDefault()
 
     const {success, error} = await signOut()
+    /**
+    Challenge:
+    * 1) After a successful sign out (when success is true), use the useNavigate 
+        hook to redirect the user to the home route ('/')
+    * 2) Save and test this functionality
+    */
     if(success){
-        // Navigate
+        navigate('/')
     } else {
         setError(error.message)
     }
@@ -25,15 +33,18 @@ function Header() {
           role="navigation"
           aria-label="User account navigation"
         >
-
-          <button aria-label="Sign out of your account">
-            Sign out
-          </button>
+            <h2>
+              <span className="sr-only">Logged in as: </span>
+              {session?.user?.email}
+            </h2>
           {error && (
             <div className="error-message" id="signout-error" role="role">
               {error}
             </div>
           )}
+          <button aria-label="Sign out of your account" onClick={handleSignOut}>
+            Sign out
+          </button>
         </div>
         <h1>
           <svg
