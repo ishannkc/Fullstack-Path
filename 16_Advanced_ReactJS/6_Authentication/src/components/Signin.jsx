@@ -1,8 +1,11 @@
 import { useActionState } from "react";
 import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const Signin = () => {
   const {signInUser} = useAuth()
+  const navigate = useNavigate()
 
 const [error, submitAction, isPending] = useActionState(
   async(previousState, formData) => {
@@ -11,18 +14,14 @@ const [error, submitAction, isPending] = useActionState(
       const password=  formData.get('password')
 
         //2. Call our sign-in function
-        // const {
-        //   success,
-        //   data,
-        //   error: signInError,
-        // } = await sign in function (email, password);
+
         const {success, data , error:signInError} = await signInUser(email, password)
 
         if(signInError){
           return new Error(signInError)
         }
         if(success && data?.session){
-          // Navigate to dashboard
+          navigate('/dashboard')
           return null
         }
         return null
@@ -47,9 +46,9 @@ const [error, submitAction, isPending] = useActionState(
           <h2 className="form-title">Sign in</h2>
           <p>
             Don't have an account yet?{' '}
-            {/*<Link className="form-link">*/}
+            <Link className="form-link" to='/signup'>
               Sign up
-           {/*</Link>*/}
+           </Link>
           </p>
 
           <label htmlFor="email">Email</label>
