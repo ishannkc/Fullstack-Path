@@ -1,31 +1,34 @@
 import { useActionState } from "react";
 
 const Signin = () => {
-/**
-Challenge:
-* 1) Import the 'useActionState' hook
-* 2) Call the hook at the top level of the component, destructuring three values:
-			 - 'error' (state for error handling)
-			 - 'submitAction' (the form action function)
-			 - 'isPending' (loading state boolean)
-* 3) Pass two arguments to useActionState:
-			- First argument: an async arrow function with 2 parameters
-			- Second argument: initial state value of null
-* 4) Inside the async function, extract the email and password into variables
-* 5) Add the 'sumbmitAction' to your form's action prop
-*/
+
 const [error, submitAction, isPending] = useActionState(
   async(previousState, formData) => {
   
      const name= formData.get('email')
       const password=  formData.get('password')
+
+      try{
+        //2. Call our sign-in function
+        // const {
+        //   success,
+        //   data,
+        //   error: signInError,
+        // } = await sign in function (email, password);
+
+        if(signInError){
+          return new Error(signInError)
+        }
+        if(success && data?.session){
+          // Navigate to dashboard
+          return null
+        }
+        return null
+      } catch(error){
+        console.error('Sign in error', error)
+        return new Error('An unexpected error occurred. Please try again')
+      }
   
- console.log(newData)
-    if(error){
-      console.log(error)
-      return new Error(`Error extracting data from form: ${error}`)
-    }
-    return null
   }, null
 )
 
@@ -60,9 +63,10 @@ const [error, submitAction, isPending] = useActionState(
             placeholder=""
             required
             aria-required="true"
-            //aria-invalid=
-            //aria-describedby=
-            //disabled=
+             aria-required="true"
+            aria-invalid={error ? 'true' : 'false'}
+            aria-describedby={error ? 'signin-error' : undefined}
+            disabled={isPending}
           />
 
           <label htmlFor="password">Password</label>
@@ -74,22 +78,31 @@ const [error, submitAction, isPending] = useActionState(
             placeholder=""
             required
             aria-required="true"
-            //aria-invalid=
-            //aria-describedby=
-            //disabled=
+            aria-required="true"
+            aria-invalid={error ? 'true' : 'false'}
+            aria-describedby={error ? 'signin-error' : undefined}
+            disabled={isPending}
           />
 
           <button
             type="submit"
             className="form-button"
-            //className=
-            //aria-busy=
+            className="form-button"
+            aria-busy={isPending}
           >
-            Sign In
-            {/*'Signing in...' when pending*/}
+            {isPending ? 'Signing in' : 'Sign In'}
+         
           </button>
           
-          {/* Error message */}
+         {error && (
+            <div
+              id="signin-error"
+              role="alert"
+              className="sign-form-error-message"
+            >
+              {error.message}
+            </div>
+          )}
         </form>
       </div>
     </>
