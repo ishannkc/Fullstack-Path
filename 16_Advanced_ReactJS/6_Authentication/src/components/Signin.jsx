@@ -1,20 +1,22 @@
 import { useActionState } from "react";
+import { useAuth } from "../context/AuthContext";
 
 const Signin = () => {
+  const {signInUser} = useAuth()
 
 const [error, submitAction, isPending] = useActionState(
   async(previousState, formData) => {
   
-     const name= formData.get('email')
+     const email= formData.get('email')
       const password=  formData.get('password')
 
-      try{
         //2. Call our sign-in function
         // const {
         //   success,
         //   data,
         //   error: signInError,
         // } = await sign in function (email, password);
+        const {success, data , error:signInError} = await signInUser(email, password)
 
         if(signInError){
           return new Error(signInError)
@@ -24,10 +26,6 @@ const [error, submitAction, isPending] = useActionState(
           return null
         }
         return null
-      } catch(error){
-        console.error('Sign in error', error)
-        return new Error('An unexpected error occurred. Please try again')
-      }
   
   }, null
 )
