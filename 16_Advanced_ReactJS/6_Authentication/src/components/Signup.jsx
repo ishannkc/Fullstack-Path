@@ -1,40 +1,41 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useActionState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Signup = () => {
-  const {signUpNewUser} = useAuth()
-  const navigate = useNavigate()
-
+  const { signUpNewUser } = useAuth();
+  const navigate = useNavigate();
+ /**
+  Challenge:
+  * 1) Extract the name and account-type from the form into variables
+  * 2) Pass these extracted values as additional arguments to the 'signUpNewUser'
+       function
+  */
   const [error, submitAction, isPending] = useActionState(
-      async(previousState, formData) =>{
-        const email= formData.get('email')
-        const password = formData.get('password')
+    async (previousState, formData) => {
+      const email = formData.get("email");
+      const password = formData.get("password");
+      const name = formData.get('name')
+      const accountType = formData.get('account-type')
 
-        const {success, data, error:signUpError} = await signUpNewUser(email, password)
+      const {
+        success,
+        data,
+        error: signUpError,
+      } = await signUpNewUser(email, password, name, accountType);
 
-        if(signUpError){
-          return new Error(signUpError)
-        }
-        if(success && data?.session){
-          navigate('/dashboard')
-          return null
-        }
-        return null
+      if (signUpError) {
+        return new Error(signUpError);
       }
-      /**
-    Challenge:
-    * 1) Call 'signUpNewUser', passing in the email and password as parameters.
-        Destructure the response into 3 parts (HINT: check the 'signUpNewUser' 
-        function definition)
-    * 2) Handle errors by returning the error using the Error constructor
-    * 3) Handle success (checking 2 parts of the response) by navigating to
-        '/dashboard' and appropriately returning
-    * 4) Handle any other cases as a final fallback	
-    */
-
-        ,null)
-
+      if (success && data?.session) {
+        navigate("/dashboard");
+        return null;
+      }
+      return null;
+    },
+    null,
+  );
 
   return (
     <>
@@ -52,12 +53,24 @@ const Signup = () => {
 
           <h2 className="form-title">Sign up today!</h2>
           <p>
-            Already have an account?{' '}
-            <Link className="form-link" to='/'>
-                Sign in 
+            Already have an account?{" "}
+            <Link className="form-link" to="/">
+              Sign in
             </Link>
           </p>
-
+          <label htmlFor="name">Name</label>
+          <input
+            className="form-input"
+            type="name"
+            name="name"
+            id="name"
+            placeholder=""
+            required
+            aria-required="true"
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error ? "signup-error" : undefined}
+            disabled={isPending}
+          />
           <label htmlFor="email">Email</label>
           <input
             className="form-input"
@@ -67,8 +80,8 @@ const Signup = () => {
             placeholder=""
             required
             aria-required="true"
-           aria-invalid={error ? 'true' : 'false'}
-            aria-describedby={error ? 'signin-error' : undefined}
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error ? "signup-error" : undefined}
             disabled={isPending}
           />
 
@@ -81,28 +94,52 @@ const Signup = () => {
             placeholder=""
             required
             aria-required="true"
-          aria-invalid={error ? 'true' : 'false'}
-            aria-describedby={error ? 'signin-error' : undefined}
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error ? "signup-error" : undefined}
             disabled={isPending}
           />
+
+          <fieldset
+            className="form-fieldset"
+            aria-required="true"
+            aria-label="Select your role"
+          >
+            <legend>Select your role</legend>
+            <div className="radio-group">
+              <label>
+                <input
+                  type="radio"
+                  name="account-type"
+                  value="admin"
+                  required
+                />{" "}
+                Admin
+              </label>
+              <label>
+                <input type="radio" name="account-type" value="rep" required />{" "}
+                Sales Rep
+              </label>
+            </div>
+          </fieldset>
 
           <button
             type="submit"
             className="form-button"
-          className="form-button"
+            disabled={isPending}
             aria-busy={isPending}
           >
-          {isPending ? 'Signing Up' : 'Sign Up'}
+            {isPending ? "Signing up..." : "Sign Up"}
           </button>
 
           {error && (
             <div
-              id="signin-error"
+              id="signup-error"
               role="alert"
               className="sign-form-error-message"
             >
               {error.message}
-            </div>)}
+            </div>
+          )}
         </form>
       </div>
     </>

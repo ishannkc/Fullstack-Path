@@ -53,11 +53,17 @@ export const AuthContextProvider = ({ children }) => {
     }
   };
 
-  async function signUpNewUser(email, password){
+  async function signUpNewUser(email, password, name, accountType){
     try{
       const {data, error} = await supabase.auth.signUp({
         email: email.toLowerCase(),
         password: password,
+        options: {
+          data:{
+            name: name,
+            account_type: accountType
+          }
+        }
       })
         if(error){
           console.error('Supabase sign-up error', error.message)
