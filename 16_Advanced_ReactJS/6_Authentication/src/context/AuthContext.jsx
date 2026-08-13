@@ -53,6 +53,27 @@ export const AuthContextProvider = ({ children }) => {
     }
   };
 
+  async function signUpNewUser(email, password){
+    try{
+      const {data, error} = await supabase.auth.signUp({
+        email: email.toLowerCase(),
+        password: password,
+      })
+        if(error){
+          console.error('Supabase sign-up error', error.message)
+          return {success: false, error: error.message}
+        } 
+        console.log('Supabase sign up success', data)
+        return {success: true, data}
+    }catch(error){
+      console.error("Unexpected error during sign-up:", error.message);
+      return {
+        success: false,
+        error: "An unexpected error occurred. Please try again.",
+    }
+  }
+}
+
   //Sign out
   async function signOut() {
     try {
@@ -73,11 +94,11 @@ export const AuthContextProvider = ({ children }) => {
 }
 
     return (
-      <AuthContext.Provider value={{ session, signInUser, signOut }}>
+      <AuthContext.Provider value={{ session, signInUser, signOut, signUpNewUser }}>
         {children}
       </AuthContext.Provider>
     );
-  }
+}
 
 
 export const useAuth = () => {
