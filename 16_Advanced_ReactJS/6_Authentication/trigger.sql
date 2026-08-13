@@ -7,7 +7,7 @@ create function public.handle_new_user()
     as $$
     begin
         insert into public.user_profiles(id, name, account_type)
-        value(
+        values(
             new.id,
             new.raw_user_meta_data ->> 'name'
             new.raw_user_meta_data ->> 'account_type'
