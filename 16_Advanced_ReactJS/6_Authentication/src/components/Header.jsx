@@ -19,7 +19,7 @@ function Header() {
     * 2) Save and test this functionality
     */
     if(success){
-        navigate('/')
+        navigate('/signin')
     } else {
         setError(error.message)
     }

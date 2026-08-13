@@ -1,24 +1,33 @@
 import Signin from './components/Signin';
+import Signup from './components/Signup';
 import Header from './components/Header';
 import Dashboard from './routes/Dashboard';
 import { createBrowserRouter } from 'react-router-dom';
-import Signup from './components/Signup';
+import RootRedirect from './routes/RootRedirect';
 
 /**
 Challenge:
-* 1) Create a new route with path '/signup'
-* 2) Set the element as the 'Signup.jsx' component
-* 3) Save and test your path by navigating to '/signup'
+* 1) Update the root path ('/') to use the new 'RootRedirect' component
+* 2) Add a new route for '/signin' that renders the 'Signin' component
+* 3) In 'Header.jsx', update the navigation to '/signin' when the user 
+		 successfully signs out
+* 4) Save and test that navigating to ('/') 
+			- when signed out takes you to '/signin'
+			- when signed in takes you to '/dashboard'
 */
 
 export const router = createBrowserRouter([
   {
     path: '/',
-    element: <Signin />,
+    element: <RootRedirect />,
+  },
+  {
+    path: 'signin',
+    element: <Signin/>
   },
   {
     path: '/signup',
-    element: <Signup/>
+    element: <Signup />,
   },
   {
     path: '/dashboard',
