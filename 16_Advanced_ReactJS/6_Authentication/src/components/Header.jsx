@@ -4,20 +4,36 @@ import { useNavigate } from "react-router-dom";
 
 function Header() {
 
-  const {signOut, session} = useAuth()
+  /**
+Challenge:
+* 1) Destructure "users' from the "useAuth" hook
+* 2) Find the current users's profile by using the .find() method on the "users" array 
+* 3) Match the user's id with session.user.id
+* 4) Store the result in a "currentUser" variable
+* 5) Log the "currentUser" variable to the console and log in to test
+     Hint: Consider what is required to prevent an error if session hasn't 
+     loaded yet
+*/
+
+  const {signOut, session,users} = useAuth()
   const [error, setError] = useState(null)
   const navigate = useNavigate()
+
+  const currentUser = users.find((u)=> u.id === session?.user?.id)
+  console.log(currentUser)
+
+    const accountTypeMap =  {
+      rep: 'Sales Representative',
+      admin: 'admin'
+    }
+
+      const displayAccountType = currentUser?.account_type ? accountTypeMap[currentUser.account_type] : ' '
 
   async function handleSignOut(e){
     e.preventDefault()
 
     const {success, error} = await signOut()
-    /**
-    Challenge:
-    * 1) After a successful sign out (when success is true), use the useNavigate 
-        hook to redirect the user to the home route ('/')
-    * 2) Save and test this functionality
-    */
+
     if(success){
         navigate('/signin')
     } else {
@@ -35,7 +51,7 @@ function Header() {
         >
             <h2>
               <span className="sr-only">Logged in as: </span>
-              {session?.user?.email}
+              {session?.user?.email} ({displayAccountType})
             </h2>
           {error && (
             <div className="error-message" id="signout-error" role="role">
