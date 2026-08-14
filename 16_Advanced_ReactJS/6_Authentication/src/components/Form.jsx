@@ -1,12 +1,17 @@
 import { useActionState } from 'react';
 import supabase from '../supabase-client';
+import { useAuth } from '../context/AuthContext';
 
 function Form({ metrics }) {
+  const {users} = useAuth()
   const [error, submitAction, isPending] = useActionState(
     async (previousState, formData) => {
       //Action logic
+      const submittedName = formData.get('name')
+
+      const user = users.find((u)=> u.name === submittedName) //check if there's a name in the db
       const newDeal = {
-        name: formData.get('name'),
+        user_id: user.id, //if there exists a name, we find its id
         value: formData.get('value'),
       };
       console.log(newDeal);
@@ -17,18 +22,26 @@ function Form({ metrics }) {
       //Return error state
         if(error){
             console.log(error)
-            return new Error(`Error inserting data: ${error}`)
+            return new Error(`Failed to add deal`)
         }
       return null;
     },
     null // Initial state
   );
   
+/**
+  Challenge:
+  * 1) Access the fetched user profiles through context in 'Form.jsx'
+  * 2) Refactor the 'generateOptions' function to map through the 'users' array
+  * 3) Save and test by logging in and using the form dropdown
+       Hint: which column from the 'user_profiles' table would make the most 
+       reliable unique identifier for the option's key prop?
+  */
 
   const generateOptions = () => {
-    return metrics.map((metric) => (
-      <option key={metric.name} value={metric.name}>
-        {metric.name}
+    return users.map((user) => (
+      <option key={user.id} value={user.name}>
+        {user.name}
       </option>
     ));
   };
