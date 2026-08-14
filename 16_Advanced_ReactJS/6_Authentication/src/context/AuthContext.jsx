@@ -5,6 +5,7 @@ const AuthContext = createContext();
 export const AuthContextProvider = ({ children }) => {
   //session state(user-info, sign-in state)
   const [session, setSession] = useState(undefined);
+  const [users, setUsers] = useState([])
 
   useEffect(() => {
     //1) Check on 1st render for a session (getSession())
@@ -29,7 +30,31 @@ export const AuthContextProvider = ({ children }) => {
       setSession(session);
       console.log("Session changed", session);
     });
-  }, []);
+  },[])
+    
+  //fetch the account type and name for setting respective permissions later on
+  useEffect(()=>{
+    if(!session) return
+    async function fetchUsers(){
+      try{
+        const {data,error} = await supabase.from('user_profiles').select(
+          `
+          id,
+          name,
+          account_type
+          `
+        )
+        if(error){
+          throw error
+        }
+        console.log('fetch users success:',data)
+        setUsers(data)
+      }catch(error){
+        console.error('Error fetching Users:', error)
+      }
+    }
+    fetchUsers()
+  }, [session]);
 
   //Auth functions (sigin, singup, logout)
   const signInUser = async (email, password) => {
@@ -100,7 +125,7 @@ export const AuthContextProvider = ({ children }) => {
 }
 
     return (
-      <AuthContext.Provider value={{ session, signInUser, signOut, signUpNewUser }}>
+      <AuthContext.Provider value={{ session, signInUser, signOut, signUpNewUser, users }}>
         {children}
       </AuthContext.Provider>
     );
