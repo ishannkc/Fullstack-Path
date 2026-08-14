@@ -2,44 +2,42 @@ import { useActionState } from 'react';
 import supabase from '../supabase-client';
 import { useAuth } from '../context/AuthContext';
 
-function Form({ metrics }) {
-  const {users} = useAuth()
+/**
+Challenge:
+* 1) Remove the redundant 'metrics' prop being passed to the 'Form' component
+* 2) Save and test the form's conditional rendering by logging in as 'admin' and 'rep' users
+*/
+
+function Form({  }) {
+  const { users, session } = useAuth();
+
   const [error, submitAction, isPending] = useActionState(
     async (previousState, formData) => {
-      //Action logic
-      const submittedName = formData.get('name')
+      const submittedName = formData.get('name');
+      const user = users.find((u) => u.name === submittedName);
 
-      const user = users.find((u)=> u.name === submittedName) //check if there's a name in the db
       const newDeal = {
-        user_id: user.id, //if there exists a name, we find its id
+        user_id: user.id,
         value: formData.get('value'),
       };
-      console.log(newDeal);
-      //Async operation
-      const {error} = await supabase.from('sales_deals')
-        .insert(newDeal)
+      console.log('newDeal', newDeal);
+      const { error } = await supabase.from('sales_deals').insert(newDeal);
+      if (error) {
+        console.error('Error adding deal: ', error.message);
+        return new Error('Failed to add deal');
+      }
 
-      //Return error state
-        if(error){
-            console.log(error)
-            return new Error(`Failed to add deal`)
-        }
       return null;
     },
-    null // Initial state
+    null
   );
-  
-/**
-  Challenge:
-  * 1) Access the fetched user profiles through context in 'Form.jsx'
-  * 2) Refactor the 'generateOptions' function to map through the 'users' array
-  * 3) Save and test by logging in and using the form dropdown
-       Hint: which column from the 'user_profiles' table would make the most 
-       reliable unique identifier for the option's key prop?
-  */
+
+  const currentUser = users.find((user) => user.id === session?.user?.id);
 
   const generateOptions = () => {
-    return users.map((user) => (
+    return users
+      .filter((user) => user.account_type === 'rep')
+      .map((user) => (
       <option key={user.id} value={user.name}>
         {user.name}
       </option>
@@ -58,19 +56,35 @@ function Form({ metrics }) {
           the amount.
         </div>
 
-        <label htmlFor="deal-name">
-          Name:
-          <select
-            id="deal-name"
-            name="name"
-            defaultValue={metrics?.[0]?.name || ''}
-            aria-required="true"
-            aria-invalid={error ? 'true' : 'false'}
-            disabled={isPending}
-          >
-            {generateOptions()}
-          </select>
-        </label>
+        {currentUser?.account_type === 'rep' ? (
+          <label htmlFor="deal-name">
+            Name:
+            <input
+              id="deal-name"
+              type="text"
+              name="name"
+              value={currentUser?.name || ''}
+              readOnly
+              className="rep-name-input"
+              aria-label="Sales representative name"
+              aria-readonly="true"
+            />
+          </label>
+        ) : (
+          <label htmlFor="deal-name">
+            Name:
+            <select
+              id="deal-name"
+              name="name"
+              defaultValue={users[0]?.name || ''}
+              aria-required="true"
+              aria-invalid={error ? 'true' : 'false'}
+              disabled={isPending}
+            >
+              {generateOptions()}
+            </select>
+          </label>
+        )}
 
         <label htmlFor="deal-value">
           Amount: $
@@ -98,12 +112,14 @@ function Form({ metrics }) {
         </button>
       </form>
 
-      {error && (
-        <div role='alert' className="error-message">
-          {error.message}
-        </div>
-      )}
-    </div>
+      {
+        error && (
+          <div role='alert' className="error-message">
+            {error.message}
+          </div>
+        )
+      }
+    </div >
   );
 };
 
