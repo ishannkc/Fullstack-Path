@@ -24,7 +24,8 @@ Challenge:
 
     const accountTypeMap =  {
       rep: 'Sales Representative',
-      admin: 'admin'
+      admin: 'Admin',
+      manager: 'Manager'
     }
 
       const displayAccountType = currentUser?.account_type ? accountTypeMap[currentUser.account_type] : ' '

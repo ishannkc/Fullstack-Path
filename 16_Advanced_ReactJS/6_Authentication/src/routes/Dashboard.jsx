@@ -2,8 +2,10 @@ import supabase from '../supabase-client';
 import { useEffect, useState } from 'react';
 import { Chart } from 'react-charts';
 import Form from '../components/Form';
+import { useAuth } from '../context/AuthContext';
 
 function Dashboard() {
+  const {users, session} = useAuth()
   const [metrics, setMetrics] = useState([]);
 
   useEffect(() => {
@@ -90,6 +92,8 @@ function Dashboard() {
     },
   ];
 
+  const currentUser = users.find((user) => user.id === session?.user?.id)
+
   return (
     <div
       className="dashboard-wrapper"
@@ -117,7 +121,7 @@ function Dashboard() {
           />
         </div>
       </div>
-      <Form />
+      {currentUser?.account_type !== 'manager' && <Form />}
     </div>
   );
 };

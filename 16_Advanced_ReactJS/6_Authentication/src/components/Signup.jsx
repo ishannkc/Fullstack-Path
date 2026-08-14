@@ -6,12 +6,7 @@ import { useNavigate } from "react-router-dom";
 const Signup = () => {
   const { signUpNewUser } = useAuth();
   const navigate = useNavigate();
- /**
-  Challenge:
-  * 1) Extract the name and account-type from the form into variables
-  * 2) Pass these extracted values as additional arguments to the 'signUpNewUser'
-       function
-  */
+
   const [error, submitAction, isPending] = useActionState(
     async (previousState, formData) => {
       const email = formData.get("email");
@@ -118,6 +113,10 @@ const Signup = () => {
               <label>
                 <input type="radio" name="account-type" value="rep" required />{" "}
                 Sales Rep
+              </label>
+              <label>
+                <input type="radio" name="account-type" value='manager' required/>{" "}
+                Manager
               </label>
             </div>
           </fieldset>
