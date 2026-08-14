@@ -9,7 +9,7 @@ function Dashboard() {
   useEffect(() => {
     fetchMetrics();
 
-
+    // realtime subscription
     const channel = supabase
       .channel('deal-changes')
       .on(
