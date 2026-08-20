@@ -1,27 +1,20 @@
-export {}
-
 type Pizza = {
     id: number
     name: string
     price: number
 }
 
-/**
- * Challenge: using literal types and unions, update the Order status so that
- * it can only ever be "ordered" or "completed"
- */
-
 type Order = {
     id: number
     pizza: Pizza
-    status: 'ordered' | 'completed' 
+    status: "ordered" | "completed"
 }
 
 const menu: Pizza[] = [
-    { id: 1,name: "Margherita", price: 8 },
-    { id: 2,name: "Pepperoni", price: 10 },
-    { id: 3,name: "Hawaiian", price: 10 },
-    { id: 4,name: "Veggie", price: 9 },
+    { id: 1, name: "Margherita", price: 8 },
+    { id: 2, name: "Pepperoni", price: 10 },
+    { id: 3, name: "Hawaiian", price: 10 },
+    { id: 4, name: "Veggie", price: 9 },
 ]
 
 let cashInRegister = 100
@@ -54,9 +47,23 @@ function completeOrder(orderId: number) {
     return order
 }
 
-addNewPizza({ id: 5,name: "Chicken Bacon Ranch", price: 12 })
-addNewPizza({ id: 6,name: "BBQ Chicken", price: 12 })
-addNewPizza({ id: 7,name: "Spicy Sausage", price: 11 })
+
+function getPizzaDetail(identifier: string | number) {
+    /**
+     * Challenge: write the code to check if the parameter is a string
+     * or a number, and use the menu.find() method accordingly
+     */
+
+    if(typeof identifier === 'string'){
+        return menu.find(pizzaObj => pizzaObj.name.toLowerCase() === identifier.toLowerCase())
+    } else {
+        return  menu.find(pizzaObj => pizzaObj.id === identifier)
+    }
+}
+
+addNewPizza({ id: 5, name: "Chicken Bacon Ranch", price: 12 })
+addNewPizza({ id: 6, name: "BBQ Chicken", price: 12 })
+addNewPizza({ id: 7, name: "Spicy Sausage", price: 11 })
 
 placeOrder("Chicken Bacon Ranch")
 placeOrder("Pepperoni")
