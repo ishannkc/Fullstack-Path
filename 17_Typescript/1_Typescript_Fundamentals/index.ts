@@ -1,59 +1,13 @@
+type UserRole = 'guest' | 'memeber' | 'admin'
 
-type Pizza = {
-    name: string
-    price: number
+let user:UserRole = 'admin'
+
+type User = {
+    username: string
+    role: 'guest' | 'memeber' | 'admin'
 }
 
-type Order = {
-    id: number
-    pizza: Pizza
-    status: string
+let user1: User = {
+    username: 'helo',
+    role: 'guest'
 }
-
-const menu = [
-    { name: "Margherita", price: 8 },
-    { name: "Pepperoni", price: 10 },
-    { name: "Hawaiian", price: 10 },
-    { name: "Veggie", price: 9 },
-]
-
-let cashInRegister = 100
-let nextOrderId = 1
-let orderHistory:Order[] = []
-
-function addNewPizza(pizzaObj: Pizza) {
-    menu.push(pizzaObj)
-}
-
-function placeOrder(pizzaName: string) {
-    const selectedPizza = menu.find(pizzaObj => pizzaObj.name === pizzaName)
-    if (!selectedPizza) {
-        console.error(`${pizzaName} does not exist in the menu`)
-        return
-    }
-    cashInRegister += selectedPizza.price
-    const newOrder = { id: nextOrderId++, pizza: selectedPizza, status: "ordered" }
-    orderHistory.push(newOrder)
-    return newOrder
-}
-
-function completeOrder(orderId: number) {
-    const order = orderHistory.find(order => order.id === orderId)
-    if(!order){
-        console.error(`Order doesn't exisit: ${order}`)
-        return
-    }
-    order.status = "completed"
-    return order
-}
-
-addNewPizza({ name: "Chicken Bacon Ranch", price: 12 })
-addNewPizza({ name: "BBQ Chicken", price: 12 })
-addNewPizza({ name: "Spicy Sausage", price: 11 })
-
-placeOrder("Chicken Bacon Ranch")
-completeOrder(1)
-
-console.log("Menu:", menu)
-console.log("Cash in register:", cashInRegister)
-console.log("Order queue:", orderHistory)
