@@ -1,6 +1,3 @@
-/**
- * Challenge: Fix the TS warnings about orderQueue!
- */
 
 type Pizza = {
     name: string
@@ -22,7 +19,7 @@ const menu = [
 
 let cashInRegister = 100
 let nextOrderId = 1
-const orderQueue:Order[] = []
+let orderHistory:Order[] = []
 
 function addNewPizza(pizzaObj: Pizza) {
     menu.push(pizzaObj)
@@ -36,12 +33,12 @@ function placeOrder(pizzaName: string) {
     }
     cashInRegister += selectedPizza.price
     const newOrder = { id: nextOrderId++, pizza: selectedPizza, status: "ordered" }
-    orderQueue.push(newOrder)
+    orderHistory.push(newOrder)
     return newOrder
 }
 
 function completeOrder(orderId: number) {
-    const order = orderQueue.find(order => order.id === orderId)
+    const order = orderHistory.find(order => order.id === orderId)
     if(!order){
         console.error(`Order doesn't exisit: ${order}`)
         return
@@ -59,4 +56,4 @@ completeOrder(1)
 
 console.log("Menu:", menu)
 console.log("Cash in register:", cashInRegister)
-console.log("Order queue:", orderQueue)
+console.log("Order queue:", orderHistory)
