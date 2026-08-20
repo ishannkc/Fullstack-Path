@@ -4,6 +4,8 @@ type User = {
     role: "member" | "contributor" | "admin"
 }
 
+type UpdatedUser = Partial<User>
+
 const users: User[] = [
     { id: 1, username: "john_doe", role: "member" },
     { id: 2, username: "jane_smith", role: "contributor" },
