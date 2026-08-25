@@ -12,30 +12,33 @@ export default function AssemblyEndgame() {
 
 
     // Derived values
-
-    /*
-    CHALLENGE: Type all the derived values and arrow functions
-    */
     const numGuessesLeft:number = languages.length - 1
     const wrongGuessCount:number = guessedLetters.filter((letter:string):boolean => !currentWord.includes(letter)).length
-    const isGameWon:boolean = currentWord.split("").every((letter:string):boolean=> guessedLetters.includes(letter))
+    const isGameWon:boolean = currentWord.split("").every((letter:string):boolean => guessedLetters.includes(letter))
     const isGameLost:boolean = wrongGuessCount >= numGuessesLeft
     const isGameOver:boolean = isGameWon || isGameLost
-    const lastGuessedLetter:string= guessedLetters[guessedLetters.length - 1]
-    const isLastGuessIncorrect:boolean | string = lastGuessedLetter && !currentWord.includes(lastGuessedLetter)
+    const lastGuessedLetter:string = guessedLetters[guessedLetters.length - 1]
+    const isLastGuessIncorrect:boolean = lastGuessedLetter && !currentWord.includes(lastGuessedLetter)
 
     // Static values
     const alphabet = "abcdefghijklmnopqrstuvwxyz"
 
-    function addGuessedLetter(letter) {
-        setGuessedLetters(prevLetters =>
+    /*
+    CHALLENGE: Fully type the addGuessedLetter() function
+    HINT: There are 4 places that we can add type annotations!
+    */
+    function addGuessedLetter(letter:string):void {
+        setGuessedLetters((prevLetters:string[]):string[] =>
             prevLetters.includes(letter) ?
                 prevLetters :
                 [...prevLetters, letter]
         )
     }
 
-    function startNewGame() {
+    /*
+    CHALLENGE: Fully type the startNewGame() function
+    */
+    function startNewGame():void {
         setCurrentWord(getRandomWord())
         setGuessedLetters([])
     }
