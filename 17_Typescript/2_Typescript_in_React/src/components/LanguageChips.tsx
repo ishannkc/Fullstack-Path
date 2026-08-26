@@ -1,6 +1,15 @@
-import { clsx } from "clsx"
+/*
+CHALLENGE: Type LanguageChip's return value
+*/
 
-export default function LanguageChips({ languages, wrongGuessCount }) {
+import { clsx } from "clsx"
+import type { JSX } from "react/jsx-runtime"
+import type { Language } from "../languages"
+
+export default function LanguageChips({ languages, wrongGuessCount }:{
+    languages: Language[]
+    wrongGuessCount: number
+}):JSX.Element{
     const languageElements = languages.map((lang, index) => {
         const isLanguageLost = index < wrongGuessCount
         const styles = {
