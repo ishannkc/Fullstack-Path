@@ -29,7 +29,7 @@ export default function AssemblyEndgame() {
     const isLastGuessIncorrect:boolean|string = lastGuessedLetter && !currentWord.includes(lastGuessedLetter)
 
     // Static values
-    const alphabet = "abcdefghijklmnopqrstuvwxyz"
+     const alphabet = "abcdefghijklmnopqrstuvwxyz"
 
     function addGuessedLetter(letter:string):void {
         setGuessedLetters((prevLetters:string[]):string[] =>
