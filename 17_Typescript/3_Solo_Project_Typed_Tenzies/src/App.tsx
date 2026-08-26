@@ -1,22 +1,28 @@
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, type JSX } from "react"
 import Die from "./Die"
 import { nanoid } from "nanoid"
 import Confetti from "react-confetti"
 
-export default function App() {
-    const [dice, setDice] = useState(() => generateAllNewDice())
-    const buttonRef = useRef(null)
 
-    const gameWon = dice.every(die => die.isHeld) &&
-        dice.every(die => die.value === dice[0].value)
+type DiceType = {
+    value:number
+    isHeld: boolean
+    id:string
+}
+export default function App():JSX.Element {
+    const [dice, setDice] = useState<DiceType[]>(() => generateAllNewDice())
+    const buttonRef = useRef<HTMLButtonElement>(null)
+
+    const gameWon:boolean = dice.every((die:DiceType) => die.isHeld) &&
+        dice.every((die:DiceType) => die.value === dice[0].value)
         
-    useEffect(() => {
+    useEffect(():void => {
         if (gameWon) {
-            buttonRef.current.focus()
+            buttonRef.current?.focus()
         }
     }, [gameWon])
 
-    function generateAllNewDice() {
+    function generateAllNewDice():DiceType[] {
         return new Array(10)
             .fill(0)
             .map(() => ({
@@ -26,9 +32,9 @@ export default function App() {
             }))
     }
     
-    function rollDice() {
+    function rollDice():void {
         if (!gameWon) {
-            setDice(oldDice => oldDice.map(die =>
+            setDice((oldDice)=> oldDice.map(die =>
                 die.isHeld ?
                     die :
                     { ...die, value: Math.ceil(Math.random() * 6) }
@@ -38,15 +44,15 @@ export default function App() {
         }
     }
 
-    function hold(id) {
-        setDice(oldDice => oldDice.map(die =>
+    function hold(id:string):void {
+        setDice((oldDice:DiceType[]):DiceType[] => oldDice.map(die =>
             die.id === id ?
                 { ...die, isHeld: !die.isHeld } :
                 die
         ))
     }
 
-    const diceElements = dice.map(dieObj => (
+    const diceElements:JSX.Element[] = dice.map((dieObj:DiceType) => (
         <Die
             key={dieObj.id}
             value={dieObj.value}
