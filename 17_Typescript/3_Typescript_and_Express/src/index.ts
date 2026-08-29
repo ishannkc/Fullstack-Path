@@ -22,15 +22,23 @@ type Pet = {
     adopted: boolean
     age:number
 }
-const pet:Pet = {
-    name: 'DOg',
-    species: 'Japan',
-    adopted: false,
-    age:18
-}
+const pets:Pet[] = [
+    {
+        name: 'DOg',
+        species: 'Japan',
+        adopted: false,
+        age:18
+    },
+    {
+        name: 'Pur',
+         species: "Nepal",
+         adopted: true,
+         age:8
+    }
+]
 
 app.get('/', (req, res)=> {
-  res.json(pet)
+  res.json(pets)
 })
 
 app.listen(PORT, ():void =>{
