@@ -13,11 +13,9 @@ app.get('/', (req, res) => {
     res.json(pets_1.pets);
 });
 /*
-CHALLENGE: Create a 404 catch-all after the `/` route
-           Don’t forget to type annotate everything!
-           (there are 3 places)
-           
-HINT: In `hint.md`
+CHALLENGE: Make the Response type more specific
+           for this `/` route!
+TIP: You may need to export and import a custom type
 */
 app.use((req, res) => {
     res.status(404).json({ message: 'End point not found. different ' });
@@ -25,4 +23,3 @@ app.use((req, res) => {
 app.listen(PORT, () => {
     console.log("Listening on port: ", PORT);
 });
-// test
