@@ -10,30 +10,42 @@ const app:Express = express()
 
 app.use(cors())
 
-app.get('/', (req:Request, res:Response<Pet[]>):void=> {
-  res.json(pets)
-})
-
 /*
-CHALLENGE: Type and complete the `/:id` route
-    1. Type everything in the `.find()` callback function
-    2. Type the `pet` variable (keeping in mind that
-       we might not find a pet with that ID)
-    3. Handle what happens if we don't find a
-       pet with the provided ID
-    4. Type the Response generic
+CHALLENGE: Filter the pets by incoming species query and respond with the filtered list
+1. Grab the `species` query parameter
+2. Create a variable (and type it) to house filtered pets
+3. Filter the pets by said parameter (and type the callback)
+   (Make sure the strings you're comparing are lowercase!)
+4. Send filtered data back via `res.json()`
+
+Example API call: http://localhost:8000/&species=cat
+
+Don't worry about any additional TypeScript yet.
+You'll get an error if you try to run this. Don't worry, we'll handle it soon!
 */
 
-app.get('/:id', (req:Request<{id:string}>, res:Response<  Pet |{message:string}>):void=>{
-  const {id} = req.params
-  const pet:Pet | undefined = pets.find((pet:Pet):boolean => pet.id.toString() === id)
-  if(!pet){
-     res.status(404).json({message: `Pet for ${id} doesn't exist`})
-  }else{
-
-    res.json(pet)
+app.get('/', (req:Request<{}, unknown, {}, {species?:string}>, res:Response<Pet[]>):void=> {
+  const {species} = req.query
+  if(!species){
+   return res.json(pets)
   }
+  const filteredSpecies:Pet[] = pets.filter((pet:Pet):boolean =>(
+    pet.species.toLowerCase() === species.toLowerCase()
+  ))
+  res.json(filteredSpecies)
+})
 
+app.get('/:id', (req:Request<{id:string}>, res:Response<Pet|{message:string}>):void=>{
+  const {id} = req.params
+  const pet:Pet|undefined = pets.find((pet:Pet):boolean => pet.id.toString() === id)
+  
+  if (pet){
+    res.json(pet)
+  } else {
+    res.status(404).json({message: "No pet with that ID"})
+  }
+  
+  
 })
 
 app.use((req:Request, res:Response<{message:string}>):void=>{
