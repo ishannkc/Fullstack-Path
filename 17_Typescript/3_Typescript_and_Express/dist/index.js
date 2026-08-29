@@ -13,19 +13,23 @@ app.get('/', (req, res) => {
     res.json(pets_1.pets);
 });
 /*
-CHALLENGE: Complete the `/:id` route!
-1. Type req, res, and callback's return value
-2. Pull the `id` from the path params
-3. Find the pet that matches said `id`
-4. Send back said pet with `res.json()`
-       
-Don't worry about non-existent IDs or other TypeScript yet
+CHALLENGE: Type and complete the `/:id` route
+    1. Type everything in the `.find()` callback function
+    2. Type the `pet` variable (keeping in mind that
+       we might not find a pet with that ID)
+    3. Handle what happens if we don't find a
+       pet with the provided ID
+    4. Type the Response generic
 */
 app.get('/:id', (req, res) => {
-    //what now?
     const { id } = req.params;
-    const matchingPet = pets_1.pets.find(pet => Number(id) === pet.id);
-    res.json(matchingPet);
+    const pet = pets_1.pets.find((pet) => pet.id.toString() === id);
+    if (!pet) {
+        res.status(404).json({ message: `Pet for ${id} doesn't exist` });
+    }
+    else {
+        res.json(pet);
+    }
 });
 app.use((req, res) => {
     res.status(404).json({ message: "No endpoint found" });
