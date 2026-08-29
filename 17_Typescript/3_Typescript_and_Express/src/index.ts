@@ -13,8 +13,8 @@ app.use(cors())
 type PetQueryParams = {
   species?:string,
   adopted?: 'true' | 'false'
-  minAge?:number
-  maxAge?:number
+  minAge?:string
+  maxAge?:string
 }
 
 /*
@@ -47,14 +47,14 @@ app.get('/', (
 
    if (minAge){
     filteredPets = filteredPets.filter((pet:Pet):boolean=>
-        Number(minAge) <= pet.age
+        pet.age >= JSON.parse(minAge)
     )
   }
 
   
    if (maxAge){
     filteredPets = filteredPets.filter((pet:Pet):boolean=>
-      Number(maxAge) >= pet.age
+      pet.age <= JSON.parse(maxAge)
     )
   }
 

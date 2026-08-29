@@ -26,10 +26,10 @@ app.get('/', (req, res) => {
         filteredPets = filteredPets.filter((pet) => pet.adopted === JSON.parse(adopted));
     }
     if (minAge) {
-        filteredPets = filteredPets.filter((pet) => Number(minAge) <= pet.age);
+        filteredPets = filteredPets.filter((pet) => pet.age >= JSON.parse(minAge));
     }
     if (maxAge) {
-        filteredPets = filteredPets.filter((pet) => Number(maxAge) >= pet.age);
+        filteredPets = filteredPets.filter((pet) => pet.age <= JSON.parse(maxAge));
     }
     res.json(filteredPets);
 });
