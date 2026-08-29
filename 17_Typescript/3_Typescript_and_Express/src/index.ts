@@ -13,23 +13,23 @@ app.use(cors())
 type PetQueryParams = {
   species?:string,
   adopted?: 'true' | 'false'
+  minAge?:number
+  maxAge?:number
 }
 
 /*
-CHALLENGE: Allow users to filter by the adopted property
-1. Updated `PetQueryParams`
-2. Grab the adopted param from req.query
-3. Filter the filteredPets array based on its value
- 
-Keep in mind that query strings come in strings... 
-but `adopted` should be a boolean... so, what can we do?
+CHALLENGE: Allow users to query by minAge and maxAge
+
+TESTING:
+/?adopted=false&species=cat&maxAge=2 should return only Willow
+/?adopted=true&species=dog&minAge=5&maxAge=6 should return only Rocky
 */
 
 app.get('/', (
   req:Request<{}, unknown, {}, PetQueryParams>, 
   res:Response<Pet[]>
 ):void=> {
-  const {species, adopted} = req.query
+  const {species, adopted, minAge, maxAge} = req.query
 
   let filteredPets:Pet[] = pets
   
@@ -42,6 +42,19 @@ app.get('/', (
   if (adopted){
     filteredPets = filteredPets.filter((pet:Pet):boolean=>
       pet.adopted === JSON.parse(adopted)
+    )
+  }
+
+   if (minAge){
+    filteredPets = filteredPets.filter((pet:Pet):boolean=>
+        Number(minAge) <= pet.age
+    )
+  }
+
+  
+   if (maxAge){
+    filteredPets = filteredPets.filter((pet:Pet):boolean=>
+      Number(maxAge) >= pet.age
     )
   }
 

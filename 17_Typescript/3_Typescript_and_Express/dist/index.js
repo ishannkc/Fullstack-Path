@@ -10,22 +10,26 @@ const PORT = 8000;
 const app = (0, express_1.default)();
 app.use((0, cors_1.default)());
 /*
-CHALLENGE: Allow users to filter by the adopted property
-1. Updated `PetQueryParams`
-2. Grab the adopted param from req.query
-3. Filter the filteredPets array based on its value
- 
-Keep in mind that query strings come in strings...
-but `adopted` should be a boolean... so, what can we do?
+CHALLENGE: Allow users to query by minAge and maxAge
+
+TESTING:
+/?adopted=false&species=cat&maxAge=2 should return only Willow
+/?adopted=true&species=dog&minAge=5&maxAge=6 should return only Rocky
 */
 app.get('/', (req, res) => {
-    const { species, adopted } = req.query;
+    const { species, adopted, minAge, maxAge } = req.query;
     let filteredPets = pets_1.pets;
     if (species) {
         filteredPets = filteredPets.filter((pet) => pet.species.toLowerCase() === species.toLowerCase());
     }
     if (adopted) {
         filteredPets = filteredPets.filter((pet) => pet.adopted === JSON.parse(adopted));
+    }
+    if (minAge) {
+        filteredPets = filteredPets.filter((pet) => Number(minAge) <= pet.age);
+    }
+    if (maxAge) {
+        filteredPets = filteredPets.filter((pet) => Number(maxAge) >= pet.age);
     }
     res.json(filteredPets);
 });
