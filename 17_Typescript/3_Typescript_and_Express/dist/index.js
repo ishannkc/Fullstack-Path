@@ -20,8 +20,9 @@ CHALLENGE: Create a 404 catch-all after the `/` route
 HINT: In `hint.md`
 */
 app.use((req, res) => {
-    res.status(404).json({ message: 'End point not found. Try a different one' });
+    res.status(404).json({ message: 'End point not found. different ' });
 });
 app.listen(PORT, () => {
     console.log("Listening on port: ", PORT);
 });
+// test
