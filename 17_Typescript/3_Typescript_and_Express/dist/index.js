@@ -10,25 +10,24 @@ const PORT = 8000;
 const app = (0, express_1.default)();
 app.use((0, cors_1.default)());
 /*
-CHALLENGE: Filter the pets by incoming species query and respond with the filtered list
-1. Grab the `species` query parameter
-2. Create a variable (and type it) to house filtered pets
-3. Filter the pets by said parameter (and type the callback)
-   (Make sure the strings you're comparing are lowercase!)
-4. Send filtered data back via `res.json()`
-
-Example API call: http://localhost:8000/&species=cat
-
-Don't worry about any additional TypeScript yet.
-You'll get an error if you try to run this. Don't worry, we'll handle it soon!
+CHALLENGE: Allow users to filter by the adopted property
+1. Updated `PetQueryParams`
+2. Grab the adopted param from req.query
+3. Filter the filteredPets array based on its value
+ 
+Keep in mind that query strings come in strings...
+but `adopted` should be a boolean... so, what can we do?
 */
 app.get('/', (req, res) => {
-    const { species } = req.query;
-    if (!species) {
-        return res.json(pets_1.pets);
+    const { species, adopted } = req.query;
+    let filteredPets = pets_1.pets;
+    if (species) {
+        filteredPets = filteredPets.filter((pet) => pet.species.toLowerCase() === species.toLowerCase());
     }
-    const filteredSpecies = pets_1.pets.filter((pet) => (pet.species.toLowerCase() === species.toLowerCase()));
-    res.json(filteredSpecies);
+    if (adopted) {
+        filteredPets = filteredPets.filter((pet) => pet.adopted === JSON.parse(adopted));
+    }
+    res.json(filteredPets);
 });
 app.get('/:id', (req, res) => {
     const { id } = req.params;

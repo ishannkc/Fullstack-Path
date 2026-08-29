@@ -10,32 +10,47 @@ const app:Express = express()
 
 app.use(cors())
 
+type PetQueryParams = {
+  species?:string,
+  adopted?: 'true' | 'false'
+}
+
 /*
-CHALLENGE: Filter the pets by incoming species query and respond with the filtered list
-1. Grab the `species` query parameter
-2. Create a variable (and type it) to house filtered pets
-3. Filter the pets by said parameter (and type the callback)
-   (Make sure the strings you're comparing are lowercase!)
-4. Send filtered data back via `res.json()`
-
-Example API call: http://localhost:8000/&species=cat
-
-Don't worry about any additional TypeScript yet.
-You'll get an error if you try to run this. Don't worry, we'll handle it soon!
+CHALLENGE: Allow users to filter by the adopted property
+1. Updated `PetQueryParams`
+2. Grab the adopted param from req.query
+3. Filter the filteredPets array based on its value
+ 
+Keep in mind that query strings come in strings... 
+but `adopted` should be a boolean... so, what can we do?
 */
 
-app.get('/', (req:Request<{}, unknown, {}, {species?:string}>, res:Response<Pet[]>):void=> {
-  const {species} = req.query
-  if(!species){
-   return res.json(pets)
+app.get('/', (
+  req:Request<{}, unknown, {}, PetQueryParams>, 
+  res:Response<Pet[]>
+):void=> {
+  const {species, adopted} = req.query
+
+  let filteredPets:Pet[] = pets
+  
+  if (species){
+    filteredPets = filteredPets.filter((pet:Pet):boolean=>
+      pet.species.toLowerCase() === species.toLowerCase()
+    )
   }
-  const filteredSpecies:Pet[] = pets.filter((pet:Pet):boolean =>(
-    pet.species.toLowerCase() === species.toLowerCase()
-  ))
-  res.json(filteredSpecies)
+
+  if (adopted){
+    filteredPets = filteredPets.filter((pet:Pet):boolean=>
+      pet.adopted === JSON.parse(adopted)
+    )
+  }
+
+  res.json(filteredPets)
 })
 
-app.get('/:id', (req:Request<{id:string}>, res:Response<Pet|{message:string}>):void=>{
+app.get('/:id', (
+  req:Request<{id:string}>,
+  res:Response<Pet|{message:string}>):void=>{
   const {id} = req.params
   const pet:Pet|undefined = pets.find((pet:Pet):boolean => pet.id.toString() === id)
   
