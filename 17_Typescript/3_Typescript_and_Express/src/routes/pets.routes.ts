@@ -4,7 +4,7 @@ import { pets } from '../data/pets'
 import type { Pet } from '../data/pets'
 
 
-const petRouter:Router = Router()
+export const petRouter:Router = Router()
 type PetQueryParams = {
   species?:string,
   adopted?: 'true' | 'false'
