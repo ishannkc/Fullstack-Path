@@ -1,4 +1,4 @@
-import logo from '../public/logo.png'
+import logo from '../public/hero-image.png'
 import Image from 'next/image'
 import type { JSX } from 'react/jsx-runtime'
 
