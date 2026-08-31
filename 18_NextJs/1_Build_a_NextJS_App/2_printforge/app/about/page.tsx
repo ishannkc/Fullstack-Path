@@ -1,80 +1,101 @@
-import React from 'react'
-import Image from 'next/image'
-import logosquare from '../../public/hero-image-square.png'
-import stack from '../../public/Stack.png'
-import globe from '../../public/GlobeSimple.png'
-import flag from '../../public/Flag.png'
-import footerlogo from '../../public/Vector.png'
-import type { JSX } from 'react'
+export default function AboutPage() {
+    return (
+        <main>
+            <section className="container max-w-4xl px-4 py-8 mx-auto">
+                <h1 className="mb-6 text-4xl font-bold text-center">
+                    About PrintForge
+                </h1>
 
-function About(): JSX.Element {
-  return (
-    <>
+                <div className="grid items-center gap-8 mb-12 md:grid-cols-2">
+                    <div className="relative h-[300px] w-full">
+                        <img
+                            src="/hero-image-square.png"
+                            alt="PrintForge Community - A group of makers collaborating on 3D printing projects"
+                            width="350"
+                        />
+                    </div>
+                    <div>
+                        <p className="mb-4 text-sm text-gray-600 uppercase" aria-hidden="true">
+                            About PrintForge
+                        </p>
+                        <h2 className="mb-4 text-2xl font-semibold">
+                            Empowering Makers Worldwide
+                        </h2>
+                        <p className="mb-4 text-gray-700">
+                            Founded in 2023, PrintForge has quickly become the
+                            go-to platform for 3D printing enthusiasts, makers,
+                            and professional designers to share and discover
+                            amazing STL files for 3D printing.
+                        </p>
+                        <p className="text-gray-700">
+                            Our mission is to foster a vibrant community where
+                            creativity meets technology, enabling anyone to
+                            bring their ideas to life through 3D printing.
+                        </p>
+                    </div>
+                </div>
+            </section>
 
-      <section className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center px-6 md:px-10 py-14 md:py-20">
-        <Image
-          src={logosquare}
-          alt='about page image'
-          className="w-full h-72 md:h-96 object-cover rounded-lg"
-        />
-        <div className="flex flex-col">
-          <h3 className="font-['Albert_Sans'] font-medium text-xs tracking-[0.14em] uppercase text-neutral-500 mb-3">
-            ABOUT PRINTFORGE
-          </h3>
-          <h1 className="font-['Montserrat_Alternates'] font-bold text-3xl md:text-4xl leading-tight text-neutral-900 mb-4">
-            Empowering makers worldwide
-          </h1>
-          <p className="font-['Albert_Sans'] text-[15px] leading-relaxed text-neutral-500 whitespace-pre-line max-w-md">
-            Founded in 2023, PrintForge has quickly become the go-to platform for 3D printing enthusiasts, makers, and professional designers to share and discover amazing STL files for 3D printing.
+            <hr className="border-gray-200" aria-hidden="true" />
 
-Our mission is to foster a vibrant community where creativity meets technology, enabling anyone to bring their ideas to life through 3D printing.
-          </p>
-        </div>
-      </section>
+            <section className="py-12" aria-labelledby="key-features">
+                <div className="px-6 mx-auto max-w-7xl">
+                    <h2 id="key-features" className="sr-only">Key Features</h2>
+                    <div className="grid gap-6 md:gap-0 md:grid-cols-3">
+                        <article className="p-6 bg-white">
+                            <h3 className="mb-3 text-xl font-semibold">
+                                100K+ Models
+                            </h3>
+                            <p className="text-gray-600">
+                                Access our vast library of community-created 3D
+                                models, from practical tools to artistic
+                                creations.
+                            </p>
+                        </article>
+                        <article className="p-6 bg-white border-gray-400 md:border-x">
+                            <h3 className="mb-3 text-xl font-semibold">
+                                Active Community
+                            </h3>
+                            <p className="text-gray-600">
+                                Join thousands of makers who share tips, provide
+                                feedback, and collaborate on projects.
+                            </p>
+                        </article>
+                        <article className="p-6 bg-white">
+                            <h3 className="mb-3 text-xl font-semibold">
+                                Free to Use
+                            </h3>
+                            <p className="text-gray-600">
+                                Most models are free to download, with optional
+                                premium features for power users.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
 
-      <section className="max-w-6xl mx-auto px-6 md:px-10 border-t border-neutral-200">
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y divide-neutral-200 md:divide-y-0 md:divide-x">
-          <div className="py-8 md:py-10 md:pr-8">
-            <div className="flex items-center gap-2 mb-2">
-              <Image src={stack} alt='stack logo' className="w-4 h-4" />
-              <h1 className="font-['Montserrat_Alternates'] font-bold text-base text-neutral-900">100K+ Models</h1>
-            </div>
-            <p className="font-['Albert_Sans'] text-sm leading-relaxed text-neutral-500">
-              Access our vast library of community-created 3D models, from practical tools to artistic creations.
-            </p>
-          </div>
-          <div className="py-8 md:py-10 md:px-8">
-            <div className="flex items-center gap-2 mb-2">
-              <Image src={globe} alt='globe logo' className="w-4 h-4" />
-              <h1 className="font-['Montserrat_Alternates'] font-bold text-base text-neutral-900">Active Community</h1>
-            </div>
-            <p className="font-['Albert_Sans'] text-sm leading-relaxed text-neutral-500">
-              Join thousands of makers who share tips, provide feedback, and collaborate on projects.
-            </p>
-          </div>
-          <div className="py-8 md:py-10 md:pl-8">
-            <div className="flex items-center gap-2 mb-2">
-              <Image src={flag} alt='flag logo' className="w-4 h-4" />
-              <h1 className="font-['Montserrat_Alternates'] font-bold text-base text-neutral-900">Free to Use</h1>
-            </div>
-            <p className="font-['Albert_Sans'] text-sm leading-relaxed text-neutral-500">
-              Most models are free to download, with optional premium features for power users.
-            </p>
-          </div>
-        </div>
-      </section>
+            <hr className="border-gray-200" aria-hidden="true" />
 
-      <section className="max-w-6xl mx-auto px-6 md:px-10 py-14 md:py-20 border-t border-neutral-200">
-        <h1 className="font-['Montserrat_Alternates'] font-bold text-2xl md:text-3xl text-neutral-900 mb-5">Our vision</h1>
-
-        <p className="font-['Albert_Sans'] text-[15px] leading-relaxed text-neutral-500 max-w-2xl">At PrintForge, we believe that 3D printing is revolutionizing the way we create, prototype, and manufacture. Our platform serves as a bridge between designers and makers, enabling the sharing of knowledge and creativity that pushes the boundaries of what's possible with 3D printing.</p>
-
-        <br className="block w-12 border-t border-neutral-300 my-6" />
-        <p className="font-['Albert_Sans'] text-[15px] leading-relaxed text-neutral-500 max-w-2xl">Whether you're a hobbyist looking for your next weekend project, an educator seeking teaching materials, or a professional designer wanting to share your creations, PrintForge provides the tools and community to support your journey in 3D printing.</p>
-        <Image src={footerlogo} alt='footer logo' className="w-9 h-9 opacity-30 mt-10" />
-      </section>
-    </>
-  )
+            <section className="container max-w-3xl px-4 py-8 mx-auto">
+                <div className="prose max-w-none">
+                    <h2 className="mb-4 text-2xl font-semibold">Our Vision</h2>
+                    <p className="mb-4 text-gray-700">
+                        At PrintForge, we believe that 3D printing is
+                        revolutionizing the way we create, prototype, and
+                        manufacture. Our platform serves as a bridge between
+                        designers and makers, enabling the sharing of knowledge
+                        and creativity that pushes the boundaries of what's
+                        possible with 3D printing.
+                    </p>
+                    <p className="text-gray-700">
+                        Whether you're a hobbyist looking for your next weekend
+                        project, an educator seeking teaching materials, or a
+                        professional designer wanting to share your creations,
+                        PrintForge provides the tools and community to support
+                        your journey in 3D printing.
+                    </p>
+                </div>
+            </section>
+        </main>
+    )
 }
-
-export default About
