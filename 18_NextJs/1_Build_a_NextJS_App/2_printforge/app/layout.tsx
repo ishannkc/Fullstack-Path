@@ -1,5 +1,5 @@
 import "./globals.css";
-import type { RootLayoutProps } from "./types/type";
+import type { RootLayoutProps } from "./types";
 import { Albert_Sans, Montserrat_Alternates } from "next/font/google"
 import PFLogoIcon from "@/public/printforge-logo-icon.svg"
 import PFLogo from "@/public/printforge-logo.svg"
