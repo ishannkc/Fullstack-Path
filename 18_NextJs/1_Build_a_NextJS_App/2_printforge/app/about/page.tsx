@@ -1,3 +1,9 @@
+import heroImage from '@/public/hero-image-square.png'
+import stackImg from '@/public/Stack.png'
+import flagImg from '@/public/Flag.png'
+import globeImg from '@/public/GlobeSimple.png'
+
+
 export default function AboutPage() {
     return (
         <main>
@@ -9,7 +15,7 @@ export default function AboutPage() {
                 <div className="grid items-center gap-8 mb-12 md:grid-cols-2">
                     <div className="relative h-[300px] w-full">
                         <img
-                            src="/hero-image-square.png"
+                            src={heroImage.src}
                             alt="PrintForge Community - A group of makers collaborating on 3D printing projects"
                             width="350"
                         />
@@ -43,6 +49,11 @@ export default function AboutPage() {
                     <h2 id="key-features" className="sr-only">Key Features</h2>
                     <div className="grid gap-6 md:gap-0 md:grid-cols-3">
                         <article className="p-6 bg-white">
+                            <img
+                            src={stackImg.src}
+                            alt="PrintForge Community - A group of makers collaborating on 3D printing projects"
+                       
+                        />
                             <h3 className="mb-3 text-xl font-semibold">
                                 100K+ Models
                             </h3>
@@ -53,6 +64,11 @@ export default function AboutPage() {
                             </p>
                         </article>
                         <article className="p-6 bg-white border-gray-400 md:border-x">
+                             <img
+                            src={globeImg.src}
+                            alt="PrintForge Community - A group of makers collaborating on 3D printing projects"
+                           
+                        />
                             <h3 className="mb-3 text-xl font-semibold">
                                 Active Community
                             </h3>
@@ -62,6 +78,11 @@ export default function AboutPage() {
                             </p>
                         </article>
                         <article className="p-6 bg-white">
+                             <img
+                            src={flagImg.src}
+                            alt="PrintForge Community - A group of makers collaborating on 3D printing projects"
+                            
+                        />
                             <h3 className="mb-3 text-xl font-semibold">
                                 Free to Use
                             </h3>

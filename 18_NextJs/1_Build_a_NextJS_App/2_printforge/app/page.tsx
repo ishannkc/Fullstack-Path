@@ -1,3 +1,5 @@
+import heroImg from '@/public/hero-image.png'
+
 export default function Home() {
   return (
     <main>
@@ -23,7 +25,7 @@ export default function Home() {
             </button>
           </div>
         </div>
-        <img src="/hero-image.png" width={350} />
+        <img src={heroImg.src} width={350} />
       </section>
     </main>
   )
