@@ -1,4 +1,5 @@
 import "./globals.css";
+import type { RootLayoutProps } from "./types/type";
 import { Albert_Sans, Montserrat_Alternates } from "next/font/google"
 import PFLogoIcon from "@/public/printforge-logo-icon.svg"
 import PFLogo from "@/public/printforge-logo.svg"
@@ -16,21 +17,9 @@ const montserratAlternates = Montserrat_Alternates({
   variable: "--font-montserrat-alternates"
 })
 
-/**
- * Challenge:
- * Update the header code so our users can more easily navigate between routes.
- * For now, send the "3d Models" link to a non-existant "/3d-models" route,
- * we'll work on creating that page soon.
- * 
- * For the logo images, you can surround the entire `div` containing the images
- * with the Link component.
- */
-
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}:RootLayoutProps ) {
   return (
     <html lang="en">
       <body className={`${albertSans.className} ${montserratAlternates.variable}`}>
