@@ -1,18 +1,12 @@
 import "./globals.css";
 
-
 /**
- * Challenge: Remove the h1 we made and replace it with a <header> component
- * Inside the header, put a `nav` element to represent a sitewide navigation
- * bar that should be shared amongst all the pages of our site.
+ * Challenge: Add the header to the project
  * 
- * For now, put any kind of text content inside the `nav` as a placeholder
- * so we can see that it's working.
- * 
- * You then should be able to manually navigate between the `/` and `/about`
- * routes and see that shared `nav` content between them.
+ * Hint: for the printforge logo(s), use a string src on the `<img />`:
+ * src="/printforge-logo.svg" (Desktop logo)
+ * src="/printforge-logo-icon.svg" (Mobile logo)
  */
-
 
 export default function RootLayout({
   children,
@@ -22,9 +16,26 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <header>
-          <nav>
-            <p>navbarhere</p>
+        <header className="w-full bg-white">
+          <nav className="flex justify-between px-6 py-4">
+            <div className="relative">
+              {/* Desktop logo */}
+              <img
+                src="/printforge-logo.svg"
+                alt="PrintForge Logo"
+                className="w-[200px] h-auto hidden md:block"
+              />
+              {/* Mobile logo */}
+              <img
+                src="/printforge-logo-icon.svg"
+                alt="PrintForge Logo"
+                className="w-[40px] h-auto block md:hidden"
+              />
+            </div>
+            <ul className="flex items-center gap-2.5">
+              <p>3D Models</p>
+              <p>About</p>
+            </ul>
           </nav>
         </header>
         {children}
