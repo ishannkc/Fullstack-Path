@@ -1,4 +1,5 @@
-import heroImg from '@/public/hero-image.png'
+import Link from "next/link"
+import HeroImage from "@/public/hero-image.png"
 
 export default function Home() {
   return (
@@ -17,15 +18,15 @@ export default function Home() {
           </p>
 
           <div className="flex gap-4">
-            <button
-              // href="/3d-models"
+            <Link
+              href="/3d-models"
               className="px-6 py-3 text-black transition duration-100 bg-white border-2 border-black hover:bg-black hover:text-white"
             >
               Browse Models
-            </button>
+            </Link>
           </div>
         </div>
-        <img src={heroImg.src} width={350} />
+        <img src={HeroImage.src} className="w-[350px] h-auto rounded-lg" alt="Hero Image" />
       </section>
     </main>
   )
