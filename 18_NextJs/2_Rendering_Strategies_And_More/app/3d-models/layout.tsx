@@ -16,6 +16,7 @@ export default function ModelsLayout({ children }: { children: ReactNode }) {
             <ul className="flex px-4 py-3 space-x-4 whitespace-nowrap md:flex-col md:p-0 md:space-x-0 md:space-y-3">
               <NavLink
                 href="/3d-models"
+                
               >
                 All
               </NavLink>
