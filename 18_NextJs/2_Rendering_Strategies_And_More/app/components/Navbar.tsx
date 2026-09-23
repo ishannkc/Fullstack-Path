@@ -6,6 +6,7 @@ import PFLogo from "@/public/printforge-logo.svg"
 import { usePathname } from "next/navigation"
 
 export default function Navbar() {
+  // console.log("Navbar: ", `${typeof window === 'undefined' ? 'Server' : 'Client'} component`)
   const pathName = usePathname()
   return (
     <header className="w-full bg-white">
@@ -27,7 +28,7 @@ export default function Navbar() {
           </div>
         </Link>
        <ul className="flex items-center gap-2.5">
-  <NavLink href="/3d-models" isActive = {pathName === '/3d-models'}>3D Models</NavLink>
+  <NavLink href="/3d-models" isActive = {pathName.startsWith( '/3d-models')}>3D Models</NavLink>
   <NavLink href="/about" isActive = {pathName === '/about'}>About</NavLink>
 </ul>
       </nav>

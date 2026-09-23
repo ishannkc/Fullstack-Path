@@ -2,6 +2,7 @@ import Link from "next/link"
 import type { NavLinkProps } from "@/app/types"
 
 export default function NavLink({ href, children, isActive }: NavLinkProps) {
+  //  console.log("Navlink: ", `${typeof window === 'undefined' ? 'Server' : 'Client'} component`)
   return (
     <li className="text-sm uppercase">
       <Link
