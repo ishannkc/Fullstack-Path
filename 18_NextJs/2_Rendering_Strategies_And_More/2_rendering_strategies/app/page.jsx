@@ -1,8 +1,18 @@
+export const dynamic = 'force-dynamic'
+
 async function getCatFact() {
     return {
         fact: "Cats step with both left legs, then both right legs when they walk or run."
     }
 }
+
+/**
+ * Challenge: manually change this page to dynamic
+ * 
+ * 1. Add `export const dynamic = "force-dynamic"` to the
+ *    top of the file.
+ * 2. Do `npm run build` again and look carefully at the output.
+ */
 
 export default async function Home() {
     const catFact = await getCatFact()
