@@ -1,0 +1,425 @@
+/* [next]/internal/font/google/montserrat_alternates_640ae0f3.module.css [app-client] (css) */
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url("../media/23844be22493d72d-s.1tvmhy8dqro2c.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url("../media/f294fc2b98d3587e-s.1erzwcboc97o_.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url("../media/fb64eac565e9deef-s.44byrfkgew19i.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url("../media/351e533e3f5fd980-s.3otkzbdi7kp75.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url("../media/2c14ef3b1730a370-s.p.1y-u99lyovssp.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("../media/cbb64249137f57ae-s.0kwty-qvu3ugg.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("../media/e2b44515b26cce8a-s.150ur4z13y6dv.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("../media/5c88b14f00f1fc23-s.43wbx3_cj4bun.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("../media/97ee629860d4f69a-s.39j87r0_f-i0x.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("../media/e1236bfba9445d2b-s.p.2zfaosrsuj8cn.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../media/fd63e912bb2661b4-s.1je2baipkljvo.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../media/a9488df579a30d17-s.1rm4u8j64sihv.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../media/9f256120a5144b1f-s.2x3--fgexh-it.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../media/3c3af7dfde2476bf-s.0qh1-ltnqerv4.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../media/47185047d9bf99cc-s.p.3tve0-h1wm2_1.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../media/2c9a7e7154980414-s.3dbknc77hm5ew.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../media/7f2f602e79c3d496-s.2bx0al42n1uj1.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../media/26b7125f820061d2-s.3e-5cwak-mbyn.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../media/d4d5efac6dcb38aa-s.3caltqco8lek4.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../media/a3b21dc8e8180cb3-s.p.2swgznpalipna.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../media/50b9551b397d1ae2-s.2l8lkhzs8txn8.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../media/3551a0a303835ce8-s.1_q63kroh9wto.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../media/741701764a30f768-s.30ntsrfdq4fmm.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../media/515fcd3d189fe9b4-s.1htds0ayl20ce.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../media/9c25569e5bfeaac2-s.p.1q7c359k5hoju.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../media/1bc896cf5dd4ab4b-s.066y2_k6_xdvg.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../media/d3ed7f8661f21829-s.2quogzefn0jgn.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../media/fadc745abde5c7ed-s.3bygi3bebzo2t.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../media/106829e590cf9886-s.44uov5gouw33d.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../media/a6fa2da6a1aa1b4a-s.p.3z2ms7nf6-j79.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../media/a6f59e62432486ff-s.0p8-zveu5myeb.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../media/6acd90229cc24aa2-s.0vcbain68beeh.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../media/3cc20422906725df-s.1751twm8xw7ft.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../media/05803281912ea8e4-s.23v4yket40-25.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../media/b66541dc5358997a-s.p.4599e2l3m1e_q.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../media/fe7cc26482dbeafd-s.07jcxxb-vz050.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../media/aa0a8e51deac2467-s.3rz9zv57j---m.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../media/160f448d7d577067-s.0d7v_nmd5epuj.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../media/d59236fd70333aa5-s.3wc2dg1zrggly.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../media/96b1e74d4610abd3-s.p.2shy5md5qfnxy.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../media/2b380c6fdf12448b-s.0uvq-5eookk_2.woff2") format("woff2");
+  unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../media/a10ba097d38d674c-s.3eqwwz98rkm5a.woff2") format("woff2");
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../media/462c0d7972da6e2a-s.241v-vc6ds263.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../media/c91f77144bfd4648-s.27jctio_xozrk.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Montserrat Alternates;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../media/73dad0f38d33c0e8-s.p.3bed83yqzwbcw.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Montserrat Alternates Fallback;
+  src: local(Arial);
+  ascent-override: 83.96%;
+  descent-override: 21.77%;
+  line-gap-override: 0.0%;
+  size-adjust: 115.3%;
+}
+
+.montserrat_alternates_640ae0f3-module__zROHMq__className {
+  font-family: Montserrat Alternates, Montserrat Alternates Fallback;
+  font-style: normal;
+}
+
+.montserrat_alternates_640ae0f3-module__zROHMq__variable {
+  --font-montserrat-alternates: "Montserrat Alternates", "Montserrat Alternates Fallback";
+}
+
+/*# sourceMappingURL=%5Bnext%5D_internal_font_google_montserrat_alternates_640ae0f3_module_css_1igg3k2._.single.css.map*/
