@@ -4,19 +4,12 @@ async function getCatFacts() {
     return data.data
 }
 
-export default async function Home() {
+export default async function Home({searchParams}) {
+    const {search} = await searchParams
     const catFacts = await getCatFacts()
 
-    /**
-     * Challenge:
-     * 
-     * Add a `form` element below the `h1` that has a single
-     * `input` element (type="text"). Give it a `name` property
-     * of something like "search" or "query", and a placeholder
-     * 
-     * Then, type something into the input and hit enter.
-     * Check what happens with the page and the URL.
-     */
+    const filteredFacts = search ? catFacts.filter(obj => obj.fact.toLowerCase().includes(search.toLowerCase())) : catFacts
+
 
     return (
         <div className="page">
@@ -26,10 +19,14 @@ export default async function Home() {
                 {/** search form here */}
 
                 <form action="">
-                    <input type="text" name="search"/>
+                    <input type="text" name="search" defaultValue={search} 
+                    id="cat-fact-query"
+                    placeholder="Search cat facts..."
+                        className="search-input"
+                    />
                 </form>
                 <div className="facts-list">
-                    {catFacts.map((fact, index) => (
+                    {filteredFacts.map((fact, index) => (
                         <div key={index} className="fact-card">
                             <p className="fact-text">{fact.fact}</p>
                         </div>
