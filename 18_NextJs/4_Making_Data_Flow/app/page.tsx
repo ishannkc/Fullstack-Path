@@ -1,12 +1,19 @@
+import Image from 'next/image';
 import Link from 'next/link'
 
 /*  
-CHALLENGE - 3D Models Page
-- Create a `/3d-models` page and route  
-- Render an `<h1>` element on the page
-  
-DOCS: 
-- https://nextjs.org/docs/app/getting-started/layouts-and-pages#creating-a-nested-route
+CHALLENGE - Next Image Component  
+- Replace all `<img>` elements with Next’s `Image` component
+- Add `width` and `height` props to each image
+	- Home - `/page.tsx` (1206x1201)
+	- About - `/about/page.tsx`  (724x724)
+	- Single - `/3d-models/[id]/page.tsx` (500x500)
+	- `ModelCard.tsx` (300x300)
+	- `Navbar.tsx` Logo (200x42)
+	- `Navbar.tsx` Logo Icon (40x35)
+	  
+DOCS:
+- https://nextjs.org/docs/app/getting-started/images
 */
 
 export default function Home() {
@@ -34,7 +41,10 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <img src="/img/hero-image.png" className="w-[350px] h-auto rounded-lg" alt="Hero Image"/>
+        <Image src="/img/hero-image.png" className="w-[350px] h-auto rounded-lg" alt="Hero Image"
+                width={1206}
+                height={1201}
+        />
       </section>
     </main>
   );

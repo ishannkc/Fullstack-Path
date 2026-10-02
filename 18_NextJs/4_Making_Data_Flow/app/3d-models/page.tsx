@@ -1,24 +1,21 @@
-/*
-CHALLENGE - 3D Models Home Page
-- Extract the following components from `3d-models.html`:
-  - `SearchForm`
-  - `ModelCard` (don't forget about any Links!)
-  - `ModelsGrid`
-- Render them in `3d-models/page.tsx`
-  
-DOCS:
-- https://react.dev/learn/your-first-component#defining-a-component
-*/
-
-import ModelCard from "@/components/ModelCard";
-import ModelGrid from "@/components/ModelGrid";
-import SearchForm from "@/components/SearchForm";
+import SearchForm from '@/components/SearchForm'
+import ModelsGrid from '@/components/ModelsGrid'
 
 export default function ModelsPage(){
   return (
-        <>
-            <SearchForm/>
-            <ModelGrid/>
-        </>
+    <div>
+      <SearchForm/>
+      <ModelsGrid/>
+    </div>
   )
 }
+
+/*
+CHALLENGE - 3D Models Category Page
+- Create `app/3d-models/categories/[categorySlug]/page.tsx`
+- Render a `ModelGrid` on the page
+  
+DOCS:
+- https://nextjs.org/docs/app/getting-started/layouts-and-pages#nesting-layouts
+- https://nextjs.org/docs/app/getting-started/layouts-and-pages#creating-a-dynamic-segment
+*/

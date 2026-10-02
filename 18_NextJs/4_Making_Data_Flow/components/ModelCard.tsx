@@ -1,6 +1,5 @@
 import Link from 'next/link'
-import React from 'react'
-
+import Image from 'next/image'
 function ModelCard() {
   return (
     <Link
@@ -10,10 +9,12 @@ function ModelCard() {
             <div className="overflow-hidden transition-shadow bg-white rounded-lg shadow-md hover:shadow-lg"
                  role="article">
               <div className="relative aspect-square">
-                <img
+                <Image
                   src="/img/placeholder.png"
                   alt="Articulated Dragon"
                   className="absolute inset-0 object-cover w-full h-full"
+                  width={300}
+                  height={300}
                 />
               </div>
               <div className="p-4">
