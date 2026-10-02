@@ -1,9 +1,9 @@
 import Link from 'next/link'
 
 /*  
-CHALLENGE - About Page
-- Create `app/about/page.tsx`  
-- Copy the contents of the `<main>` element from `about.html` into the page
+CHALLENGE - 3D Models Page
+- Create a `/3d-models` page and route  
+- Render an `<h1>` element on the page
   
 DOCS: 
 - https://nextjs.org/docs/app/getting-started/layouts-and-pages#creating-a-nested-route
