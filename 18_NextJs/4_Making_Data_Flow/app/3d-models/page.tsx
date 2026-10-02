@@ -18,9 +18,7 @@ export default function ModelsPage(){
   return (
         <>
             <SearchForm/>
-            <ModelGrid>
-                <ModelCard/>
-            </ModelGrid>
+            <ModelGrid/>
         </>
   )
 }
