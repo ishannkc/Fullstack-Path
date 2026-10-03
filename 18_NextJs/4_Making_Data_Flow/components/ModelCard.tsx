@@ -1,16 +1,17 @@
 import Link from 'next/link'
 import Image from 'next/image'
-function ModelCard() {
+import { ModelCardProps } from '@/types'
+function ModelCard({modelCard }:ModelCardProps) {
   return (
     <Link
-            href='/3d-models/1'
+            href={`/3d-models/${modelCard.id}`}
             className="block group hover:shadow-[0_5px_12px_rgba(0,0,0,0.1)] hover:-translate-y-[3px] transition-all"
           >
             <div className="overflow-hidden transition-shadow bg-white rounded-lg shadow-md hover:shadow-lg"
                  role="article">
               <div className="relative aspect-square">
                 <Image
-                  src="/img/placeholder.png"
+                  src={modelCard.image}
                   alt="Articulated Dragon"
                   className="absolute inset-0 object-cover w-full h-full"
                   width={300}
@@ -20,20 +21,20 @@ function ModelCard() {
               <div className="p-4">
                 <div className="mb-4">
                   <h2 className="text-xl font-semibold text-gray-800 line-clamp-2 leading-tight">
-                    Articulated Dragon
+                    {modelCard.name}
                   </h2>
                 </div>
                 <p className="text-gray-800 text-sm line-clamp-2 min-h-[2.5rem] leading-[1.25rem]">
-                  A detailed dragon model with movable joints and wings
+                {modelCard.description}
                 </p>
                 <div className="mt-2">
                   <span
                     className="inline-block bg-transparent border border-gray-400 rounded-full px-3 py-1 text-sm text-gray-800">
-                      Toys & Games
+                      {modelCard.description}
                   </span>
                 </div>
                 <div className="flex items-center mt-2 text-gray-600">
-                  <span>&hearts; 1847</span>
+                  <span>&hearts; {modelCard.likes}</span>
                 </div>
               </div>
             </div>

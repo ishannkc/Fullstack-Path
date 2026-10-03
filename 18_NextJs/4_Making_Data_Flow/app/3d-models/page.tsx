@@ -1,21 +1,25 @@
 import SearchForm from '@/components/SearchForm'
 import ModelsGrid from '@/components/ModelsGrid'
+import { getModels } from '@/lib/models'
+import { ModelProps } from '@/types'
 
-export default function ModelsPage(){
+export default async function ModelsPage(){
+  const models:ModelProps[] = await getModels()
   return (
     <div>
       <SearchForm/>
-      <ModelsGrid/>
+      <ModelsGrid models = {models}/>
     </div>
   )
 }
 
 /*
-CHALLENGE - 3D Models Category Page
-- Create `app/3d-models/categories/[categorySlug]/page.tsx`
-- Render a `ModelGrid` on the page
-  
-DOCS:
-- https://nextjs.org/docs/app/getting-started/layouts-and-pages#nesting-layouts
-- https://nextjs.org/docs/app/getting-started/layouts-and-pages#creating-a-dynamic-segment
+CHALLENGE - Use `getModels()` to start wiring model data into the app.
+
+1. Import `getModels` from `@/lib/models`
+2. Fetch the models in the page (remember to await!)
+3. Pass them into `ModelsGrid` (accept and type the prop)
+4. Inside `ModelsGrid`, map over the models and render a `ModelCard` for each one
+
+You do not need to worry about every `ModelCard` detail just yet — the goal here is 52 of the same Articulated Dragon ModelCards
 */
