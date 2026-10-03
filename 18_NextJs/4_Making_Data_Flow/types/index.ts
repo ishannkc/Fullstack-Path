@@ -4,3 +4,8 @@ export type NavLinkProps = {
     href: string
     children: ReactNode
 }
+
+export type CategoryProps = {
+    name: string
+    slug: string
+}
