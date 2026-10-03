@@ -1,18 +1,20 @@
-import ModelCard from './ModelCard'
-import type { ModelGridProps } from '@/types'
+import ModelCard from '@/components/ModelCard'
+import type { Model } from '@/types'
 
-
-function ModelGrid({models}:ModelGridProps) {
+export default function ModelsGrid({models}:{models:Model[]}){
   return (
-        <div className="container px-4 py-8 mx-auto">
+    <div className="container px-4 py-8 mx-auto">
       <h1 className="mb-8 text-3xl font-bold">3D Models</h1>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        
         {models.map((model)=>(
-          <ModelCard key={model.id} modelCard={model}/>
+          <ModelCard
+            key={model.id}
+            model={model}
+          />
         ))}
-         </div>
+
+      </div>
     </div>
   )
 }
-
-export default ModelGrid

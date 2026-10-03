@@ -1,21 +1,11 @@
 import NavLink from '@/components/NavLink'
-import { getCategories } from '@/lib/categories'
-import { CategoryProps } from '@/types'
+import {getCategories} from '@/lib/categories'
+import type { Category } from '@/types'
 
 export default async function CategoriesNav(){
 
-  const categories:CategoryProps[] = await getCategories()
+  const categories:Category[] = await getCategories()
 
-    /*
-  CHALLENGE - Dynamically render all category links
-
-  1. Map over `categories`  
-  2. Use the existing 3D Printer NavLink as a template
-    (Leave the "All" NavLink in tact)
-  3. Dynamically set the `href`, `key`, and content  
-    
-  Ignore any type warnings for now
-  */
   return (
     <aside
       className="sticky top-0 z-10 w-full bg-white border-b border-gray-200 md:fixed md:w-64 md:top-1/2 md:-translate-y-1/2 md:border-none">
@@ -24,9 +14,14 @@ export default async function CategoriesNav(){
           <ul className="flex px-4 py-3 whitespace-nowrap md:flex-col md:p-0 md:space-x-0 md:space-y-3">
             
             <NavLink href="/3d-models">All</NavLink>
-
-            {categories.map((category:CategoryProps)=>(
-              <NavLink href={`/3d-models/categories/${category.slug}`}>{category.name}</NavLink>
+            
+            {categories.map((category)=>(
+              <NavLink 
+                href={`/3d-models/categories/${category.slug}`}
+                key={category.slug}
+              >
+                {category.name}
+              </NavLink>
             ))}
 
           </ul>
