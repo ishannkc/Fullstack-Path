@@ -1,10 +1,13 @@
 import ModelGrid from '@/components/ModelsGrid'
-import React from 'react'
+import { getModelsByCategory } from '@/lib/models'
 
-function CategoryPage() {
-  return (
-            <ModelGrid/>    
-)
+export default async function CategoryPage({
+  params,
+}: {
+  params: Promise<{ categorySlug: string }>
+}) {
+  const { categorySlug } = await params
+  const models = await getModelsByCategory(categorySlug)
+
+  return <ModelGrid models={models} />
 }
-
-export default CategoryPage

@@ -9,3 +9,13 @@ export async function getModels(){
         await db.close()
     }
 }
+
+export async function getModelsByCategory(slug: string){
+    const db = await getDBConnection()
+
+    try{
+        return await db.all("SELECT * FROM models WHERE category = ?", [slug])
+    } finally{
+        await db.close()
+    }
+}
