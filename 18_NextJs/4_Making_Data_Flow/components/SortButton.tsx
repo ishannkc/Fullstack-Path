@@ -7,9 +7,17 @@ function SortButton({children, sortType}:{children:ReactNode, sortType:string}) 
     const router = useRouter()
     const searchParams = useSearchParams()
     const isActive = searchParams.get('sort') === sortType
-
+/*  
+  CHALLENGE  
+  Inside `handleSort()`
+  1. Use `urlSearchParams.set()` to set the `sort` parameter  
+  2. Update the `url` variable so it uses the full updated query string  
+  3. Make sure any existing parameters, like `search`, stay in the URL  
+  */
     function handleSort(sortType:string){
-        const url = `${pathname}?sort=${sortType}`
+        const urlSearchParams = new URLSearchParams(searchParams.toString())
+        urlSearchParams.set('sort', `${sortType}`)
+        const url = `${pathname}?${urlSearchParams}`
         router.push(url)
     }
   return (
