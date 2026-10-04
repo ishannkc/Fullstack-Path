@@ -1,29 +1,37 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-/*  
-CHALLENGE - Active NavLink  
-- Turn `NavLink.tsx` into a client component  
-- Use the `usePathname` hook to get the current route  
-- Compare the current route with the link’s `href`  
-  (Hint: some routes might include additional segments, like `/3d-models/123`)
-- If applicable, apply the class `text-orange-400` to style the active link 
+import {usePathname} from 'next/navigation'
 
-DOCS: https://nextjs.org/docs/app/api-reference/functions/use-pathname
+/*  
+CHALLENGE - Fix the "All" link active state
+  
+Right now, the "All" link is always marked as active.ß
+  
+We need a way for some links to only be active on an exact match,
+while others can stay active for nested routes.
+  
+Update `NavLink` so that it can handle both of these cases.
+  
+Then, use that behaviour to fix the "All" link.
+
+// Hint: not every link should use the same "active" check
 */
 
-export default function NavLink({href, children}:{
+
+export default function NavLink({href, children, exact}:{
   href:string,
   children:React.ReactNode
- 
+  exact?:boolean
 }){
-      const pathname = usePathname()
+
+  const pathname = usePathname()
+  const isActive = exact ? pathname === href : pathname.startsWith(href)
+
   return (
     <li className="text-sm uppercase">
-      <Link className={`px-4 py-2 transition-colors rounded-md cursor-pointer hover:text-orange-400 ${pathname.startsWith(href) ? 'text-orange-400' : 'text-gray-700'}`}
-        href={href}
-        >{children}</Link>
+      <Link className={`px-4 py-2 transition-colors rounded-md cursor-pointer hover:text-orange-400 ${isActive ? 'text-orange-400' : 'text-gray-700'}`}
+        href={href}>{children}</Link>
     </li>
   )
 }
