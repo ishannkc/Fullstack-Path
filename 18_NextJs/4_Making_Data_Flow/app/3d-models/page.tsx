@@ -17,8 +17,9 @@ export default async function ModelsPage({searchParams}:{
   searchParams: Promise<{search:string}>
 }){
 
+  
+  const search  = (await searchParams).search?.toLowerCase() || ''
   const models = await getModels(search)
-  const {search}  = (await searchParams).search?.toLowerCase() || ''
 
   return (
     <div>
