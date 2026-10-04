@@ -1,14 +1,18 @@
 import { getDBConnection } from '@/lib/db'
 
 /*  
-CHALLENGE - Add search filtering to getModels()  
+CHALLENGE - Search by name OR description  
   
-If a search term exists:  
-- Update the `sql` string to include a WHERE clause using LIKE  
-- Add the corresponding value to the `placeholders` array  
-- Make sure `db.all()` uses both the final SQL string and the placeholders
-  (Hint: check getModelsByCategorySlug if you need a reference)  
-*/
+Update the `getModels()` function so that:  
+- The search checks both `name` and `description`  
+- The SQL uses the `OR` keyword  
+- You add the correct number of values to the `placeholders` array  
+  
+Searching for:  
+- "dragon" should return 2 models  
+- "costume" should return 5 models  
+- "fantasy" should return 4 models  
+*/ 
 
 export async function getModels(search?:string){
   const db = await getDBConnection()
@@ -17,8 +21,8 @@ export async function getModels(search?:string){
   const placeholders = []
 
   if(search){
-    sql += " WHERE name LIKE ?"
-    placeholders.push(`%${search}%`)
+    sql += " WHERE name LIKE ? OR description LIKE ?"
+    placeholders.push(`%${search}%`, `%${search}%`)
   }
   try {
     return await db.all(sql, placeholders)
