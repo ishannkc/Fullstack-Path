@@ -20,7 +20,7 @@ export default async function ModelsPage({searchParams}:{
 
   const search = (await searchParams).search?.toLowerCase() || ''
   const sort = (await searchParams).sort?.toLowerCase() || ''
-  const models = await getModels(search, sort)
+  const models = await getModels({search, sort})
   
   return (
     <div>

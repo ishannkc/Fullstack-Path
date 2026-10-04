@@ -16,7 +16,7 @@ You’ll need to:
 For now, don’t worry about handling both search and category at the same time.
 */
 
-export async function getModels(search?:string, sort?:string, categorySlug?:string){
+export async function getModels({search, sort, categorySlug}:{search?:string, sort?:string, categorySlug?:string}){
   const db = await getDBConnection()
 
   let sql = "SELECT * FROM models"

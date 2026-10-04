@@ -28,7 +28,7 @@ export default async function CategoryPage({params,searchParams}:{
 }){
   const {categorySlug} = await params
   const sort = (await searchParams).sort?.toLowerCase() || ''
-  const category = await getModels(categorySlug, sort)
+  const category = await getModels({categorySlug, sort})
   const title = await getCategoryBySlug(categorySlug)
   
   return (
