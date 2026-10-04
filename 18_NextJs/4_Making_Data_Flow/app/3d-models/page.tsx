@@ -1,7 +1,7 @@
 import SearchForm from '@/components/SearchForm'
 import ModelsGrid from '@/components/ModelsGrid'
 
-import {getModels} from '@/lib/models'
+import { getModels } from '@/lib/models'
 
 /*
 CHALLENGE - grab the `search` query using `searchParams`
@@ -17,7 +17,7 @@ export default async function ModelsPage({searchParams}:{
   searchParams: Promise<{search:string}>
 }){
 
-  const models = await getModels()
+  const models = await getModels(search)
   const {search}  = (await searchParams).search?.toLowerCase() || ''
 
   return (
