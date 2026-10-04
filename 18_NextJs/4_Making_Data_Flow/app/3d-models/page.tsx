@@ -3,9 +3,22 @@ import ModelsGrid from '@/components/ModelsGrid'
 
 import {getModels} from '@/lib/models'
 
-export default async function ModelsPage(){
+/*
+CHALLENGE - grab the `search` query using `searchParams`
+1. Type `searchParams` 
+   (remember, there might not be any parameters)
+2. Use `searchParams` to get and store the `search` query (if it exists).
+   (If it doesn't exist, `search` should be an empty string)
+
+DOCS: https://nextjs.org/docs/app/api-reference/file-conventions/page#searchparams-optional
+*/
+
+export default async function ModelsPage({searchParams}:{
+  searchParams: Promise<{search:string}>
+}){
 
   const models = await getModels()
+  const {search}  = (await searchParams).search?.toLowerCase() || ''
 
   return (
     <div>
