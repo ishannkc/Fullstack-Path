@@ -1,20 +1,19 @@
 import { getDBConnection } from '@/lib/db'
 
 /*  
-CHALLENGE - Search by name OR description  
-  
-Update the `getModels()` function so that:  
-- The search checks both `name` and `description`  
-- The SQL uses the `OR` keyword  
-- You add the correct number of values to the `placeholders` array  
-  
-Searching for:  
-- "dragon" should return 2 models  
-- "costume" should return 5 models  
-- "fantasy" should return 4 models  
-*/ 
+CHALLENGE  
+Use the `sort` parameter to control how your models are ordered
 
-export async function getModels(search?:string){
+- "alpha"   → ORDER BY name ASC  
+- "popular" → ORDER BY likes DESC  
+- "recent"  → ORDER BY dateAdded DESC  
+
+You’ll need to conditionally add an `ORDER BY` clause to your SQL string.
+
+Make sure it comes after any existing `WHERE` clause.
+*/
+
+export async function getModels(search?:string, sort?:string){
   const db = await getDBConnection()
 
   let sql = "SELECT * FROM models"
@@ -23,6 +22,15 @@ export async function getModels(search?:string){
   if(search){
     sql += " WHERE name LIKE ? OR description LIKE ?"
     placeholders.push(`%${search}%`, `%${search}%`)
+  }
+  if(sort === 'a-z'){
+    sql += " ORDER BY name ASC"
+  }
+  if(sort === 'popular'){
+    sql += " ORDER BY likes DESC"
+  }
+  if(sort === 'recent'){
+    sql += " ORDER BY dateAdded DESC"
   }
   try {
     return await db.all(sql, placeholders)
