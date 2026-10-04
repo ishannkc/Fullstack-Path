@@ -1,23 +1,25 @@
+import SortButton from '@/components/SortButton'
+
 /*  
 CHALLENGE  
-- Create a <SortButton /> component  
-- Move the existing <button> into that component  
-- Use `children` so each button can display different text  
-- Replace the three buttons with your new <SortButton /> component  
-*/
+Update the buttons so each one pushes a different sort value:
 
-import SortButton from "./SortButton";
+- A-Z → sort=alpha  
+- Popular → sort=popular  
+- Most Recent → sort=recent  
+
+You can pass the sort value into your handler however you like
+*/
 
 export default function SortControls() {
   return (
     <div className="flex items-center gap-2">
       <span className="text-sm text-gray-600">Sort by:</span>
 
-      <SortButton>A-Z</SortButton>
-
-      <SortButton>Popular</SortButton>
-
-      <SortButton>Most Recent</SortButton>
+      <SortButton sortType='a-z'>A-Z</SortButton>
+      <SortButton sortType='popular'>Popular</SortButton>
+      <SortButton sortType='recent'>Recent</SortButton>
+      
 
     </div>
   )

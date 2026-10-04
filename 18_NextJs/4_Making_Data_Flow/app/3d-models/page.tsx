@@ -2,6 +2,7 @@ import SearchForm from '@/components/SearchForm'
 import ModelsGrid from '@/components/ModelsGrid'
 
 import {getModels} from '@/lib/models'
+import SortControls from '@/components/SortControls'
 
 
 export default async function ModelsPage({searchParams}:{
@@ -14,6 +15,7 @@ export default async function ModelsPage({searchParams}:{
   return (
     <div>
       <SearchForm search = {search}/>
+      <SortControls/>
       <ModelsGrid 
       search = {search}
       models={models}/>
