@@ -1,10 +1,29 @@
 import ModelCard from '@/components/ModelCard'
-import type { Model } from '@/types'
+import type {Model} from '@/types'
 
-export default function ModelsGrid({models}:{models:Model[]}){
+/*
+CHALLENGE - Show the current category name in the page title
+
+Right now, the heading always says "3D Models". Your task is to update it so category pages show the current category name instead.
+
+1. In `lib/categories.ts`, write a new `getCategoryBySlug()` function
+   - It should take a `categorySlug`
+   - It should return a single category where the `slug` matches
+
+2. In `3d-models/categories/[categorySlug]/page.tsx`
+   - Call `getCategoryBySlug()`
+   - Pass the category name into `ModelsGrid`
+
+3. In `ModelsGrid.tsx`
+   - Accept an optional `categoryName` prop
+   - Use it for the heading
+   - If there is no `categoryName`, fall back to "3D Models"
+*/
+
+export default function ModelsGrid({models, categoryName}:{models:Model[], categoryName?: string}){
   return (
     <div className="container px-4 py-8 mx-auto">
-      <h1 className="mb-8 text-3xl font-bold">3D Models</h1>
+      <h1 className="mb-8 text-3xl font-bold">{categoryName ? `${categoryName}`: '3D Models'}</h1>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         
         {models.map((model)=>(

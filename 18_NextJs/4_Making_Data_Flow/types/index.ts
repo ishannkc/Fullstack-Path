@@ -5,7 +5,8 @@ export type Model = {
   likes: number,
   image: string,
   category: string,
-  dateAdded: string
+  dateAdded: string,
+  categoryName?:string
 }
 
 export type Category = {

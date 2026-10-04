@@ -1,4 +1,5 @@
 import ModelsGrid from '@/components/ModelsGrid'
+import { getCategoryBySlug } from '@/lib/categories'
 import {getModelsByCategorySlug} from '@/lib/models'
 
 /*  
@@ -21,8 +22,11 @@ export default async function CategoryPage({params,}:{
 }){
   const {categorySlug} = await params
   const category = await getModelsByCategorySlug(categorySlug)
+  const title = await getCategoryBySlug(categorySlug)
   
   return (
-    <ModelsGrid models={category} />
+    <ModelsGrid 
+    categoryName = {title.name}
+    models={category} />
   )
 }
