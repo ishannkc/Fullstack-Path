@@ -2,26 +2,32 @@ import ModelsGrid from '@/components/ModelsGrid'
 import { getCategoryBySlug } from '@/lib/categories'
 import {getModelsByCategorySlug} from '@/lib/models'
 
-/*  
-CHALLENGE - Use the dynamic route param to load the correct category models.  
-  
-1. Type the `params` prop (which is a Promise) so it contains:  
-- categorySlug: string  
-  
-2. Await `params` and destructure the `categorySlug`.  
-  
-3. Use `getModelsByCategorySlug()` to get the models for that category.  
-  
-4. Pass the result into `ModelsGrid`.  
-   
-DOCS: https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes
+/*
+CHALLENGE — Add sorting to category pages
+
+Update `getModelsByCategorySlug()` so that the sort buttons work here too.
+
+You’ll need to:
+
+In `page.tsx`:
+1. Extract `sort` from the URL
+2. Pass `sort` into `getModelsByCategorySlug()`
+
+In `getModelsByCategorySlug()`:
+1. Accept a `sort` parameter
+2. Add an `ORDER BY` clause based on that value
+3. Make sure it works alongside the existing `WHERE` clause
+
+Hint:
+We’ve already done this in `getModels()` and in the `/3d-models` page — feel free to refer back!
 */
 
-export default async function CategoryPage({params,}:{
-  params:Promise <{categorySlug:string}>
+export default async function CategoryPage({params,searchParams}:{
+  params:Promise <{categorySlug:string}>, searchParams: Promise<{sort?:string}>
 }){
   const {categorySlug} = await params
-  const category = await getModelsByCategorySlug(categorySlug)
+  const sort = (await searchParams).sort?.toLowerCase() || ''
+  const category = await getModelsByCategorySlug(categorySlug, sort)
   const title = await getCategoryBySlug(categorySlug)
   
   return (
