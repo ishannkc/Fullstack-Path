@@ -1,27 +1,18 @@
 import ModelCard from '@/components/ModelCard'
 import type {Model} from '@/types'
 import SortControls from './SortControls'
+import LoadingUI from './LoadingUI'
 
 /*
-CHALLENGE - Show the current category name in the page title
-
-Right now, the heading always says "3D Models". Your task is to update it so category pages show the current category name instead.
-
-1. In `lib/categories.ts`, write a new `getCategoryBySlug()` function
-   - It should take a `categorySlug`
-   - It should return a single category where the `slug` matches
-
-2. In `3d-models/categories/[categorySlug]/page.tsx`
-   - Call `getCategoryBySlug()`
-   - Pass the category name into `ModelsGrid`
-
-3. In `ModelsGrid.tsx`
-   - Accept an optional `categoryName` prop
-   - Use it for the heading
-   - If there is no `categoryName`, fall back to "3D Models"
+CHALLENGE - Use isPending inside ModelsGrid
+1. Accept and type the isPending prop (it's a boolean)
+2. Import the LoadingUI component
+3. Use isPending to decide what to render:
+   - If isPending is true, show LoadingUI saying "Loading models..."
+   - If isPending is false, grid of ModelCards
 */
 
-export default function ModelsGrid({models, categoryName, search}:{models:Model[], categoryName?: string, search?:string}){
+export default function ModelsGrid({models, categoryName, search, isPending}:{models:Model[], categoryName?: string, search?:string, isPending?:boolean}){
   let title = '3D Models'
   if(categoryName)
     title = categoryName
@@ -35,12 +26,16 @@ export default function ModelsGrid({models, categoryName, search}:{models:Model[
       </div>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         
-        {models.map((model)=>(
+
+        {isPending ? <LoadingUI>Loading models...</LoadingUI> : 
+        models.map((model)=>(
           <ModelCard
             key={model.id}
             model={model}
           />
-        ))}
+        ))
+        }
+      
 
       </div>
     </div>

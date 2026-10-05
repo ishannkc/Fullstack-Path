@@ -41,7 +41,9 @@ export default function ModelsBrowser({search, models, categoryName}:{
   return (
     <div>
       <SearchForm search={search}/>
-      <ModelsGrid search={search} models={models}/>
+      <ModelsGrid 
+      isPending = {isPending}
+      search={search} models={models}/>
     </div>
   )
 }
