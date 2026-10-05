@@ -23,7 +23,7 @@ export async function getModels({search, sort, categorySlug}:{search?:string, so
   if(search || categorySlug){
     const where = []
      if(search){
-    where.push( "(name LIKE ? OR description LIKE ?)")
+    where.push( "name LIKE ? OR description LIKE ?")
     placeholders.push(`%${search}%`, `%${search}%`)
   }
      if(categorySlug){
@@ -33,9 +33,6 @@ export async function getModels({search, sort, categorySlug}:{search?:string, so
     sql += " WHERE " + where.join(' AND ')
   }
  
-
- 
-
   if(sort === 'a-z'){
     sql += " ORDER BY name ASC"
   }
