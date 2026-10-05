@@ -15,7 +15,9 @@ export default function ModelsBrowser({search, models, categoryName}:{
 
   return (
     <div>
-      <SearchForm search={search}/>
+      <SearchForm 
+      startTransition = {startTransition}
+      search={search}/>
       <ModelsGrid 
       categoryName={categoryName}
       isPending = {isPending}
