@@ -1,15 +1,14 @@
-import Image from 'next/image'
+import LoadingUI from '@/components/LoadingUI'
+
 export default function ModelsLoading() {  
   return (  
-    <main>  
-      <h1 className="font-bold text-2xl text-orange-400 text-center mb-4">Loading models...</h1>  
-      <Image
-        src="/img/spinner.svg"  
-        alt="Loading..."  
-        width={100}  
-        height={100}  
-        className="w-20 h-20 mx-auto"  
-      />  
-    </main>
+   <LoadingUI>Loading models...</LoadingUI>
   )  
 }
+
+/*
+CHALLENGE - Create LoadingUI Component
+- Create new `LoadingUI.tsx` component using existing `main` element
+- Use `{children}` to customise and dynamically render `h1` text
+- Replace existing content in `loading.tsx` with this new Component
+*/
