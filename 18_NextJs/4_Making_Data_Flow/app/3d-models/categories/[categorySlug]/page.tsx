@@ -1,3 +1,4 @@
+import ModelsBrowser from '@/components/ModelsBrowser'
 import ModelsGrid from '@/components/ModelsGrid'
 import { getCategoryBySlug } from '@/lib/categories'
 import { getModels } from '@/lib/models'
@@ -32,7 +33,7 @@ export default async function CategoryPage({params,searchParams}:{
   const title = await getCategoryBySlug(categorySlug)
   
   return (
-    <ModelsGrid 
+    <ModelsBrowser
     categoryName = {title.name}
     models={category} />
   )

@@ -2,6 +2,7 @@ import SearchForm from '@/components/SearchForm'
 import ModelsGrid from '@/components/ModelsGrid'
 
 import {getModels} from '@/lib/models'
+import ModelsBrowser from '@/components/ModelsBrowser'
 /*
 CHALLENGE - Extract and pass the sort value into getModels
 1. Add an optional `sort` value to the `searchParams` type
@@ -23,13 +24,9 @@ export default async function ModelsPage({searchParams}:{
   const models = await getModels({search, sort})
   
   return (
-    <div>
-      <SearchForm search = {search}/>
-      
-      <ModelsGrid 
-      search = {search}
-      models={models}/>
-    </div>
+    <ModelsBrowser search={search}
+                  models={models}
+    />
   )
 }
 
