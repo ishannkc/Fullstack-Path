@@ -1,17 +1,18 @@
 import { getDBConnection } from '@/lib/db'
 /*
-CHALLENGE - Search within a category, Part 2
-1. Only add a WHERE clause if at least one condition exists
-2. Build each condition separately
-3. Combine multiple conditions using AND
-4. Keep the params array in the same order
-   as the placeholders in the SQL string
+CHALLENGE
+1. Work out the offset:
+   Hint:
+   page 1 should skip 0 rows
+   page 2 should skip 4 rows
+   page 3 should skip 8 rows
 
-HINT:
-This is mostly a JavaScript problem. Think about
-- arrays
-- conditionals
-- string building
+2. Add LIMIT and OFFSET to the end of the SQL query.
+   
+3. Use placeholders instead of putting the numbers directly
+   into the SQL string.
+
+4. Add `modelsPerPage` and `offset` to the `placeholders` array.
 */
 export async function getModels({search, sort, categorySlug, page, modelsPerPage}:{search?:string, sort?:string, categorySlug?:string, page?:number, modelsPerPage: number}){
   const db = await getDBConnection()
@@ -42,8 +43,12 @@ export async function getModels({search, sort, categorySlug, page, modelsPerPage
   if(sort === 'recent'){
     sql += " ORDER BY dateAdded DESC"
   }
+if(page && modelsPerPage){
 
-  
+  const offset = (page-1) * modelsPerPage
+  sql += " LIMIT ? OFFSET ?"
+  placeholders.push(modelsPerPage, offset)
+}
   try {
     return await db.all(sql, placeholders)
   } finally {
