@@ -37,6 +37,7 @@ export default async function CategoryPage({params,searchParams}:{
   return (
     <ModelsBrowser
     categoryName = {title.name}
-    models={category} />
+    models={category} 
+    search={search}/>
   )
 }
