@@ -4,13 +4,10 @@ import SortControls from './SortControls'
 import LoadingUI from './LoadingUI'
 
 /*
-CHALLENGE - Use isPending inside ModelsGrid
-1. Accept and type the isPending prop (it's a boolean)
-2. Import the LoadingUI component
-3. Use isPending to decide what to render:
-   - If isPending is true, show LoadingUI saying "Loading models..."
-   - If isPending is false, grid of ModelCards
+CHALLENGE
+Fix the missing category title
 */
+
 
 export default function ModelsGrid({models, categoryName, search, isPending}:{models:Model[], categoryName?: string, search?:string, isPending?:boolean}){
   let title = '3D Models'
