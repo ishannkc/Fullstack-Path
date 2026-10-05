@@ -1,27 +1,34 @@
-import SearchForm from '@/components/SearchForm'
-import ModelsGrid from '@/components/ModelsGrid'
-
 import {getModels} from '@/lib/models'
 import ModelsBrowser from '@/components/ModelsBrowser'
-/*
-CHALLENGE - Extract and pass the sort value into getModels
-1. Add an optional `sort` value to the `searchParams` type
-2. Create a `sort` variable from it:
-   - If it exists, use it
-   - Otherwise, default to an empty string (just like `search`)
-3. Pass it into `getModels()` as the second argument
+/*  
+CHALLENGE  
 
-Don’t worry — `getModels()` doesn’t accept a second argument yet.
-We’ll fix that next.
-*/ 
+Here in `page.tsx`:
+1. Add `page` to the `searchParams` type.  
+2. Read `page` from `searchParams`.  
+3. Clean it up like we did with `search` and `sort`.  
+   But remember, `page` needs to be a number.  
+4. If there is no page in the URL, default to page 1.  
+5. Pass `page` and `modelsPerPage` into `getModels()`.  
+
+Then, in lib/models.ts:  
+6. Update `getModels()` so it accepts `page` and
+   `modelsPerPage` in its object argument.  
+   
+*/
 
 export default async function ModelsPage({searchParams}:{
-  searchParams:Promise<{search?:string, sort?:string}>
+  searchParams:Promise<{search?:string, sort?:string, page?:number}>
 }){
 
   const search = (await searchParams).search?.toLowerCase() || ''
   const sort = (await searchParams).sort?.toLowerCase() || ''
-  const models = await getModels({search, sort})
+  const page = (await searchParams).page || 1
+
+    const modelsPerPage = 4
+
+  const models = await getModels({search, sort, page, modelsPerPage})
+
   
   return (
     <ModelsBrowser search={search}

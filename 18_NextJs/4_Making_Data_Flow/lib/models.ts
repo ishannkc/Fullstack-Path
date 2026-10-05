@@ -13,7 +13,7 @@ This is mostly a JavaScript problem. Think about
 - conditionals
 - string building
 */
-export async function getModels({search, sort, categorySlug}:{search?:string, sort?:string, categorySlug?:string}){
+export async function getModels({search, sort, categorySlug, page, modelsPerPage}:{search?:string, sort?:string, categorySlug?:string, page?:number, modelsPerPage: number}){
   const db = await getDBConnection()
 
   let sql = "SELECT * FROM models"
