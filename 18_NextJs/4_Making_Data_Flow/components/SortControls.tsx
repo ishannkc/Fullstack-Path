@@ -1,4 +1,5 @@
 import SortButton from '@/components/SortButton'
+import { TransitionStartFunction } from 'react'
 
 /*  
 CHALLENGE  
@@ -11,14 +12,20 @@ Update the buttons so each one pushes a different sort value:
 You can pass the sort value into your handler however you like
 */
 
-export default function SortControls() {
+export default function SortControls({startTransition}: {startTransition?:TransitionStartFunction}) {
   return (
     <div className="flex items-center gap-2">
       <span className="text-sm text-gray-600">Sort by:</span>
 
-      <SortButton sortType='a-z'>A-Z</SortButton>
-      <SortButton sortType='popular'>Popular</SortButton>
-      <SortButton sortType='recent'>Recent</SortButton>
+      <SortButton 
+        startTransition = {startTransition}
+      sortType='a-z'>A-Z</SortButton>
+      <SortButton 
+        startTransition = {startTransition}
+      sortType='popular'>Popular</SortButton>
+      <SortButton 
+        startTransition = {startTransition}
+      sortType='recent'>Recent</SortButton>
       
 
     </div>

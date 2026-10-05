@@ -19,6 +19,7 @@ export default function ModelsBrowser({search, models, categoryName}:{
       <ModelsGrid 
       categoryName={categoryName}
       isPending = {isPending}
+      startTransition = {startTransition}
       search={search} models={models}/>
     </div>
   )

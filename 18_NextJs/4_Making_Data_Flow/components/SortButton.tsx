@@ -1,8 +1,8 @@
 'use client'
 import { usePathname, useRouter,useSearchParams } from 'next/navigation'
-import  { ReactNode } from 'react'
+import  { ReactNode, TransitionStartFunction } from 'react'
 
-function SortButton({children, sortType}:{children:ReactNode, sortType:string}) {
+function SortButton({children, sortType, startTransition}:{children:ReactNode, sortType:string, startTransition?:TransitionStartFunction}) {
     const pathname = usePathname()
     const router = useRouter()
     const searchParams = useSearchParams()
@@ -18,7 +18,7 @@ function SortButton({children, sortType}:{children:ReactNode, sortType:string}) 
         const urlSearchParams = new URLSearchParams(searchParams.toString())
         urlSearchParams.set('sort', `${sortType}`)
         const url = `${pathname}?${urlSearchParams}`
-        router.push(url)
+       startTransition?.(()=>{router.push(url)})
     }
   return (
     <button
