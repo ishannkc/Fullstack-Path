@@ -1,5 +1,6 @@
 import { getModelById } from '@/lib/models'
 import Image from 'next/image'
+import { notFound } from 'next/navigation'
 
 /*  
 CHALLENGE - Make the single model page dynamic  
@@ -22,6 +23,10 @@ export default async function ModelPage({params}:{
 
   const {id} = await params
   const modelID = await getModelById(id)
+
+  if(!modelID){
+    notFound()
+  }
   return (
     <div className="container max-w-6xl px-4 py-8 mx-auto">
       <article className="grid grid-cols-1 gap-8 lg:grid-cols-2">
