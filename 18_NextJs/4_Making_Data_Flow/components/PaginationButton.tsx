@@ -20,8 +20,8 @@ export default function PaginationButton({page}:{
     const searchParams = useSearchParams()
     function handleClick(){
         const urlSearchParams = new URLSearchParams(searchParams.toString())
-        urlSearchParams.set('page', `${page}`)
-        const url = `${pathname}?${urlSearchParams}`
+        urlSearchParams.set('page', page.toString())
+        const url = `${pathname}?${urlSearchParams.toString()}`
         router.push(url)
     }
    
