@@ -1,5 +1,6 @@
 import {getModelCount, getModels} from '@/lib/models'
 import ModelsBrowser from '@/components/ModelsBrowser'
+import { MODELS_PER_PAGE } from '@/lib/constants'
 /*
 CHALLENGE - Determine totalPages
 1. Import getModelCount.
@@ -18,11 +19,10 @@ export default async function ModelsPage({searchParams}:{
   const sort = (await searchParams).sort?.toLowerCase() || ''
   const page = Number((await searchParams).page) || 1
 
-    const modelsPerPage = 4
 
-  const models = await getModels({search, sort, page, modelsPerPage})
+  const models = await getModels({search, sort, page, modelsPerPage:MODELS_PER_PAGE})
   const modelCount = await getModelCount({search})
-  const totalPages = Math.ceil( modelCount / modelsPerPage)
+  const totalPages = Math.ceil( modelCount / MODELS_PER_PAGE)
 
   
   return (
