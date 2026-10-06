@@ -10,7 +10,7 @@ export async function getModels({search, sort, categorySlug, page, modelsPerPage
   if(search || categorySlug){
     const where = []
      if(search){
-    where.push( "name LIKE ? OR description LIKE ?")
+    where.push(" name LIKE ? OR description LIKE ?")
     placeholders.push(`%${search}%`, `%${search}%`)
   }
      if(categorySlug){
@@ -54,33 +54,27 @@ export async function getModelById(id:number){
         await db.close()
     }
 }
-/*  
-CHALLENGE - Complete getModelCount()  
-1. Make connection with the database
-   
-2. Accept an object with `search`.  
-  
-3. Build a SQL query that counts matching models:  
-SELECT COUNT(*) as count FROM models  
-  
-4. If `search` exists, update the SQL query so it only counts models  
-where the name or description matches the search.  
-Remember: placeholders are still our friend here.  
-  
-5. Use db.get(), not db.all(),  
-because we only expect one result.  
-  
-6. Return the `count` property of the resulting object
-*/
-export async function getModelCount({search}: {search?:string}){
+
+export async function getModelCount({search, categorySlug}: {search?:string, categorySlug?:string}){
   const db = await getDBConnection()
 
   let sql = `SELECT COUNT(*) as count FROM models`
   const placeholders = []
-  if(search){
-    sql += ` WHERE name LIKE ? OR description LIKE ?`
-    placeholders.push(`%${search}%`, `%${search}%`)
+
+  if(search || categorySlug){
+    const where =[]
+    if(search){
+      where.push(" name LIKE ? OR description LIKE ?")
+      placeholders.push(`%${search}%`, `%${search}%`)
+    }
+    if(categorySlug){
+      where.push(' category = ?')
+      placeholders.push(`${categorySlug}`)
+    }
+    sql += " WHERE " + where.join(' AND ')
   }
+
+ 
   try{
     const result =  await db.get(sql, placeholders)
     return result?.count || 0

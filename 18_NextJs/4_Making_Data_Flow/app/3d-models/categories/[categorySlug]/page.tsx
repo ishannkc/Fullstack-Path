@@ -1,24 +1,44 @@
 import ModelsBrowser from '@/components/ModelsBrowser'
 import { getCategoryBySlug } from '@/lib/categories'
-import { getModels } from '@/lib/models'
+import { getModelCount, getModels } from '@/lib/models'
 import { notFound } from 'next/navigation'
 
 
-/*
-CHALLENGE 1 - Search within a category
-1. In the category page, accept `search` as an optional searchParam
-2. Type it properly
-3. Clean the search value
-   - If it exists, trim it
-   - If it doesn't exist, use an empty string
-4. Pass the cleaned search value into getModels()
-5. Try searching from a category page
-6. Stare lovingly at that error in the Runner 💅
+/*  
+CHALLENGE - Add pagination to the category page  
+  
+PART 1: Update getModelCount()  
 
-Don't panic when it breaks.
-That's expected, and we'll fix it in Part 2.
+1. Update getModelCount() (lib/models.ts) so it can accept:  
+- search  
+- categorySlug  
+
+2. If categorySlug exists, update the SQL query so it only counts models  
+from that category.  
+  
+3. Make sure this works alongside search.  
+   So if both search and categorySlug exist, both conditions should apply.  
+  
+PART 2: Update category/page.tsx  
+  
+4. Grab `page` from the URL using `searchParams`.  
+  
+5. Set `modelsPerPage`.  
+  
+6. Use `getModelCount()` to determine `totalPages`.  
+Make sure you pass in both:  
+- search  
+- categorySlug  
+  
+4. Update the call to `getModels()` so it receives:  
+- page  
+- modelsPerPage  
+  
+5. Pass `totalPages` and `currentPage` into `ModelsBrowser`.  
+  
+Don't worry about any repeated code right now.  
+We'll clean that up later.  
 */
-
 
 export default async function CategoryPage({params,searchParams}:{
   params:Promise <{categorySlug:string}>, searchParams: Promise<{sort?:string, search?:string, page?:number}>
@@ -31,6 +51,9 @@ export default async function CategoryPage({params,searchParams}:{
   const category = await getModels({categorySlug, sort, search, page, modelsPerPage})
   const title = await getCategoryBySlug(categorySlug)
 
+  const totalPages = await getModelCount({search, categorySlug})
+  
+
 
   if(!title){
     notFound()
@@ -40,6 +63,10 @@ export default async function CategoryPage({params,searchParams}:{
     <ModelsBrowser
     categoryName = {title.name}
     models={category} 
-    search={search}/>
+    search={search}
+    totalPages = {totalPages}
+    currentPage = {page}
+    />
+    
   )
 }
