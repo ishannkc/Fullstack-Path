@@ -1,24 +1,30 @@
 /*
-CHALLENGE - Handle non-numeric page params
+CHALLENGE - Handle invalid sort params
 
-1. Store the raw page value from `searchParams.page`
+1. In `lib/utils`, store the raw sort value from `searchParams.sort`
+   - Make sure it is lowercased if it exists
 
-2. Convert that raw value into a number
+2. Set the final `sort` value so that:
+   - if no sort param was provided, sort defaults to an empty string
+   - if the sort param is one of the valid options, use that value
+   - otherwise, sort becomes null
 
-3. Set the final `page` value so that:
-   - if no page param was provided, page defaults to 1
-   - if the page param cannot be converted into a number, page becomes 0
-   - otherwise, page becomes the parsed number
+3. The valid sort options are:
+   - alpha
+   - popular
+   - recent
 
-4. Test the URL:
-   /3d-models?page=abc
+4. Back in `3d-models/page.tsx`, update the existing redirect check
+   so that invalid sort values also redirect back to:
+   /3d-models
 
-It should now trigger the existing redirect logic from the previous scrim.
-*/
+5. Test the URL:
+   /3d-models?sort=banana
+*/ 
 
 
 export function getQueryParams(searchParams:{search?:string, sort?:string, page?:string}){
-    const sort =  searchParams.sort?.toLowerCase() || ''
+   //  const sort =  searchParams.sort?.toLowerCase() || ''
   const search =  searchParams.search?.toLowerCase().trim() || ''
 //   const page =  Number(searchParams.page) || 1
    const rawPage = searchParams.page
@@ -28,6 +34,14 @@ export function getQueryParams(searchParams:{search?:string, sort?:string, page?
    } else {
       const parsedPage = Number(rawPage)
       page = Number.isNaN(parsedPage) ? 0 : parsedPage
+   }
+
+   const rawSortValue = searchParams.sort?.toLowerCase()
+   let sort
+   if(rawSortValue === undefined){
+      sort = ''
+   } else {
+      sort = ['a-z', 'popular', 'recent'].includes(rawSortValue) ? rawSortValue : null
    }
 
  return {search, sort, page}

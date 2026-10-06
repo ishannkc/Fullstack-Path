@@ -27,7 +27,7 @@ export default async function ModelsPage({searchParams}:{
   const modelCount = await getModelCount({search})
   const totalPages = Math.ceil( modelCount / MODELS_PER_PAGE)
 
-  if(page < 1 || page > totalPages){
+  if(page < 1 || page > totalPages || sort === null){
     redirect(`/3d-models`)
   }
 
