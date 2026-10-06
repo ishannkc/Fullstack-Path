@@ -21,12 +21,14 @@ That's expected, and we'll fix it in Part 2.
 
 
 export default async function CategoryPage({params,searchParams}:{
-  params:Promise <{categorySlug:string}>, searchParams: Promise<{sort?:string, search?:string}>
+  params:Promise <{categorySlug:string}>, searchParams: Promise<{sort?:string, search?:string, page?:number}>
 }){
   const {categorySlug} = await params
   const sort = (await searchParams).sort?.toLowerCase() || ''
     const search = (await searchParams).search?.toLowerCase().trim() || ''
-  const category = await getModels({categorySlug, sort, search})
+    const page = (await searchParams).page || 1
+    const modelsPerPage = 4
+  const category = await getModels({categorySlug, sort, search, page, modelsPerPage})
   const title = await getCategoryBySlug(categorySlug)
 
 
