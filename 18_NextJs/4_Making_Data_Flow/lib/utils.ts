@@ -1,30 +1,34 @@
 /*
-CHALLENGE - Refactor our query param logic
-1. The `getQueryParams()` function should accept an object with:
-   - search
-   - sort
-   - page
+CHALLENGE - Handle non-numeric page params
 
-2. Inside the function, clean up those values:
-   - search should default to an empty string
-   - sort should default to an empty string
-   - page should become a number and default to 1
+1. Store the raw page value from `searchParams.page`
 
-3. Return search, sort, and page as an object.
+2. Convert that raw value into a number
 
-4. Back in both page files:
-   - import getQueryParams
-   - await searchParams once
-   - pass the result into getQueryParams()
-   - destructure search, sort, and page from the result
+3. Set the final `page` value so that:
+   - if no page param was provided, page defaults to 1
+   - if the page param cannot be converted into a number, page becomes 0
+   - otherwise, page becomes the parsed number
 
-A lot of this is just copying and pasting code from both page.tsx files!
+4. Test the URL:
+   /3d-models?page=abc
+
+It should now trigger the existing redirect logic from the previous scrim.
 */
 
-export function getQueryParams(searchParams:{search?:string, sort?:string, page?:number}){
+
+export function getQueryParams(searchParams:{search?:string, sort?:string, page?:string}){
     const sort =  searchParams.sort?.toLowerCase() || ''
   const search =  searchParams.search?.toLowerCase().trim() || ''
-  const page =  searchParams.page || 1
+//   const page =  Number(searchParams.page) || 1
+   const rawPage = searchParams.page
+   let page
+   if(rawPage === undefined){
+      page = 1
+   } else {
+      const parsedPage = Number(rawPage)
+      page = Number.isNaN(parsedPage) ? 0 : parsedPage
+   }
 
  return {search, sort, page}
 

@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 import { getQueryParams } from '@/lib/utils'
 
 export default async function CategoryPage({params,searchParams}:{
-  params:Promise <{categorySlug:string}>, searchParams: Promise<{sort?:string, search?:string, page?:number}>
+  params:Promise <{categorySlug:string}>, searchParams: Promise<{sort?:string, search?:string, page?:string}>
 }){
   const {categorySlug} = await params
 

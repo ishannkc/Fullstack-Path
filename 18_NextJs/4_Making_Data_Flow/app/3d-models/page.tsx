@@ -17,7 +17,7 @@ CHALLENGE - Redirect out-of-bounds pages
 */
 
 export default async function ModelsPage({searchParams}:{
-  searchParams:Promise<{search?:string, sort?:string, page?:number}>
+  searchParams:Promise<{search?:string, sort?:string, page?:string}>
 }){
 
   const {search, sort, page} = getQueryParams(await searchParams)
