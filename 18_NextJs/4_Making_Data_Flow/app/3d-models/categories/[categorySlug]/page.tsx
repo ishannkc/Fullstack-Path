@@ -51,7 +51,8 @@ export default async function CategoryPage({params,searchParams}:{
   const category = await getModels({categorySlug, sort, search, page, modelsPerPage})
   const title = await getCategoryBySlug(categorySlug)
 
-  const totalPages = await getModelCount({search, categorySlug})
+  const ModelCount = await getModelCount({search, categorySlug})
+  const totalPages = Math.ceil(ModelCount/modelsPerPage)
   
 
 
