@@ -10,7 +10,7 @@ CHALLENGE
 
 import PaginationButton from "./PaginationButton";
 
-export default function PaginationControls(){
+export default function PaginationControls({totalPages}:{totalPages:number}){
   return (
     <div className="flex justify-center gap-1">  
 

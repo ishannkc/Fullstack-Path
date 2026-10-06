@@ -1,20 +1,13 @@
-import {getModels} from '@/lib/models'
+import {getModelCount, getModels} from '@/lib/models'
 import ModelsBrowser from '@/components/ModelsBrowser'
-/*  
-CHALLENGE  
-
-Here in `page.tsx`:
-1. Add `page` to the `searchParams` type.  
-2. Read `page` from `searchParams`.  
-3. Clean it up like we did with `search` and `sort`.  
-   But remember, `page` needs to be a number.  
-4. If there is no page in the URL, default to page 1.  
-5. Pass `page` and `modelsPerPage` into `getModels()`.  
-
-Then, in lib/models.ts:  
-6. Update `getModels()` so it accepts `page` and
-   `modelsPerPage` in its object argument.  
-   
+/*
+CHALLENGE - Determine totalPages
+1. Import getModelCount.
+2. Call getModelCount() with the current search value.
+3. Store the result in a modelCount variable.
+4. Divide that count by modelsPerPage.
+5. Use Math.ceil() so partial pages still count as a full page.
+6. Store the result in a totalPages variable.
 */
 
 export default async function ModelsPage({searchParams}:{
@@ -28,11 +21,14 @@ export default async function ModelsPage({searchParams}:{
     const modelsPerPage = 4
 
   const models = await getModels({search, sort, page, modelsPerPage})
+  const modelCount = await getModelCount({search})
+  const totalPages = Math.ceil( modelCount / modelsPerPage)
 
   
   return (
     <ModelsBrowser search={search}
                   models={models}
+                  totalPages = {totalPages}
     />
   )
 }

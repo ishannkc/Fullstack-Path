@@ -6,10 +6,11 @@ import type { Model } from '@/types'
 import {useTransition} from 'react'
 import PaginationControls from './PaginationControls'
 
-export default function ModelsBrowser({search, models, categoryName}:{
+export default function ModelsBrowser({search, models, categoryName, totalPages}:{
   search?:any,
   models:Model[],
-  categoryName?:string
+  categoryName?:string,
+  totalPages:number
 }){
 
   const [isPending, startTransition] = useTransition()
@@ -25,7 +26,9 @@ export default function ModelsBrowser({search, models, categoryName}:{
       startTransition = {startTransition}
       search={search} models={models}/>
 
-      <PaginationControls/>
+      <PaginationControls 
+        totalPages = {totalPages}
+      />
     </div>
   )
 }
