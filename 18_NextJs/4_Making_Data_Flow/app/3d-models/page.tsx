@@ -16,7 +16,7 @@ export default async function ModelsPage({searchParams}:{
 
   const search = (await searchParams).search?.toLowerCase() || ''
   const sort = (await searchParams).sort?.toLowerCase() || ''
-  const page = (await searchParams).page || 1
+  const page = Number((await searchParams).page) || 1
 
     const modelsPerPage = 4
 
@@ -29,6 +29,7 @@ export default async function ModelsPage({searchParams}:{
     <ModelsBrowser search={search}
                   models={models}
                   totalPages = {totalPages}
+                  currentPage = {page}
     />
   )
 }
