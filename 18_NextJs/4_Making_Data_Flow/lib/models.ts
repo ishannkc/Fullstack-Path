@@ -1,19 +1,5 @@
 import { getDBConnection } from '@/lib/db'
-/*
-CHALLENGE
-1. Work out the offset:
-   Hint:
-   page 1 should skip 0 rows
-   page 2 should skip 4 rows
-   page 3 should skip 8 rows
 
-2. Add LIMIT and OFFSET to the end of the SQL query.
-   
-3. Use placeholders instead of putting the numbers directly
-   into the SQL string.
-
-4. Add `modelsPerPage` and `offset` to the `placeholders` array.
-*/
 export async function getModels({search, sort, categorySlug, page, modelsPerPage}:{search?:string, sort?:string, categorySlug?:string, page?:number, modelsPerPage: number}){
   const db = await getDBConnection()
 
@@ -59,7 +45,7 @@ if(page && modelsPerPage){
 
 export async function getModelById(id:number){
     const db = await getDBConnection()
-
+      
     try{
         return await db.get(`SELECT * FROM models
                 WHERE id = ?
@@ -67,4 +53,38 @@ export async function getModelById(id:number){
     }finally{
         await db.close()
     }
+}
+/*  
+CHALLENGE - Complete getModelCount()  
+1. Make connection with the database
+   
+2. Accept an object with `search`.  
+  
+3. Build a SQL query that counts matching models:  
+SELECT COUNT(*) as count FROM models  
+  
+4. If `search` exists, update the SQL query so it only counts models  
+where the name or description matches the search.  
+Remember: placeholders are still our friend here.  
+  
+5. Use db.get(), not db.all(),  
+because we only expect one result.  
+  
+6. Return the `count` property of the resulting object
+*/
+export async function getModelCount({search}: {search?:string}){
+  const db = await getDBConnection()
+
+  let sql = `SELECT COUNT(*) as count FROM models`
+  const placeholders = []
+  if(search){
+    sql += ` WHERE name LIKE ? OR description LIKE ?`
+    placeholders.push(`%${search}%`, `%${search}%`)
+  }
+  try{
+    const result =  await db.get(sql, placeholders)
+    return result?.count || 0
+  }finally{
+    db.close()
+  }
 }
