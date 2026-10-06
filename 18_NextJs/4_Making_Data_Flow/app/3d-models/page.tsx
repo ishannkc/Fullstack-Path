@@ -2,14 +2,18 @@ import {getModelCount, getModels} from '@/lib/models'
 import ModelsBrowser from '@/components/ModelsBrowser'
 import { MODELS_PER_PAGE } from '@/lib/constants'
 import { getQueryParams } from '@/lib/utils'
+import { redirect } from 'next/navigation'
 /*
-CHALLENGE - Determine totalPages
-1. Import getModelCount.
-2. Call getModelCount() with the current search value.
-3. Store the result in a modelCount variable.
-4. Divide that count by modelsPerPage.
-5. Use Math.ceil() so partial pages still count as a full page.
-6. Store the result in a totalPages variable.
+CHALLENGE - Redirect out-of-bounds pages
+
+1. Import `redirect` from `next/navigation`
+
+2. In `3d-models/page.tsx`, check whether the current page is out of bounds:
+   - less than 1
+   - greater than the total number of pages
+
+3. If the page is out of bounds, redirect the user back to:
+   /3d-models
 */
 
 export default async function ModelsPage({searchParams}:{
@@ -22,6 +26,10 @@ export default async function ModelsPage({searchParams}:{
   const models = await getModels({search, sort, page, modelsPerPage:MODELS_PER_PAGE})
   const modelCount = await getModelCount({search})
   const totalPages = Math.ceil( modelCount / MODELS_PER_PAGE)
+
+  if(page < 1 || page > totalPages){
+    redirect(`/3d-models`)
+  }
 
   
   return (
