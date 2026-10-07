@@ -4,9 +4,10 @@
 import { usePathname, useSearchParams,useRouter } from "next/navigation"
 
 
-export default function PaginationButton({page, isActive}:{
+export default function PaginationButton({page, isActive, label}:{
   page:number
-  isActive:boolean
+  isActive?:boolean
+  label?:string
 }){
      const pathname = usePathname()
     const router = useRouter()
@@ -22,7 +23,7 @@ export default function PaginationButton({page, isActive}:{
     <button 
     onClick={handleClick}
     className={`px-3 py-1.5 text-sm rounded-md border cursor-pointer ${isActive ? 'text-white bg-orange-400 border-orange-400': 'border-gray-300 text-gray-700 hover:bg-gray-100'}`}>  
-      {page}  
+      {label || page}  
     </button>
   )
 }
