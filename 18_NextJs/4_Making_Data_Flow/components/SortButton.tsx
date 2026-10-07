@@ -17,6 +17,7 @@ function SortButton({children, sortType, startTransition}:{children:ReactNode, s
     function handleSort(sortType:string){
         const urlSearchParams = new URLSearchParams(searchParams.toString())
         urlSearchParams.set('sort', `${sortType}`)
+        urlSearchParams.delete('page')
         const url = `${pathname}?${urlSearchParams}`
        startTransition?.(()=>{router.push(url)})
     }

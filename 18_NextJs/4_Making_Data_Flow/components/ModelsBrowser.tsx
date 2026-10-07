@@ -5,16 +5,7 @@ import ModelsGrid from '@/components/ModelsGrid'
 import type { Model } from '@/types'
 import {useTransition} from 'react'
 import PaginationControls from './PaginationControls'
-/*
-CHALLENGE - Active PaginationButtons
-1. Accept the `currentPage` prop  
-2. Pass `currentPage` down into `PaginationControls`  
-3. In `PaginationControls`, compare each page number to `currentPage`  
-4. Pass an `isActive` prop into each `PaginationButton`  
-5. In `PaginationButton`, use `isActive` to apply active styling  
-  
-The active page button should use the same orange styling pattern as our active sort buttons.  
-*/
+
 
 export default function ModelsBrowser({search, models, categoryName, totalPages, currentPage}:{
   search?:any,
@@ -37,10 +28,14 @@ export default function ModelsBrowser({search, models, categoryName, totalPages,
       startTransition = {startTransition}
       search={search} models={models}/>
 
+
+{totalPages > 1 && 
+  (
       <PaginationControls 
         totalPages = {totalPages}
         currentPage = {currentPage}
-      />
+      />)
+}
     </div>
   )
 }
