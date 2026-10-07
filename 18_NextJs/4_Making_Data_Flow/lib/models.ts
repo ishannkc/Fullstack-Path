@@ -1,6 +1,6 @@
 import { getDBConnection } from '@/lib/db'
 
-export async function getModels({search, sort, categorySlug, page, modelsPerPage}:{search?:string, sort?:string, categorySlug?:string, page?:number, modelsPerPage: number}){
+export async function getModels({search, sort, categorySlug, page, modelsPerPage}:{search?:string, sort?:string|null, categorySlug?:string, page?:number, modelsPerPage: number}){
   const db = await getDBConnection()
 
   let sql = "SELECT * FROM models"
