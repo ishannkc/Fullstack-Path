@@ -18,7 +18,7 @@ function whisper(sentence){
     let sent = sentence.trim()
     
     if(sent.endsWith('!')){
-        sent = sent.slice(0, -1) // -1 = end index
+        sent = sent.slice(0, -1) // -1 = end index(drop last index)
     }
     return `shh... ${sent.toLowerCase()}`
 }
