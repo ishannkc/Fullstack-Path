@@ -37,4 +37,27 @@ function removeDupesFromArray(arr){
  return removedDup
 }
 
+function removeDupesFromArray2(arr){
+    // create a new object to keep track of duplicates 
+    // use filter to loop thorugh each item in the arr
+        // for each item in arr
+            // look up the item in the lookup table
+            // if the item does NOT exist in the lookup, add it and return true
+        // return false
+    
+    const trackDupes = {};
+    
+    return arr.filter(item => {
+        if(!trackDupes[item]){
+            trackDupes[item] = true;
+            return true;
+        }
+        return false;
+    });
+}
+
+function removeDupesFromArray3(arr){
+    return [...new Set(arr)]
+}
+
 console.log(removeDupesFromArray(eggScrambleRecipe));
