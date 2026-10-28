@@ -20,4 +20,16 @@ function removeDupeChars(chars){
     return removedDup
 }
 
-console.log(removeDupeChars(password));
+function removeDupeChars2(chars){
+    let removedDup = ''
+
+    for(let i =0; i<chars.length; i++){
+        if(!removedDup.includes(chars[i])){
+            removedDup += chars[i]
+        }
+    }
+
+    return removedDup
+}
+
+console.log(removeDupeChars2(password));
