@@ -1,0 +1,31 @@
+/**
+* Front End Interview Questions: CSS Selectors
+* 
+* Q: What are some CSS selectors and how do they differ?
+*/
+
+/* class - resuable in nature
+    applied in the HTML with the class attribute, class = 'green'
+    .green(denoted with .)
+*/
+.green {
+    color: green;
+}
+
+/* id(has the most higher specificity and meant to be used one time
+    applied in HTML with the id attribute, id = 'red'
+    #red(denoted with #)
+*/
+
+#red {
+    color: red;
+}
+
+/* pseudo selectors(powerful item that often involves the user interacting or when changing the state of something on the page
+    mostly used with triggering animations or effects on certain items on the page
+    :pseudo-class(denoted with :)
+*/
+
+#red:hover {
+    color: blue;
+}
